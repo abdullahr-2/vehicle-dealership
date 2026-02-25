@@ -14,7 +14,10 @@ public class Menu {
     Add weightlifting details (type, reps, sets, weight)*/
 
 
-    public static void addData(String[] args){
+    public static boolean addData(String[] args){
+        System.out.println("What is your name");
+        System.out.println("What is your Age");
+        return true;
     }
     public static void addUser(String[] args){
     }
