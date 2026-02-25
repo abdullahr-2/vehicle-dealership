@@ -65,6 +65,41 @@ public class Menu {
     public static void displayAllInWorkouts(String[] args){
 
     }
+    /*
+List top 3 Users in a specific workout (by calories burned/sets)
+List top 3 Users in general (by calories burned/sets)
+List workouts that a certain User lacks (user1 has no swimming	 workouts recorded)
+List top 3 Users by bodyweight
+List bottom 3 Users by bodyweight
+List top 3 most active Users (who uses app the most/who has the most data)
+List User statistics
+Compare two User statistics together
+     */
+
+    public static void topThree(String[] args){
+
+    }
+    public static void topThreeSpecific(String[] args){
+
+    }
+    public static void userLack(String[] args){
+
+    }
+    public static void topByBodyweight(String[] args){
+
+    }
+    public static void bottomByBodyweight(String[] args){
+
+    }
+    public static void topThreeActive(String[] args){
+
+    }
+    public static void userStatistics(String[] args){
+
+    }
+    public static void compare2Users(String[] args){
+
+    }
 
 
 
