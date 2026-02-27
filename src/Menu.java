@@ -1,8 +1,13 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Menu {
     public static void main(String[] args) {
         System.out.println("This is the Menu Class of our project");
     }
 
+
+    private static final Scanner scanner = new Scanner(System.in);
 /*
     Add Data:
     Add a new User
