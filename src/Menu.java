@@ -4,17 +4,15 @@ public class Menu {
     }
 
 /*
-    Add Data:
-    Add a new User
-    Add a workout for a User with date, duration, and workout type
-    Add running details (distance, heart rate, etc.)
-    Add cycling details (distance, heart rate, etc.)
-    Add walking details (distance, heart rate, etc.)
-    Add swimming details (distance, heart rate, etc.)
-    Add weightlifting details (type, reps, sets, weight)*/
+    Add a new Vehicle
+Add a Car
+Add a Motorcycle
+Add a Truck
+Add a Plane
+*/
 
 
-    public static boolean addData(String[] args){
+    public static boolean addVehicle(String[] args){
         System.out.println("What is your name");
         System.out.println("What is your Age");
         return true;
@@ -37,9 +35,13 @@ public class Menu {
 
 
     /*
-    Edit or remove an existing workout
-    Edit a User
-    Delete a User*/
+    Edit a Vehicle
+Edit Vehicle price
+Edit Vehicle horsepower
+Edit Vehicle mileage
+Edit Vehicle manufacturing year
+Delete a Vehicle
+*/
 
     public static void editUser(String[] args){
 
@@ -53,9 +55,9 @@ public class Menu {
 
     }
 /*
-    Display all Users
-    Display all User workouts within a date range
-    Display all User stats for a specific workout*/
+    Display all Vehicles
+Display all Vehicles of a specific type
+*/
 
     public static void displayAll(String[] args){
 
@@ -69,14 +71,19 @@ public class Menu {
 
     }
     /*
-List top 3 Users in a specific workout (by calories burned/sets)
-List top 3 Users in general (by calories burned/sets)
-List workouts that a certain User lacks (user1 has no swimming	 workouts recorded)
-List top 3 Users by bodyweight
-List bottom 3 Users by bodyweight
-List top 3 most active Users (who uses app the most/who has the most data)
-List User statistics
-Compare two User statistics together
+List top 3 Vehicles for a specific Vehicle (by mileage)
+List top 3 Vehicles for a specific Vehicle (by horsepower)
+List top 3 Vehicles in general (by mileage)
+List top 3 Vehicles in general (by horsepower)
+List top 3 most expensive Vehicles
+List top 3 cheapest Vehicles
+List top 3 newest Vehicles
+List top 3 oldest Vehicles
+List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
+Get average mileage of all Vehicles
+Get average price of all Vehicles
+Compare statistics of two Vehicles
+
      */
 
     public static void topThree(String[] args){
