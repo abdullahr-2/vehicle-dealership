@@ -3,57 +3,7 @@ public class Menu {
         System.out.println("This is the Menu Class of our project");
     }
 
-/*
-    Add a new Vehicle
-Add a Car
-Add a Motorcycle
-Add a Truck
-Add a Plane
-*/
 
-
-    public static boolean addVehicle(String[] args){
-        System.out.println("What is your name");
-        System.out.println("What is your Age");
-        return true;
-    }
-    public static void addUser(String[] args){
-    }
-    public static void addWorkoutForUser(String[] args){
-    }
-    public static void addRunning(String[] args){
-    }
-    public static void addCycling(String[] args){
-    }
-    public static void addWalking(String[] args){
-    }
-    public static void addSwimming(String[] args){
-    }
-    public static void addWeightlifting(String[] args){
-    }
-
-
-
-    /*
-    Edit a Vehicle
-Edit Vehicle price
-Edit Vehicle horsepower
-Edit Vehicle mileage
-Edit Vehicle manufacturing year
-Delete a Vehicle
-*/
-
-    public static void editUser(String[] args){
-
-    }
-
-    public static void deleteUser(String[] args){
-
-    }
-
-    public static void editOrRemoveUser(String[] args){
-
-    }
 /*
     Display all Vehicles
 Display all Vehicles of a specific type
@@ -63,11 +13,7 @@ Display all Vehicles of a specific type
 
     }
 
-    public static void displayAlStats(String[] args){
-
-    }
-
-    public static void displayAllInWorkouts(String[] args){
+    public static void displayAllSpecific(String[] args){
 
     }
     /*
@@ -92,22 +38,31 @@ Compare statistics of two Vehicles
     public static void topThreeSpecific(String[] args){
 
     }
-    public static void userLack(String[] args){
+    public static void top3Milage(String[] args){
 
     }
-    public static void topByBodyweight(String[] args){
+    public static void top3Horsepower(String[] args){
 
     }
-    public static void bottomByBodyweight(String[] args){
+    public static void mostExpensive(String[] args){
 
     }
-    public static void topThreeActive(String[] args){
+    public static void cheapest(String[] args){
 
     }
-    public static void userStatistics(String[] args){
+    public static void oldest(String[] args){
 
     }
-    public static void compare2Users(String[] args){
+    public static void topThreeBest(String[] args){
+
+    }
+    public static int averageMilage(){
+        return 0;
+    }
+    public static int averagePrice(){
+        return 0;
+    }
+    public static void compare(){
 
     }
 
