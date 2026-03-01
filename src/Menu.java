@@ -6,7 +6,6 @@ public class Menu {
 
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
-    private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
     private static ArrayList<String> options;
@@ -20,12 +19,6 @@ public class Menu {
         initialOptions.add("Edit Vehicle data");
         initialOptions.add("Delete a Vehicle");
         initialOptions.add("Get vehicle info from current data");
-
-        addVehicleOptions.add("Exit");
-        addVehicleOptions.add("Add a Car");
-        addVehicleOptions.add("Add a Motorcycle");
-        addVehicleOptions.add("Add a Truck");
-        addVehicleOptions.add("Add a Plane");
 
         editVehicleDataOptions.add("Exit");
         editVehicleDataOptions.add("Edit Vehicle name");
@@ -80,15 +73,126 @@ public class Menu {
         return optMessage;
     }
 
-    // Runs the menu loop on the terminal
+    /**
+     * Runs the menu loop on the terminal
+     * Note: This function's design is based off the one given in the example video by Dr. Hudson,
+     */
     public static void menuLoop() {
-        System.out.println(getMenuOptions(initialOptions, "Welcome to the car dealership! What would you like to do?"));
+        String optMessage = getMenuOptions(initialOptions, "Welcome to the car dealership! What would you like to do?");
+        System.out.println(optMessage);
+
+        // Get input from user
+        String choice = scanner.nextLine();
+        int option = Integer.parseInt(choice);
+        while (option != 0) {
+            if (option > 0 && option < initialOptions.size()) {
+                System.out.printf("Selected option %d. %s%n", option, initialOptions.get(option));
+                System.out.println("Press any Enter key to continue...");
+                scanner.nextLine();
+            }
+
+            switch (option) {
+                case 1 -> addNewVehicle();
+                case 2 -> editVehicleData();
+                case 3 -> deleteVehicle();
+                case 4 -> getVehicleInfo();
+                default -> System.out.printf("Option %d not recognized!%n", option);
+            }
+            System.out.println("Press any Enter key to see menu again...");
+            scanner.nextLine();
+            System.out.println(optMessage);
+            choice = scanner.nextLine();
+            option = Integer.parseInt(choice);
+        }
+        System.out.print("Thanks for visiting our car dealership!");
+    }
+
+    private static void addNewVehicle() {
+        boolean success = false;
+        do {
+            String vehicleType = getVehicleType();
+            String name = getName();
+            int horsepower = getHorsepower();
+            int mileage = getMileage();
+            int manufacturingYear = getManufacturingYear();
+            double price = getPrice();
+            // success = Data.storeNewVehicle(vehicleType, name, horsepower, mileage, manufacturingYear, price);
+            success = true;
+        } while (!success);
+    }
+
+    private static void editVehicleData() { }
+    private static void deleteVehicle() { }
+    private static void getVehicleInfo() { }
+
+    private static String getVehicleType() {
+        System.out.print("Enter the vehicle type: ");
+        String vehicleType;
+        do {
+            vehicleType = scanner.nextLine().trim();
+        } while(vehicleType.isEmpty());
+
+        return vehicleType;
+    }
+
+    private static String getName() {
+        System.out.print("Enter the vehicle's name: ");
+        String name;
+        do {
+            name = scanner.nextLine().trim();
+        } while(name.isEmpty());
+
+        return name;
+    }
+
+    private static int getHorsepower() {
+        System.out.print("Enter the vehicle's horsepower: ");
+        String horsepower = scanner.nextLine().trim();
+        while (horsepower.length() <= 0) {
+            System.out.println("Horsepower cannot be less than or equal to 0!");
+            horsepower = scanner.nextLine();
+        }
+
+        return Integer.parseInt(horsepower);
+    }
+
+    private static int getMileage() {
+        System.out.print("Enter the vehicle's mileage: ");
+        String mileage = scanner.nextLine().trim();
+        while (mileage.length() <= 0) {
+            System.out.println("Mileage cannot be less than or equal to 0!");
+            mileage = scanner.nextLine();
+        }
+
+        return Integer.parseInt(mileage);
+    }
+
+    private static int getManufacturingYear() {
+        System.out.print("Enter the vehicle's manufacturing year: ");
+        String manufacturingYear = scanner.nextLine().trim();
+        while (manufacturingYear.length() <= 0) {
+            System.out.println("Manufacturing year cannot be less than or equal to 0!");
+            manufacturingYear = scanner.nextLine();
+        }
+
+        return Integer.parseInt(manufacturingYear);
+    }
+
+    private static double getPrice() {
+        System.out.print("Enter the vehicle's price: $");
+        String price = scanner.nextLine().trim();
+        while (price.length() <= 0) {
+            System.out.println("Price cannot be less than or equal to $0!");
+            price = scanner.nextLine();
+        }
+
+        return Double.parseDouble(price);
     }
 
     /*
     Display all Vehicles
-Display all Vehicles of a specific type
-*/
+    Display all Vehicles of a specific type
+    */
 
     public static void displayAll(String[] args){
 
@@ -97,20 +201,20 @@ Display all Vehicles of a specific type
     public static void displayAllSpecific(String[] args){
 
     }
-    /*
-List top 3 Vehicles for a specific Vehicle (by mileage)
-List top 3 Vehicles for a specific Vehicle (by horsepower)
-List top 3 Vehicles in general (by mileage)
-List top 3 Vehicles in general (by horsepower)
-List top 3 most expensive Vehicles
-List top 3 cheapest Vehicles
-List top 3 newest Vehicles
-List top 3 oldest Vehicles
-List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
-Get average mileage of all Vehicles
-Get average price of all Vehicles
-Compare statistics of two Vehicles
 
+    /*
+    List top 3 Vehicles for a specific Vehicle (by mileage)
+    List top 3 Vehicles for a specific Vehicle (by horsepower)
+    List top 3 Vehicles in general (by mileage)
+    List top 3 Vehicles in general (by horsepower)
+    List top 3 most expensive Vehicles
+    List top 3 cheapest Vehicles
+    List top 3 newest Vehicles
+    List top 3 oldest Vehicles
+    List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
+    Get average mileage of all Vehicles
+    Get average price of all Vehicles
+    Compare statistics of two Vehicles
      */
 
     public static void topThreeMileageSpecific(String[] args){
