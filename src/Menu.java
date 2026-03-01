@@ -106,8 +106,14 @@ Display all Vehicles of a specific type
         }
     }
 
-    public static void displayAllSpecific(String[] args){
-
+    public static void displayAllSpecific(String[] args, String model) {
+        System.out.println(VEHICLE_HEADER);
+        System.out.println(VEHICLE_SEP);
+        for (Object[] vehicle : Data.getAllVehicles()) {
+            if(vehicle[Data.INDEX_MODEL].equals(model)) {
+                System.out.printf(VEHICLE_FORMAT, vehicle[Data.INDEX_NAME], vehicle[Data.INDEX_MODEL], vehicle[Data.INDEX_MANUFACTURING_YEAR], vehicle[Data.INDEX_MILLAGE], vehicle[Data.INDEX_HORSEPOWER], vehicle[Data.INDEX_PRICE]);
+            }
+        }
     }
     /*
 List top 3 Vehicles for a specific Vehicle (by mileage)

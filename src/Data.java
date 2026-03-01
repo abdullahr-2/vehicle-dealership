@@ -8,6 +8,13 @@ import java.util.*;
  */
 
 public class Data extends Workout{
+    public static final int INDEX_NAME = 0;
+    public static final int INDEX_MODEL = 1;
+    public static final int INDEX_MANUFACTURING_YEAR = 2;
+    public static final int INDEX_MILLAGE = 3;
+    public static final int INDEX_HORSEPOWER = 4;
+    public static final int INDEX_PRICE = 5;
+
     public static void main(String[] args) {
         // HashSet for User ID's, Workout ID's
         HashSet<Integer> userID = new HashSet<Integer>();
@@ -57,6 +64,9 @@ public class Data extends Workout{
         return true;
     }
 
+    public static Iterable<? extends Object[]> getAllVehicles() {
+
+    }
 }
 
 class Workout {
