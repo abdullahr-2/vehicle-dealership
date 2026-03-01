@@ -178,10 +178,11 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> System.out.println("a");
-                case 2 -> System.out.println("b");
-                case 3 -> System.out.println("c");
-                case 4 -> System.out.println("d");
+                case 1 -> editVehicleName();
+                case 2 -> editVehiclePrice();
+                case 3 -> editVehicleHorsepower();
+                case 4 -> editVehicleMileage();
+                case 5 -> editVehicleManufacturingYear();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -250,6 +251,31 @@ public class Menu {
             // success = Data.storeNewVehicle(vehicleType, name, horsepower, mileage, manufacturingYear, price);
             success = true;
         } while (!success);
+    }
+
+    private static void editVehicleName() {
+        System.out.println("Editing vehicle name");
+        getName();
+    }
+
+    private static void editVehiclePrice() {
+        System.out.println("Editing vehicle price");
+        getPrice();
+    }
+
+    private static void editVehicleHorsepower() {
+        System.out.println("Editing vehicle horsepower");
+        getHorsepower();
+    }
+
+    private static void editVehicleMileage() {
+        System.out.println("Editing vehicle mileage");
+        getMileage();
+    }
+
+    private static void editVehicleManufacturingYear() {
+        System.out.println("Editing vehicle manufacturing year");
+        getManufacturingYear();
     }
 
     private static String getName() {
