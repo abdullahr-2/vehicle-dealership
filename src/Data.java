@@ -64,8 +64,9 @@ public class Data extends Workout{
         return true;
     }
 
-    public static Iterable<? extends Object[]> getAllVehicles() {
-
+    public static int[] getAllVehicles() {
+        int[] numbers = new int[5];
+        return numbers;
     }
 }
 

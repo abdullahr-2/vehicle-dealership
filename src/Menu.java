@@ -113,6 +113,8 @@ Display all Vehicles of a specific type
             if(vehicle[Data.INDEX_MODEL].equals(model)) {
                 System.out.printf(VEHICLE_FORMAT, vehicle[Data.INDEX_NAME], vehicle[Data.INDEX_MODEL], vehicle[Data.INDEX_MANUFACTURING_YEAR], vehicle[Data.INDEX_MILLAGE], vehicle[Data.INDEX_HORSEPOWER], vehicle[Data.INDEX_PRICE]);
             }
+
+            //gonna have ot change this. itterate through keys, add VEHICLE_ID, and use that.
         }
     }
     /*
@@ -132,10 +134,11 @@ Compare statistics of two Vehicles
      */
 
     public static void topThreeMileageSpecific(String[] args){
-
+        //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
+        //Maybe do a new header for that.
     }
     public static void topThreeHorsepowerSpecific(String[] args){
-
+        //same idea as milage
     }
     public static void topThreeMileageGeneral(String[] args){
 
@@ -144,16 +147,16 @@ Compare statistics of two Vehicles
 
     }
     public static void topThreeExpensive(String[] args){
-
+        //Same Idea but with costs included
     }
     public static void topThreeCheapest(String[] args){
 
     }
     public static void topThreeOldest(String[] args){
-
+        //Use cost
     }
     public static void topThreeBest(String[] args){
-
+        // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
     public static int averageMileage(){
         return 0;
