@@ -89,29 +89,44 @@ public class Menu {
     Display all Vehicles
 Display all Vehicles of a specific type
 */
-    private static final String VEHICLE_FORMAT= "%-4s %-8s %-20s %-8s %-8s %-9s%n";
-    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "NAME", "MODEL","MANUFACTURING YEAR", "MILLAGE", "HORSEPOWER", "PRICE");
+    private static final String VEHICLE_FORMAT= "%-2s, %-4s %-8s %-20s %-8s %-8s %-9s%n";
+    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "ID", "NAME", "MODEL","MANUFACTURING YEAR", "MILLAGE", "HORSEPOWER", "PRICE");
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
             VEHICLE_SEP += "-";
         }
     }
+    public void getAllVehicles(){
 
+
+    }
     public static void displayAll(String[] args){
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
-        for(Object[] vehicle: Data.getAllVehicles()){
-            System.out.printf(VEHICLE_FORMAT,vehicle[Data.INDEX_NAME],vehicle[Data.INDEX_MODEL], vehicle[Data.INDEX_MANUFACTURING_YEAR],vehicle[Data.INDEX_MILLAGE],vehicle[Data.INDEX_HORSEPOWER], vehicle[Data.INDEX_PRICE]);
+        for(Integer ID: Vehicle.vehicleIDs){
+            String type=Vehicle.vehicleTypes.get(ID);
+            String name=Vehicle.vehicleNames.get(ID);
+            Float price=Vehicle.vehiclePrices.get(ID);
+            int horsepower=Vehicle.vehicleHorsepowers.get(ID);
+            int mileage =Vehicle.vehicleMileages.get(ID);
+            int manufacturingYear =Vehicle.vehicleManufacturingYears.get(ID);
+            System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
         }
     }
 
-    public static void displayAllSpecific(String[] args, String model) {
+    public static void displayAllSpecific(String[] args, String neededType) {
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
-        for (Object[] vehicle : Data.getAllVehicles()) {
-            if(vehicle[Data.INDEX_MODEL].equals(model)) {
-                System.out.printf(VEHICLE_FORMAT, vehicle[Data.INDEX_NAME], vehicle[Data.INDEX_MODEL], vehicle[Data.INDEX_MANUFACTURING_YEAR], vehicle[Data.INDEX_MILLAGE], vehicle[Data.INDEX_HORSEPOWER], vehicle[Data.INDEX_PRICE]);
+        for(Integer ID: Vehicle.vehicleIDs){
+            String type=Vehicle.vehicleTypes.get(ID);
+            String name=Vehicle.vehicleNames.get(ID);
+            Float price=Vehicle.vehiclePrices.get(ID);
+            int horsepower=Vehicle.vehicleHorsepowers.get(ID);
+            int mileage =Vehicle.vehicleMileages.get(ID);
+            int manufacturingYear =Vehicle.vehicleManufacturingYears.get(ID);
+            if(type.equals(neededType)){
+            System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
             }
 
             //gonna have ot change this. itterate through keys, add VEHICLE_ID, and use that.

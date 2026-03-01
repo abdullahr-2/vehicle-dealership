@@ -25,7 +25,7 @@ class Vehicle extends Data {
     }
 
     // Hashset for storing vehicle ID's
-    public HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+    public static HashSet<Integer> vehicleIDs = new HashSet<Integer>();
 
     // Hashmap to store all vehicle details (K=vehicleID, V={detail})
     public static HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
