@@ -89,9 +89,21 @@ public class Menu {
     Display all Vehicles
 Display all Vehicles of a specific type
 */
+    private static final String VEHICLE_FORMAT= "%-4s %-8s %-20s %-8s %-8s %-9s%n";
+    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "NAME", "MODEL","MANUFACTURING YEAR", "MILLAGE", "HORSEPOWER", "PRICE");
+    private static String VEHICLE_SEP = "";
+    static{
+        for (int i = 0; i < VEHICLE_HEADER.length(); i++){
+            VEHICLE_SEP += "-";
+        }
+    }
 
     public static void displayAll(String[] args){
-
+        System.out.println(VEHICLE_HEADER);
+        System.out.println(VEHICLE_SEP);
+        for(Object[] vehicle: Data.getAllVehicles()){
+            System.out.printf(VEHICLE_FORMAT,vehicle[Data.INDEX_NAME],vehicle[Data.INDEX_MODEL], vehicle[Data.INDEX_MANUFACTURING_YEAR],vehicle[Data.INDEX_MILLAGE],vehicle[Data.INDEX_HORSEPOWER], vehicle[Data.INDEX_PRICE]);
+        }
     }
 
     public static void displayAllSpecific(String[] args){
