@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.util.*;
 
 /**
@@ -7,86 +8,82 @@ import java.util.*;
  * Collects input from Menu.java, interprets it, then sends an output back to Menu.java
  */
 
-public class Data extends Workout{
-    public static final int INDEX_NAME = 0;
-    public static final int INDEX_MODEL = 1;
-    public static final int INDEX_MANUFACTURING_YEAR = 2;
-    public static final int INDEX_MILLAGE = 3;
-    public static final int INDEX_HORSEPOWER = 4;
-    public static final int INDEX_PRICE = 5;
+public class Data {
+    public static void main() {
 
-    public static void main(String[] args) {
-        // HashSet for User ID's, Workout ID's
-        HashSet<Integer> userID = new HashSet<Integer>();
-        HashSet<Integer> workoutID = new HashSet<Integer>();
-
-        // Hashmaps for Workouts, Users
-        HashMap<Integer, HashMap<Integer, String>> Workouts = new HashMap<Integer, HashMap<Integer, String>>();
-        HashMap<Integer, String> userNames = new HashMap<Integer, String>();
-
-        // Workout types
-        final int RUNNING = 3;
-        final int CYCLING = 4;
-        final int WALKING = 5;
-        final int SWIMMING = 6;
-        final int WEIGHTLIFTING = 7;
-    }
-
-    /* Implementing:
-
-    Add a new User (1)
-    Edit a User (9)
-    Delete a User (10)
-
-     */
-    public static boolean addUser(String name) {
-        return true;
-    }
-    public static boolean editUser(String name) {
-        return true;
-    }
-    public static boolean deleteUser(String name) {
-        return true;
-    }
-
-    /* Implementing:
-
-    Add a workout for a User with date, duration, and workout type (2)
-    Add running details (distance, heart rate, etc.) (3)
-    Add cycling details (distance, heart rate, etc.) (4)
-    Add walking details (distance, heart rate, etc.) (5)
-    Add swimming details (distance, heart rate, etc.) (6)
-    Add weightlifting details (type, reps, sets, weight) (7)
-
-    Using inheritance with Workout class
-     */
-    public static boolean addWorkout(String date, int duration, int workoutType) {
-        return true;
-    }
-
-    public static int[] getAllVehicles() {
-        int[] numbers = new int[5];
-        return numbers;
     }
 }
 
-class Workout {
-    public boolean addWorkoutType(int workoutType) {
-        return true;
+class Vehicle extends Data {
+    // Initialize ID for vehicle's
+    public static int vehicleID = 0;
+
+    // Function to get a new ID for a new vehicle
+    public static int makeNewVehicleID() {
+        vehicleID += 1;
+        return vehicleID;
     }
-    public boolean editWorkoutType(int workoutType) {
-        return true;
+
+    // Hashset for storing vehicle ID's
+    public HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+
+    // Hashmap to store all vehicle details (K=vehicleID, V={detail})
+    public static HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
+    public static HashMap<Integer, String> vehicleNames = new HashMap<Integer, String>();
+    public static HashMap<Integer, Float> vehiclePrices = new HashMap<Integer, Float>();
+    public static HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<Integer, Integer>();
+    public static HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
+    public static HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
+
+    // Function to add general vehicle information
+    public void addVehicle(String type, String name, float price, int horsepower, int mileage, int manufacturingYear) {
+        // Add details of new vehicle into vehicle set/hashmaps w/ keys being new vehicle's ID
+        int newVehicleID = makeNewVehicleID();
+        vehicleIDs.add(newVehicleID);
+        vehicleTypes.put(newVehicleID, type);
+        vehicleNames.put(newVehicleID, name);
+        vehiclePrices.put(newVehicleID, price);
+        vehicleHorsepowers.put(newVehicleID, horsepower);
+        vehicleMileages.put(newVehicleID, mileage);
+        vehicleManufacturingYears.put(newVehicleID, manufacturingYear);
     }
-    public boolean addDistance(float distance) {
-        return true;
+}
+
+// Different Vehicle classes that inherit Vehicle
+
+class Car extends Vehicle {
+    public void addCar(String name, float price, int horsepower, int mileage, int manufacturingYear) {
+        // Add details of new Car into vehicle hashmaps
+        addVehicle("Car", name, price, horsepower, mileage, manufacturingYear);
+
+        // Add specialized Car details (coming soon)
     }
-    public boolean editDistance(float distance) {
-        return true;
+}
+
+class Motorcycle extends Vehicle {
+    public void addMotorcycle(String name, float price, int horsepower, int mileage, int manufacturingYear) {
+        // Add details of new Motorcycle into vehicle hashmaps
+        addVehicle("Motorcycle", name, price, horsepower, mileage, manufacturingYear);
+
+        // Add specialized Motorcycle details (coming soon)
     }
-    public boolean addHeartRate(int rate) {
-        return true;
+}
+
+class Truck extends Vehicle {
+    public void addTruck(String name, float price, int horsepower, int mileage, int manufacturingYear) {
+        // Add details of new Truck into vehicle hashmaps
+        addVehicle("Truck", name, price, horsepower, mileage, manufacturingYear);
+
+        // Add specialized Truck details (coming soon)
+
     }
-    public boolean editHeartRate(int rate) {
-        return true;
+}
+
+class Plane extends Vehicle {
+    public void addPlane(String name, float price, int horsepower, int mileage, int manufacturingYear) {
+        // Add details of new Plane into vehicle hashmaps w/ keys being vehicle ID's
+        addVehicle("Plane", name, price, horsepower, mileage, manufacturingYear);
+
+        // Add specialized Plane details (coming soon)
     }
 }
