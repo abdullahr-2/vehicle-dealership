@@ -9,6 +9,9 @@ public class Menu {
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
+    private static ArrayList<String> options;
+    private static String header;
+
     // Initialize options into ArrayLists
     static {
 
@@ -48,8 +51,37 @@ public class Menu {
         outputDataOptions.add("Compare statistics of two Vehicles");
     }
 
+    /**
+     * Creates and returns a formatted menu message
+     * Note: This function's design is based off the one given in the example video by Dr. Hudson,
+     *       however we have turned that design into a function for better flexibility and reusability
+     *
+     * @param options: an ArrayList of Strings containing the menu options (cannot be null)
+     * @param header: a String that gives context to the user, printed before the menu options
+     * @return a menu message with a header and numbered menu options
+     */
+    private static String getMenuOptions(ArrayList<String> options, String header) {
+        String optMessage = header + "\n \tMenu Options \n";
+
+        // Use string builder so that we can change the content of our string
+        StringBuilder sb = new StringBuilder();
+        sb.append(optMessage);
+
+        // The string printed is formatted as follows:
+        // \t adds a tab to the string
+        // %d attaches a number to the message (the i being looped over), followed by a period
+        // %s attaches the option string to the message (the string at index i in the options ArrayList)
+        // \n adds a new line
+        for (int i = 0; i < options.size(); i++) {
+            sb.append(String.format("\t%d. %s\n", i, options.get(i)));
+        }
+
+        optMessage = sb.toString();
+        return optMessage;
+    }
+
     // Runs the menu loop on the terminal
     public static void menuLoop() {
-
+        System.out.println(getMenuOptions(initialOptions, "Welcome to the car dealership! What would you like to do?"));
     }
 }
