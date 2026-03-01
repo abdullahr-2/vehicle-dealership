@@ -1,3 +1,5 @@
+import java.util.HashMap;
+
 public class Menu {
     public static void main(String[] args) {
         System.out.println("This is the Menu Class of our project");
@@ -31,9 +33,12 @@ Get average price of all Vehicles
 Compare statistics of two Vehicles
 
      */
-
+    HashMap<Integer, String> vehicles = new HashMap<Integer, String>();
+    private static int looping(){
+        return 5;
+    }
+//Some names will still be based off the previous project idea. Will be changed later.
     public static void topThree(String[] args){
-
     }
     public static void topThreeSpecific(String[] args){
 
