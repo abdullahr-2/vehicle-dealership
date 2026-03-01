@@ -9,11 +9,75 @@ import java.util.*;
  */
 
 public class Data {
-    public static void main() {
+    // Initialize ID for vehicle's
+    public static int vehicleID = 0;
 
+    // Function to get a new ID for a new vehicle
+    private static int makeNewVehicleID() {
+        vehicleID += 1;
+        return vehicleID;
+    }
+
+    // Hashset for storing vehicle ID's
+    public static HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+
+    // Hashmap to store all vehicle details (K=vehicleID, V={detail})
+    public static HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
+    public static HashMap<Integer, String> vehicleNames = new HashMap<Integer, String>();
+    public static HashMap<Integer, Float> vehiclePrices = new HashMap<Integer, Float>();
+    public static HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<Integer, Integer>();
+    public static HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
+    public static HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
+
+    // Function to add general vehicle information
+    public static void addVehicle(String type, String name, float price, int horsepower, int mileage, int manufacturingYear) {
+        // Add details of new vehicle into vehicle set/hashmaps w/ keys being new vehicle's ID
+        int newVehicleID = makeNewVehicleID();
+        vehicleIDs.add(newVehicleID);
+        vehicleTypes.put(newVehicleID, type);
+        vehicleNames.put(newVehicleID, name);
+        vehiclePrices.put(newVehicleID, price);
+        vehicleHorsepowers.put(newVehicleID, horsepower);
+        vehicleMileages.put(newVehicleID, mileage);
+        vehicleManufacturingYears.put(newVehicleID, manufacturingYear);
+    }
+
+    // Function to edit vehicle name
+    public static void editVehicleName(int vehicleID, String replacedName) {
+        vehicleNames.replace(vehicleID, replacedName);
+    }
+    // Function to edit vehicle price
+    public static void editVehiclePrice(int vehicleID, float replacedPrice) {
+        vehiclePrices.replace(vehicleID, replacedPrice);
+    }
+    // Function to edit vehicle horsepower
+    public static void editVehicleHorsepower(int vehicleID, int replacedHorsepower) {
+        vehicleHorsepowers.replace(vehicleID, replacedHorsepower);
+    }
+    // Function to edit vehicle mileage
+    public static void editVehicleMileage(int vehicleID, int replacedMilage) {
+        vehicleMileages.replace(vehicleID, replacedMilage);
+    }
+    // Function to edit vehicle manufacturing year
+    public static void editVehicleManufacturingYear(int vehicleID, int replacedManufacturingYear) {
+        vehicleManufacturingYears.replace(vehicleID, replacedManufacturingYear);
+    }
+
+    // Delete a Vehicle and all its attributes
+    public static void deleteVehicle(int vehicleID) {
+        vehicleIDs.remove(vehicleID);
+        vehicleTypes.remove(vehicleID);
+        vehicleNames.remove(vehicleID);
+        vehiclePrices.remove(vehicleID);
+        vehicleHorsepowers.remove(vehicleID);
+        vehicleMileages.remove(vehicleID);
+        vehicleManufacturingYears.remove(vehicleID);
     }
 }
 
+
+// Content for later in project (Includes inheritance)
+/*
 class Vehicle extends Data {
     // Initialize ID for vehicle's
     public static int vehicleID = 0;
@@ -25,7 +89,7 @@ class Vehicle extends Data {
     }
 
     // Hashset for storing vehicle ID's
-    public HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+    public static HashSet<Integer> vehicleIDs = new HashSet<Integer>();
 
     // Hashmap to store all vehicle details (K=vehicleID, V={detail})
     public static HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
@@ -87,3 +151,4 @@ class Plane extends Vehicle {
         // Add specialized Plane details (coming soon)
     }
 }
+ */
