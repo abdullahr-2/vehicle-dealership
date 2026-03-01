@@ -6,6 +6,7 @@ public class Menu {
 
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
+    private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
     private static ArrayList<String> options;
@@ -20,14 +21,20 @@ public class Menu {
         initialOptions.add("Delete a Vehicle");
         initialOptions.add("Get vehicle info from current data");
 
-        editVehicleDataOptions.add("Exit");
+        addVehicleOptions.add("Return to main menu");
+        addVehicleOptions.add("Add a new Car");
+        addVehicleOptions.add("Add a new Motorcycle");
+        addVehicleOptions.add("Add a new Truck");
+        addVehicleOptions.add("Add a new Plane");
+
+        editVehicleDataOptions.add("Return to main menu");
         editVehicleDataOptions.add("Edit Vehicle name");
         editVehicleDataOptions.add("Edit Vehicle price");
         editVehicleDataOptions.add("Edit Vehicle horsepower");
         editVehicleDataOptions.add("Edit Vehicle mileage");
         editVehicleDataOptions.add("Edit Vehicle manufacturing year");
 
-        outputDataOptions.add("Exit");
+        outputDataOptions.add("Return to main menu");
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
         outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
@@ -73,44 +80,168 @@ public class Menu {
         return optMessage;
     }
 
-    /**
-     * Runs the menu loop on the terminal
-     * Note: This function's design is based off the one given in the example video by Dr. Hudson,
-     */
+    // Function that allows the menu to run when run from Main.java
     public static void menuLoop() {
-        String optMessage = getMenuOptions(initialOptions, "Welcome to the car dealership! What would you like to do?");
-        System.out.println(optMessage);
+        runMenu(initialOptions, "Welcome to the vehicle dealership! What would you like to do?");
+        System.out.println("Thanks for visiting the vehicle dealership!");
+    }
 
-        // Get input from user
-        String choice = scanner.nextLine();
-        int option = Integer.parseInt(choice);
+    /**
+     * This function runs the menu display
+     * Note: This function's design is based off the one given in the example video by Dr. Hudson
+     *
+     * @param optionsList: an ArrayList of Strings containing the menu options (cannot be null)
+     * @param header: a String that gives context to the user, printed before the menu options
+     */
+    private static void runMenu(ArrayList<String> optionsList, String header) {
+        int option = -1;
+
+        // Option 0 is always exit
         while (option != 0) {
-            if (option > 0 && option < initialOptions.size()) {
-                System.out.printf("Selected option %d. %s%n", option, initialOptions.get(option));
-                System.out.println("Press any Enter key to continue...");
-                scanner.nextLine();
+            String optMessage = getMenuOptions(optionsList, header);
+            System.out.println(optMessage);
+
+            // Get user input
+            String choice = scanner.nextLine();
+            option = Integer.parseInt(choice);
+
+            if (option > 0 && option < optionsList.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, optionsList.get(option));
             }
 
             switch (option) {
+                case 0 -> System.out.println("Exiting...");
                 case 1 -> addNewVehicle();
                 case 2 -> editVehicleData();
                 case 3 -> deleteVehicle();
                 case 4 -> getVehicleInfo();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
-            System.out.println("Press any Enter key to see menu again...");
-            scanner.nextLine();
-            System.out.println(optMessage);
-            choice = scanner.nextLine();
-            option = Integer.parseInt(choice);
+
+            if (option != 0) {
+                System.out.println("Press Enter to continue...");
+                scanner.nextLine();
+            }
         }
-        System.out.print("Thanks for visiting our car dealership!");
     }
 
+    /**
+     * This is a sub-menu for adding new vehicles
+     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     *
+     * When you choose a valid option that is not 0, it will run the createNewVehicle(vehicleType) function where the vehicleType is a String corresponding the chosen option
+     */
     private static void addNewVehicle() {
+        int option = -1;
+
+        while (option != 0) {
+            String menu = getMenuOptions(addVehicleOptions, "What kind of vehicle would you like to add?");
+
+            System.out.println(menu);
+
+            // Get user input
+            String choice = scanner.nextLine();
+            option = Integer.parseInt(choice);
+
+            switch (option) {
+                case 0 -> System.out.println("Returning to Main Menu...");
+                case 1 -> createNewVehicle("Car");
+                case 2 -> createNewVehicle("Motorcycle");
+                case 3 -> createNewVehicle("Truck");
+                case 4 -> createNewVehicle("Plane");
+                default -> System.out.printf("Option %d not recognized!%n", option);
+            }
+
+            if (option != 0) {
+                System.out.println("Press Enter to continue...");
+                scanner.nextLine();
+            }
+        }
+    }
+
+    /**
+     * This is a sub-menu for editing the data on already existing vehicles
+     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     */
+    private static void editVehicleData() {
+        int option = -1;
+
+        while (option != 0) {
+            String menu = getMenuOptions(editVehicleDataOptions, "What vehicle data would you like to edit?");
+
+            System.out.println(menu);
+
+            // Get user input
+            String choice = scanner.nextLine();
+            option = Integer.parseInt(choice);
+
+            switch (option) {
+                case 0 -> System.out.println("Returning to Main Menu...");
+                case 1 -> System.out.println("a");
+                case 2 -> System.out.println("b");
+                case 3 -> System.out.println("c");
+                case 4 -> System.out.println("d");
+                default -> System.out.printf("Option %d not recognized!%n", option);
+            }
+
+            if (option != 0) {
+                System.out.println("Press Enter to continue...");
+                scanner.nextLine();
+            }
+        }
+    }
+
+    // This allows a user to delete an existing vehicle
+    private static void deleteVehicle() {
+        System.out.println("Chose delete vehicle.");
+    }
+
+    /**
+     * This is a sub-menu for getting vehicle info
+     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     */
+    private static void getVehicleInfo() {
+        int option = -1;
+
+        while (option != 0) {
+            String menu = getMenuOptions(outputDataOptions, "What information would you like?");
+
+            System.out.println(menu);
+
+            // Get user input
+            String choice = scanner.nextLine();
+            option = Integer.parseInt(choice);
+
+            switch (option) {
+                case 0 -> System.out.println("Returning to Main Menu...");
+                case 1 -> System.out.println("1");
+                case 2 -> System.out.println("2");
+                case 3 -> System.out.println("3");
+                case 4 -> System.out.println("4");
+                case 5 -> System.out.println("5");
+                case 6 -> System.out.println("6");
+                case 7 -> System.out.println("7");
+                case 8 -> System.out.println("8");
+                case 9 -> System.out.println("9");
+                case 10 -> System.out.println("10");
+                case 11 -> System.out.println("11");
+                case 12 -> System.out.println("12");
+                case 13 -> System.out.println("13");
+                case 14 -> System.out.println("14");
+                default -> System.out.printf("Option %d not recognized!%n", option);
+            }
+
+            if (option != 0) {
+                System.out.println("Press Enter to continue...");
+                scanner.nextLine();
+            }
+        }
+    }
+
+    private static void createNewVehicle(String vehicleType) {
         boolean success = false;
         do {
-            String vehicleType = getVehicleType();
             String name = getName();
             int horsepower = getHorsepower();
             int mileage = getMileage();
@@ -119,20 +250,6 @@ public class Menu {
             // success = Data.storeNewVehicle(vehicleType, name, horsepower, mileage, manufacturingYear, price);
             success = true;
         } while (!success);
-    }
-
-    private static void editVehicleData() { }
-    private static void deleteVehicle() { }
-    private static void getVehicleInfo() { }
-
-    private static String getVehicleType() {
-        System.out.print("Enter the vehicle type: ");
-        String vehicleType;
-        do {
-            vehicleType = scanner.nextLine().trim();
-        } while(vehicleType.isEmpty());
-
-        return vehicleType;
     }
 
     private static String getName() {
