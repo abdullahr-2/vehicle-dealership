@@ -84,4 +84,66 @@ public class Menu {
     public static void menuLoop() {
         System.out.println(getMenuOptions(initialOptions, "Welcome to the car dealership! What would you like to do?"));
     }
+
+    /*
+    Display all Vehicles
+Display all Vehicles of a specific type
+*/
+
+    public static void displayAll(String[] args){
+
+    }
+
+    public static void displayAllSpecific(String[] args){
+
+    }
+    /*
+List top 3 Vehicles for a specific Vehicle (by mileage)
+List top 3 Vehicles for a specific Vehicle (by horsepower)
+List top 3 Vehicles in general (by mileage)
+List top 3 Vehicles in general (by horsepower)
+List top 3 most expensive Vehicles
+List top 3 cheapest Vehicles
+List top 3 newest Vehicles
+List top 3 oldest Vehicles
+List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
+Get average mileage of all Vehicles
+Get average price of all Vehicles
+Compare statistics of two Vehicles
+
+     */
+
+    public static void topThreeMileageSpecific(String[] args){
+
+    }
+    public static void topThreeHorsepowerSpecific(String[] args){
+
+    }
+    public static void topThreeMileageGeneral(String[] args){
+
+    }
+    public static void topThreeHorsepowerGeneral(String[] args){
+
+    }
+    public static void topThreeExpensive(String[] args){
+
+    }
+    public static void topThreeCheapest(String[] args){
+
+    }
+    public static void topThreeOldest(String[] args){
+
+    }
+    public static void topThreeBest(String[] args){
+
+    }
+    public static int averageMileage(){
+        return 0;
+    }
+    public static int averagePrice(){
+        return 0;
+    }
+    public static void compare(){
+
+    }
 }
