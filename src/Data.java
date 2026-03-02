@@ -2,7 +2,6 @@ import java.util.*;
 
 /**
  * CPSC 233 Project Data file.
- *
  * This file includes a helper class of static functions and storage structures named Data.
  * Collects input from Menu.java, interprets it, then sends an output back to Menu.java
  */
@@ -45,18 +44,22 @@ public class Data {
     public static void editVehicleName(int vehicleID, String replacedName) {
         vehicleNames.replace(vehicleID, replacedName);
     }
+
     // Function to edit vehicle price
     public static void editVehiclePrice(int vehicleID, double replacedPrice) {
         vehiclePrices.replace(vehicleID, replacedPrice);
     }
+
     // Function to edit vehicle horsepower
     public static void editVehicleHorsepower(int vehicleID, int replacedHorsepower) {
         vehicleHorsepowers.replace(vehicleID, replacedHorsepower);
     }
+
     // Function to edit vehicle mileage
     public static void editVehicleMileage(int vehicleID, int replacedMileage) {
         vehicleMileages.replace(vehicleID, replacedMileage);
     }
+
     // Function to edit vehicle manufacturing year
     public static void editVehicleManufacturingYear(int vehicleID, int replacedManufacturingYear) {
         vehicleManufacturingYears.replace(vehicleID, replacedManufacturingYear);
@@ -71,23 +74,6 @@ public class Data {
         vehicleHorsepowers.remove(vehicleID);
         vehicleMileages.remove(vehicleID);
         vehicleManufacturingYears.remove(vehicleID);
-    }
-
-    /* Implementing:
-
-    Add a new User (1)
-    Edit a User (9)
-    Delete a User (10)
-
-     */
-    public static boolean addUser(String name) {
-        return true;
-    }
-    public static boolean editUser(String name) {
-        return true;
-    }
-    public static boolean deleteUser(String name) {
-        return true;
     }
 }
 
