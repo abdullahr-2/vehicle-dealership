@@ -562,10 +562,26 @@ Compare statistics of two Vehicles
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
     public static int averageMileage(){
-        return 0;
-    }
+        ArrayList<Integer> allPower = new ArrayList<>();
+        int i=0;
+        int allAdded=0;
+        for (Integer value : Data.vehicleMileages.values()) {
+            i++;
+            allAdded+=value;
+            }
+        return allAdded/i;
+        }
+
+
     public static int averagePrice(){
-        return 0;
+        ArrayList<Integer> allPower = new ArrayList<>();
+        int i=0;
+        int allAdded=0;
+        for (Double value : Data.vehiclePrices.values()) {
+            i++;
+            allAdded+=value;
+        }
+        return allAdded/i;
     }
     public static void compare(){
 
