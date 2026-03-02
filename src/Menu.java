@@ -438,17 +438,17 @@ Display all Vehicles of a specific type
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
     }
-//
-//    public static void displayAllSpecific(String[] args, String neededType) {
-//        System.out.println(VEHICLE_HEADER);
-//        System.out.println(VEHICLE_SEP);
-//        for(Integer ID: Data.vehicleIDs){
-//            String[] info=getAllVehicles(ID);
-//            if(type.equals(neededType)){
-//                System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
-//            }
-//
-//        }
+
+    public static void displayAllSpecific(String[] args, String neededType) {
+        displayHeader();
+        for(Integer ID: Data.vehicleIDs){
+            String[] info=getAllVehicles(ID);
+            if(info[INDEX_TYPE].equals(neededType)){
+                display(info, ID);
+            }
+        }
+
+    }
 
     /*
 List top 3 Vehicles for a specific Vehicle (by mileage)
