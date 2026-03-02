@@ -396,7 +396,7 @@ public class Menu {
 Display all Vehicles of a specific type
 */
     private static final String VEHICLE_FORMAT= "%-2s, %-4s %-8s %-20s %-8s %-8s %-9s%n";
-    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "ID", "NAME", "MODEL","MANUFACTURING YEAR", "MILLAGE", "HORSEPOWER", "PRICE");
+    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE","MANUFACTURING YEAR", "MILLAGE", "HORSEPOWER", "PRICE");
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
@@ -404,7 +404,14 @@ Display all Vehicles of a specific type
         }
     }
 
-    private static String[] getAllVehicles(int ID){
+    public static final int INDEX_NAME=0;
+    public static final int INDEX_TYPE=1;
+    public static final int INDEX_HORSEPOWER=4;
+    public static final int INDEX_MILEAGE=3;
+    public static final int INDEX_MANUFACTURING_YEAR=2;
+    public static final int INDEX_PRICE=5;
+
+    public static String[] getAllVehicles(int ID){
         String type=Data.vehicleTypes.get(ID);
         String name=Data.vehicleNames.get(ID);
         String price=String.valueOf(Data.vehiclePrices.get(ID));
@@ -413,31 +420,29 @@ Display all Vehicles of a specific type
         String manufacturingYear = String.valueOf(Data.vehicleManufacturingYears.get(ID));
         return new String[]{type, name,price,horsepower,mileage,manufacturingYear};
     }
+
+//    private static void
+
     public static void displayAll(){
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
         for(Integer ID: Data.vehicleIDs){
             String[] info=getAllVehicles(ID);
-            System.out.printf(VEHICLE_FORMAT,ID, info[0], info[1], info[2], info[3], info[4], info[5]);
+            System.out.printf(VEHICLE_FORMAT,ID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_MANUFACTURING_YEAR], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER],info[INDEX_PRICE]);
         }
     }
+//
+//    public static void displayAllSpecific(String[] args, String neededType) {
+//        System.out.println(VEHICLE_HEADER);
+//        System.out.println(VEHICLE_SEP);
+//        for(Integer ID: Data.vehicleIDs){
+//            String[] info=getAllVehicles(ID);
+//            if(type.equals(neededType)){
+//                System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
+//            }
+//
+//        }
 
-    public static void displayAllSpecific(String[] args, String neededType) {
-        System.out.println(VEHICLE_HEADER);
-        System.out.println(VEHICLE_SEP);
-        for(Integer ID: Data.vehicleIDs){
-            String type=Data.vehicleTypes.get(ID);
-            String name=Data.vehicleNames.get(ID);
-            Double price=Data.vehiclePrices.get(ID);
-            int horsepower=Data.vehicleHorsepowers.get(ID);
-            int mileage =Data.vehicleMileages.get(ID);
-            int manufacturingYear =Data.vehicleManufacturingYears.get(ID);
-            if(type.equals(neededType)){
-                System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
-            }
-
-        }
-    }
     /*
 List top 3 Vehicles for a specific Vehicle (by mileage)
 List top 3 Vehicles for a specific Vehicle (by horsepower)
