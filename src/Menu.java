@@ -1,4 +1,3 @@
-import java.net.IDN;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Collections;
@@ -300,7 +299,10 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> System.out.println("1");
+                case 1 -> {
+                    System.out.println("1");
+                    displayAll();
+                }
                 case 2 -> System.out.println("2");
                 case 3 -> System.out.println("3");
                 case 4 -> System.out.println("4");
@@ -401,26 +403,22 @@ Display all Vehicles of a specific type
             VEHICLE_SEP += "-";
         }
     }
-    /*
-    public Object[] getAllVehicles(int ID){
-        String type=Vehicle.vehicleTypes.get(ID);
-        String name=Vehicle.vehicleNames.get(ID);
-        Float price=Vehicle.vehiclePrices.get(ID);
-        int horsepower=Vehicle.vehicleHorsepowers.get(ID);
-        int mileage =Vehicle.vehicleMileages.get(ID);
-        int manufacturingYear =Vehicle.vehicleManufacturingYears.get(ID);
-    }*/
-    public static void displayAll(String[] args){
+
+    private static String[] getAllVehicles(int ID){
+        String type=Data.vehicleTypes.get(ID);
+        String name=Data.vehicleNames.get(ID);
+        String price=String.valueOf(Data.vehiclePrices.get(ID));
+        String horsepower = String.valueOf(Data.vehicleHorsepowers.get(ID));
+        String mileage = String.valueOf(Data.vehicleMileages.get(ID));
+        String manufacturingYear = String.valueOf(Data.vehicleManufacturingYears.get(ID));
+        return new String[]{type, name,price,horsepower,mileage,manufacturingYear};
+    }
+    public static void displayAll(){
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
         for(Integer ID: Data.vehicleIDs){
-            String type=Data.vehicleTypes.get(ID);
-            String name=Data.vehicleNames.get(ID);
-            Double price=Data.vehiclePrices.get(ID);
-            int horsepower=Data.vehicleHorsepowers.get(ID);
-            int mileage =Data.vehicleMileages.get(ID);
-            int manufacturingYear =Data.vehicleManufacturingYears.get(ID);
-            System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
+            String[] info=getAllVehicles(ID);
+            System.out.printf(VEHICLE_FORMAT,ID, info[0], info[1], info[2], info[3], info[4], info[5]);
         }
     }
 
