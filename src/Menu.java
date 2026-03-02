@@ -87,6 +87,85 @@ public class Menu {
     }
 
     /**
+     * Handle choice input from user and test for errors
+     *
+      * @return a choice string which corresponds to an option number given by the menu
+     */
+    private static String getChoice() {
+        String choice = "";
+        do {
+            try {
+                String tempString = scanner.nextLine().trim();
+                int tempInt = Integer.parseInt(tempString);
+                choice = tempString;
+            }
+            catch (NumberFormatException e){
+                System.out.println("Not a number!");
+                System.out.print("Try again: ");
+            }
+        } while (choice.isEmpty());
+        return choice;
+    }
+
+    /**
+     * Gets input string from user and parses  it into an integer
+     * Also handles errors in input
+     *
+     * @param quantityName: a String representing the quantity name of which we are asking an integer for
+     * @return the input string parsed as an integer
+     */
+    private static int getInputInt(String quantityName) {
+        int value = -1;
+
+        while (value <= 0) {
+            System.out.printf("Enter the vehicle's %s: ", quantityName);
+
+            String input = scanner.nextLine().trim();
+
+            try {
+                value = Integer.parseInt(input);
+                if (value <= 0) {
+                    System.out.printf("%s must be greater than 0!%n", quantityName);
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Not a valid integer!");
+            }
+        }
+
+        return value;
+    }
+
+    /**
+     * Gets input string from user and parses it into a double
+     * Also handles errors in input
+     *
+     * @param quantityName: a String representing the quantity name of which we are asking a double for
+     * @return the input string parsed as a double
+     */
+    private static double getInputDouble(String quantityName) {
+        double value = -1;
+
+        while (value <= 0) {
+            System.out.printf("Enter the vehicle's %s: ", quantityName);
+
+            String input = scanner.nextLine().trim();
+
+            try {
+                value = Double.parseDouble(input);
+                if (value <= 0) {
+                    System.out.printf("%s must be greater than 0!%n", quantityName);
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Not a valid number!");
+            }
+        }
+
+        return value;
+    }
+
+    /**
      * This function runs the menu display
      * Note: This function's design is based off the one given in the example video by Dr. Hudson
      *
@@ -102,7 +181,7 @@ public class Menu {
             System.out.println(optMessage);
 
             // Get user input
-            String choice = scanner.nextLine();
+            String choice = getChoice();
             option = Integer.parseInt(choice);
 
             if (option > 0 && option < optionsList.size()) {
@@ -141,7 +220,7 @@ public class Menu {
             System.out.println(menu);
 
             // Get user input
-            String choice = scanner.nextLine();
+            String choice = getChoice();
             option = Integer.parseInt(choice);
 
             switch (option) {
@@ -173,7 +252,7 @@ public class Menu {
             System.out.println(menu);
 
             // Get user input
-            String choice = scanner.nextLine();
+            String choice = getChoice();
             option = Integer.parseInt(choice);
 
             switch (option) {
@@ -289,47 +368,19 @@ public class Menu {
     }
 
     private static int getHorsepower() {
-        System.out.print("Enter the vehicle's horsepower: ");
-        String horsepower = scanner.nextLine().trim();
-        while (horsepower.length() <= 0) {
-            System.out.println("Horsepower cannot be less than or equal to 0!");
-            horsepower = scanner.nextLine();
-        }
-
-        return Integer.parseInt(horsepower);
+        return getInputInt("Horsepower");
     }
 
     private static int getMileage() {
-        System.out.print("Enter the vehicle's mileage: ");
-        String mileage = scanner.nextLine().trim();
-        while (mileage.length() <= 0) {
-            System.out.println("Mileage cannot be less than or equal to 0!");
-            mileage = scanner.nextLine();
-        }
-
-        return Integer.parseInt(mileage);
+        return getInputInt("Mileage");
     }
 
     private static int getManufacturingYear() {
-        System.out.print("Enter the vehicle's manufacturing year: ");
-        String manufacturingYear = scanner.nextLine().trim();
-        while (manufacturingYear.length() <= 0) {
-            System.out.println("Manufacturing year cannot be less than or equal to 0!");
-            manufacturingYear = scanner.nextLine();
-        }
-
-        return Integer.parseInt(manufacturingYear);
+        return getInputInt("Manufacturing Year");
     }
 
     private static double getPrice() {
-        System.out.print("Enter the vehicle's price: $");
-        String price = scanner.nextLine().trim();
-        while (price.length() <= 0) {
-            System.out.println("Price cannot be less than or equal to $0!");
-            price = scanner.nextLine();
-        }
-
-        return Double.parseDouble(price);
+        return getInputDouble("Price");
     }
 
     /*
