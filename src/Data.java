@@ -24,7 +24,7 @@ public class Data {
      * @param vehicleName: a String corresponding to the name of the vehicle which we want to find the vehicle ID of
      * @return an int which is the vehicle ID of the requested vehicle
      */
-    public static ArrayList<Integer> getIDFromName(String vehicleName) {
+    public static ArrayList<Integer> getIDsFromName(String vehicleName) {
         ArrayList<Integer> idList = new ArrayList<>();
 
         for (Integer id : vehicleNames.keySet()) {

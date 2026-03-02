@@ -179,14 +179,14 @@ public class Menu {
      * @return true if there exists a vehicle with the inputted name and ID in Data.java, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
-        ArrayList<Integer> registeredIDs = Data.getIDFromName(name);
+        ArrayList<Integer> registeredIDs = Data.getIDsFromName(name);
         for (Integer registeredID : registeredIDs) {
             if (registeredID == id) {
                 return true;
             }
         }
 
-        System.out.printf("There is no vehicle under the name %s and vehicle ID of %d registered at this dealership! %n", name, id);
+        System.out.printf("%nThere is no vehicle under the name %s and vehicle ID of %d registered at this dealership! %n", name, id);
         return false;
     }
 
@@ -358,7 +358,7 @@ public class Menu {
             success = Data.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
 
             // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
-            int vehicleID = Data.getIDFromName(name).getLast();
+            int vehicleID = Data.getIDsFromName(name).getLast();
 
             System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
             System.out.printf("The %s's vehicle ID is: %d %n", name, vehicleID);
@@ -377,7 +377,7 @@ public class Menu {
             System.out.printf("%nDeleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
         }
         else {
-            System.out.println("No vehicles have been deleted!");
+            System.out.println("No vehicles have been deleted! %n");
         }
         System.out.println("Returning to Main Menu...");
     }
