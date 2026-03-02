@@ -18,6 +18,17 @@ public class Data {
         return newVehicleID;
     }
 
+    // Hashset for storing vehicle ID's
+    private static final HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+
+    // Hashmap to store all vehicle details (K=newVehicleID, V={detail})
+    private static final HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
+    private static final HashMap<Integer, String> vehicleNames = new HashMap<Integer, String>();
+    private static final HashMap<Integer, Double> vehiclePrices = new HashMap<Integer, Double>();
+    private static final HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<Integer, Integer>();
+    private static final HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
+    private static final HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
+
     /**
      * A function which allows us to retrieve a vehicle ID given a vehicle name
      *
@@ -34,17 +45,54 @@ public class Data {
         }
         return idList;
     }
+    public static Set<Integer> getAllVehicleIDs() {
+        return vehicleIDs;
+    }
 
-    // Hashset for storing vehicle ID's
-    public static HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+    public static Map<Integer, String> getNamesMap() {
+        return vehicleNames;
+    }
+    public static Map<Integer, String> getTypesMap() {
+        return vehicleTypes;
+    }
 
-    // Hashmap to store all vehicle details (K=newVehicleID, V={detail})
-    public static HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
-    public static HashMap<Integer, String> vehicleNames = new HashMap<Integer, String>();
-    public static HashMap<Integer, Double> vehiclePrices = new HashMap<Integer, Double>();
-    public static HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<Integer, Integer>();
-    public static HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
-    public static HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
+    public static Map<Integer, Double> getPricesMap() {
+        return vehiclePrices;
+    }
+    public static Map<Integer, Integer> getHorsepowersMap() {
+        return vehicleHorsepowers;
+    }
+
+    public static Map<Integer, Integer> getMileagesMap() {
+        return vehicleMileages;
+    }
+
+    public static Map<Integer, Integer> getManufacturingYearsMap() {
+        return vehicleManufacturingYears;
+    }
+    public static String getVehicleTypeFromID(int vehicleID) {
+        return vehicleTypes.get(vehicleID);
+    }
+
+    public static String getVehicleNameFromID(int vehicleID) {
+        return vehicleNames.get(vehicleID);
+    }
+
+    public static double getVehiclePriceFromID(int vehicleID) {
+        return vehiclePrices.get(vehicleID);
+    }
+
+    public static int getVehicleHorsepowerFromID(int vehicleID) {
+        return vehicleHorsepowers.get(vehicleID);
+    }
+
+    public static int getVehicleMileageFromID(int vehicleID) {
+        return vehicleMileages.get(vehicleID);
+    }
+
+    public static int getVehicleManufacturingYearFromID(int vehicleID) {
+        return vehicleManufacturingYears.get(vehicleID);
+    }
 
     // Function to add general vehicle information
     public static boolean addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
