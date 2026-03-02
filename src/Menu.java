@@ -167,6 +167,16 @@ public class Menu {
         return value;
     }
 
+    private static boolean checkRegisteredVehicle(int id, String name) {
+        if (Data.getIDFromName(name) == id) {
+            return true;
+        }
+        else {
+            System.out.printf("There is no vehicle under the name %s and vehicle ID of %d registered at this dealership! %n", name, id);
+            return false;
+        }
+    }
+
     /**
      * This function runs the menu display
      * Note: This function's design is based off the one given in the example video by Dr. Hudson
@@ -195,7 +205,7 @@ public class Menu {
                 case 0 -> System.out.println("Exiting...");
                 case 1 -> addNewVehicleMenu();
                 case 2 -> editVehicleDataMenu();
-                case 3 -> deleteVehicle();
+                case 3 -> deleteVehicleMenu();
                 case 4 -> getVehicleInfoMenu();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
@@ -274,20 +284,6 @@ public class Menu {
         }
     }
 
-    // This allows a user to delete an existing vehicle
-    private static void deleteVehicle() {
-        System.out.println("Please enter the vehicle's info");
-        String name = getName();
-        int id = getInputInt("ID");
-        if (Data.getIDFromName(name) == id) {
-            Data.deleteVehicle(id);
-            System.out.printf("%nDeleted %s with vehicle ID of #%d. %n", name, id);
-        }
-        else {
-            System.out.printf("There is no vehicle under the name %s and vehicle ID of #%d registered at this dealership! %n", name, id);
-        }
-    }
-
     /**
      * This is a sub-menu for getting vehicle info
      * This is merely a copy of the runMenu() functions but with different text and switch cases
@@ -342,8 +338,23 @@ public class Menu {
 
             int vehicleID = Data.getIDFromName(name);
             System.out.printf("%nNew %s has been added with the name: %s %n", vehicleType, name);
-            System.out.printf("The %s's vehicle ID is: #%d %n", name, vehicleID);
+            System.out.printf("The %s's vehicle ID is: %d %n", name, vehicleID);
         } while (!success);
+    }
+
+    // This allows a user to delete an existing vehicle
+    private static void deleteVehicleMenu() {
+        System.out.println("Please enter the vehicle info you would like to delete");
+        String name = getName();
+        int id = getInputInt("ID");
+        if (checkRegisteredVehicle(id, name)) {
+            Data.deleteVehicle(id);
+            System.out.printf("Deleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
+        }
+        else {
+            System.out.println("No vehicles have been deleted!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
     private static void editVehicleName() {
