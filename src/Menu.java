@@ -1,3 +1,4 @@
+import java.net.IDN;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -97,10 +98,15 @@ Display all Vehicles of a specific type
             VEHICLE_SEP += "-";
         }
     }
-    public void getAllVehicles(){
-
-
-    }
+    /*
+    public Object[] getAllVehicles(int ID){
+        String type=Vehicle.vehicleTypes.get(ID);
+        String name=Vehicle.vehicleNames.get(ID);
+        Float price=Vehicle.vehiclePrices.get(ID);
+        int horsepower=Vehicle.vehicleHorsepowers.get(ID);
+        int mileage =Vehicle.vehicleMileages.get(ID);
+        int manufacturingYear =Vehicle.vehicleManufacturingYears.get(ID);
+    }*/
     public static void displayAll(String[] args){
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
@@ -129,7 +135,6 @@ Display all Vehicles of a specific type
             System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
             }
 
-            //gonna have ot change this. itterate through keys, add VEHICLE_ID, and use that.
         }
     }
     /*
@@ -149,8 +154,24 @@ Compare statistics of two Vehicles
      */
 
     public static void topThreeMileageSpecific(String[] args){
-        //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
-        //Maybe do a new header for that.
+        System.out.println(VEHICLE_HEADER);
+        System.out.println(VEHICLE_SEP);
+        ArrayList<Integer> allMileages = new ArrayList<>();
+        for(Integer key: Vehicle.vehicleMileages) allMileages.add(Vehicle.vehicleMileages.get(key));
+
+        for(Integer ID: Vehicle.vehicleIDs){
+            String type=Vehicle.vehicleTypes.get(ID);
+            String name=Vehicle.vehicleNames.get(ID);
+            Float price=Vehicle.vehiclePrices.get(ID);
+            int horsepower=Vehicle.vehicleHorsepowers.get(ID);
+            int mileage =Vehicle.vehicleMileages.get(ID);
+            int manufacturingYear =Vehicle.vehicleManufacturingYears.get(ID);
+            if(mileage.equals(neededType)) {
+                System.out.printf(VEHICLE_FORMAT, ID, name, type, manufacturingYear, mileage, horsepower, price);
+                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
+                //Maybe do a new header for that.
+            }
+        }
     }
     public static void topThreeHorsepowerSpecific(String[] args){
         //same idea as milage
