@@ -28,29 +28,8 @@ public class Data {
     public static HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
     public static HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
 
-    // Retrieve a vehicle ID from Menu.java when given a name
-    public static int getIDFromName(String vehicleName) {
-        for (Integer id : vehicleNames.keySet()) {
-            if (vehicleNames.get(id).equals(vehicleName)) {
-                return id;
-            }
-        }
-
-        return -1; // Not found
-    }
-
-    /**
-     * Function to add general vehicle information and the information to data structures
-     *
-     * @param type: a String indicating the vehicle type (Car/Motorcycle/Truck/Plane)
-     * @param name: a String registered as the vehicle's name
-     * @param price: a double corresponding to the vehicle's price
-     * @param horsepower:an int corresponding to the vehicle's horsepower
-     * @param mileage: an int corresponding to the vehicle's mileage
-     * @param manufacturingYear: an int corresponding to the vehicle's manufacturing year
-     * @return true if the vehicle was successfully registered, false otherwise
-      */
-    public static boolean addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
+    // Function to add general vehicle information
+    public static void addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
         // Add details of new vehicle into vehicle set/hashmaps w/ keys being new vehicle's ID
         int newVehicleID = makeNewVehicleID();
         vehicleIDs.add(newVehicleID);
@@ -60,64 +39,30 @@ public class Data {
         vehicleHorsepowers.put(newVehicleID, horsepower);
         vehicleMileages.put(newVehicleID, mileage);
         vehicleManufacturingYears.put(newVehicleID, manufacturingYear);
-
-        return true;
     }
 
-    /**
-     * Function to edit the name of a registered vehicle
-     *
-     * @param vehicleID: an int representing a vehicle's registered ID
-     * @param replacedName: a String which is to be the vehicle's new name
-     */
+    // Function to edit vehicle name
     public static void editVehicleName(int vehicleID, String replacedName) {
         vehicleNames.replace(vehicleID, replacedName);
     }
-
-    /**
-     * Function to edit the price of a registered vehicle
-     * @param vehicleID: an int representing a vehicle's registered ID
-     * @param replacedPrice: a double which is to be the vehicle's new price
-     */
+    // Function to edit vehicle price
     public static void editVehiclePrice(int vehicleID, double replacedPrice) {
         vehiclePrices.replace(vehicleID, replacedPrice);
     }
-
-    /**
-     * Function to edit the horsepower of a registered vehicle
-     *
-     * @param vehicleID: an int representing a vehicle's registered ID
-     * @param replacedHorsepower: an int which is to be the vehicle's new horsepower
-     */
+    // Function to edit vehicle horsepower
     public static void editVehicleHorsepower(int vehicleID, int replacedHorsepower) {
         vehicleHorsepowers.replace(vehicleID, replacedHorsepower);
     }
-
-    /**
-     * Function to edit the mileage of a registered vehicle
-     *
-     * @param vehicleID: an int representing a vehicle's registered ID
-     * @param replacedMileage: an int which is to be the vehicle's new horsepower
-     */
+    // Function to edit vehicle mileage
     public static void editVehicleMileage(int vehicleID, int replacedMileage) {
         vehicleMileages.replace(vehicleID, replacedMileage);
     }
-
-    /**
-     * Function to edit the manufacturing year of a registered vehicle
-     *
-     * @param vehicleID: an int representing a vehicle's registered ID
-     * @param replacedManufacturingYear: an int which is to be the vehicle's new horsepower
-     */
+    // Function to edit vehicle manufacturing year
     public static void editVehicleManufacturingYear(int vehicleID, int replacedManufacturingYear) {
         vehicleManufacturingYears.replace(vehicleID, replacedManufacturingYear);
     }
 
-    /**
-     * Function to delete a vehicle (clear all it's information from the data structures)
-     *
-     * @param vehicleID: an int representing a vehicle's registered ID
-     */
+    // Delete a Vehicle and all its attributes
     public static void deleteVehicle(int vehicleID) {
         vehicleIDs.remove(vehicleID);
         vehicleTypes.remove(vehicleID);

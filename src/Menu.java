@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Collections;
+import java.util.List;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
@@ -93,7 +95,7 @@ public class Menu {
     /**
      * Handle choice input from user and test for errors
      *
-      * @return a choice string which corresponds to an option number given by the menu
+     * @return a choice string which corresponds to an option number given by the menu
      */
     private static String getChoice() {
         String choice = "";
@@ -311,7 +313,10 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> System.out.println("1");
+                case 1 -> {
+                    System.out.println("1");
+                    displayAll();
+                }
                 case 2 -> System.out.println("2");
                 case 3 -> System.out.println("3");
                 case 4 -> System.out.println("4");
@@ -429,39 +434,104 @@ public class Menu {
         return getUserInputDouble("Price");
     }
 
+
     /*
     Display all Vehicles
-    Display all Vehicles of a specific type
-    */
-
-    public static void displayAll(String[] args){
-
+Display all Vehicles of a specific type
+*/
+    private static final String VEHICLE_FORMAT= "%-2s, %-4s %-8s %-20s %-8s %-8s %-9s%n";
+    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE","MANUFACTURING YEAR", "MILLAGE", "HORSEPOWER", "PRICE");
+    private static String VEHICLE_SEP = "";
+    static{
+        for (int i = 0; i < VEHICLE_HEADER.length(); i++){
+            VEHICLE_SEP += "-";
+        }
     }
 
-    public static void displayAllSpecific(String[] args){
+    public static final int INDEX_NAME=0;
+    public static final int INDEX_TYPE=1;
+    public static final int INDEX_HORSEPOWER=4;
+    public static final int INDEX_MILEAGE=3;
+    public static final int INDEX_MANUFACTURING_YEAR=2;
+    public static final int INDEX_PRICE=5;
 
+    public static String[] getAllVehicles(int ID){
+        String type=Data.vehicleTypes.get(ID);
+        String name=Data.vehicleNames.get(ID);
+        String price=String.valueOf(Data.vehiclePrices.get(ID));
+        String horsepower = String.valueOf(Data.vehicleHorsepowers.get(ID));
+        String mileage = String.valueOf(Data.vehicleMileages.get(ID));
+        String manufacturingYear = String.valueOf(Data.vehicleManufacturingYears.get(ID));
+        return new String[]{type, name,price,horsepower,mileage,manufacturingYear};
     }
+
+//    private static void
+
+    public static void displayAll(){
+        System.out.println(VEHICLE_HEADER);
+        System.out.println(VEHICLE_SEP);
+        for(Integer ID: Data.vehicleIDs){
+            String[] info=getAllVehicles(ID);
+            System.out.printf(VEHICLE_FORMAT,ID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_MANUFACTURING_YEAR], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER],info[INDEX_PRICE]);
+        }
+    }
+//
+//    public static void displayAllSpecific(String[] args, String neededType) {
+//        System.out.println(VEHICLE_HEADER);
+//        System.out.println(VEHICLE_SEP);
+//        for(Integer ID: Data.vehicleIDs){
+//            String[] info=getAllVehicles(ID);
+//            if(type.equals(neededType)){
+//                System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
+//            }
+//
+//        }
 
     /*
-    List top 3 Vehicles for a specific Vehicle (by mileage)
-    List top 3 Vehicles for a specific Vehicle (by horsepower)
-    List top 3 Vehicles in general (by mileage)
-    List top 3 Vehicles in general (by horsepower)
-    List top 3 most expensive Vehicles
-    List top 3 cheapest Vehicles
-    List top 3 newest Vehicles
-    List top 3 oldest Vehicles
-    List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
-    Get average mileage of all Vehicles
-    Get average price of all Vehicles
-    Compare statistics of two Vehicles
+List top 3 Vehicles for a specific Vehicle (by mileage)
+List top 3 Vehicles for a specific Vehicle (by horsepower)
+List top 3 Vehicles in general (by mileage)
+List top 3 Vehicles in general (by horsepower)
+List top 3 most expensive Vehicles
+List top 3 cheapest Vehicles
+List top 3 newest Vehicles
+List top 3 oldest Vehicles
+List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
+Get average mileage of all Vehicles
+Get average price of all Vehicles
+Compare statistics of two Vehicles
+
      */
 
     public static void topThreeMileageSpecific(String[] args){
+        System.out.println(VEHICLE_HEADER);
+        System.out.println(VEHICLE_SEP);
+        ArrayList<Integer> allMileages = new ArrayList<>();
+        for(Integer value: Data.vehicleMileages.values()) {
+            if(!allMileages.contains(value)){
+                allMileages.add(value);
+            }
+        }
+        allMileages.sort(Collections.reverseOrder());
+        List<Integer> firstThree = allMileages.subList(0, 3);
 
+        for(Integer ID: Data.vehicleIDs){
+            String type=Data.vehicleTypes.get(ID);
+            String name=Data.vehicleNames.get(ID);
+            Double price=Data.vehiclePrices.get(ID);
+            int horsepower=Data.vehicleHorsepowers.get(ID);
+            int mileage =Data.vehicleMileages.get(ID);
+            int manufacturingYear =Data.vehicleManufacturingYears.get(ID);
+            if(!firstThree.contains(mileage)) {
+                System.out.printf(VEHICLE_FORMAT, ID, name, type, manufacturingYear, mileage, horsepower, price);
+                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
+                //Maybe do a new header for that.
+            }
+
+        }
     }
     public static void topThreeHorsepowerSpecific(String[] args){
-
+        //same idea as milage
     }
     public static void topThreeMileageGeneral(String[] args){
 
@@ -470,16 +540,16 @@ public class Menu {
 
     }
     public static void topThreeExpensive(String[] args){
-
+        //Same Idea but with costs included
     }
     public static void topThreeCheapest(String[] args){
 
     }
     public static void topThreeOldest(String[] args){
-
+        //Use cost
     }
     public static void topThreeBest(String[] args){
-
+        // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
     public static int averageMileage(){
         return 0;
