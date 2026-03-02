@@ -276,7 +276,16 @@ public class Menu {
 
     // This allows a user to delete an existing vehicle
     private static void deleteVehicle() {
-        System.out.println("Chose delete vehicle.");
+        System.out.println("Please enter the vehicle's info");
+        String name = getName();
+        int id = getInputInt("ID");
+        if (Data.getIDFromName(name) == id) {
+            Data.deleteVehicle(id);
+            System.out.printf("%nDeleted %s with vehicle ID of #%d. %n", name, id);
+        }
+        else {
+            System.out.printf("There is no vehicle under the name %s and vehicle ID of #%d registered at this dealership! %n", name, id);
+        }
     }
 
     /**
@@ -332,8 +341,8 @@ public class Menu {
             success = Data.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
 
             int vehicleID = Data.getIDFromName(name);
-            System.out.printf("New %s has been added with the name: %s %n", vehicleType, name);
-            System.out.printf("Its vehicle ID is: %d %n", vehicleID);
+            System.out.printf("%nNew %s has been added with the name: %s %n", vehicleType, name);
+            System.out.printf("The %s's vehicle ID is: #%d %n", name, vehicleID);
         } while (!success);
     }
 
