@@ -424,12 +424,19 @@ Display all Vehicles of a specific type
 //    private static void
 
     public static void displayAll(){
-        System.out.println(VEHICLE_HEADER);
-        System.out.println(VEHICLE_SEP);
+        displayHeader();
         for(Integer ID: Data.vehicleIDs){
             String[] info=getAllVehicles(ID);
-            System.out.printf(VEHICLE_FORMAT,ID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_MANUFACTURING_YEAR], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER],info[INDEX_PRICE]);
+            display(info,ID);
         }
+    }
+    public static void display(String [] info, int ID){
+        System.out.printf(VEHICLE_FORMAT,ID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_MANUFACTURING_YEAR], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER],info[INDEX_PRICE]);
+
+    }
+    private static void displayHeader(){
+        System.out.println(VEHICLE_HEADER);
+        System.out.println(VEHICLE_SEP);
     }
 //
 //    public static void displayAllSpecific(String[] args, String neededType) {
