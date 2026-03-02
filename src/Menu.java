@@ -401,6 +401,7 @@ public class Menu {
     private static void editVehicleName() {
         System.out.println("Editing vehicle name");
         getName();
+
     }
 
     private static void editVehiclePrice() {

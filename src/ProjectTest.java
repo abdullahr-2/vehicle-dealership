@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
@@ -8,7 +10,13 @@ class ProjectTest {
         Data.addVehicle("Car", "Honda Accord", 11999.99, 1200, 42, 2001);
     }
 
-    // Testing Data.java
+    // Reset data before each unit test
+    @BeforeEach
+    void reset() {
+        Data.resetData();
+    }
+
+    //----------Testing Data.java----------
     @Test
     void testMakeNewVehicleID() {
         // Since makeNewVehicleID is private in Data, add new Vehicle to test if function works
@@ -24,45 +32,46 @@ class ProjectTest {
     void testAddVehicleType() {
         createExampleVehicle();
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
-        assertEquals("Car", Data.getTypesMap().get(vehicleID), "Can't properly add a vehicle type to the vehicleTypes's hashmap");
+        assertEquals("Car", Data.getVehicleTypeFromID(vehicleID), "Can't properly add a vehicle type to the vehicleTypes's hashmap");
     }
         @Test
     void testAddVehicleName() {
         createExampleVehicle();
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
-        assertEquals("Honda Accord", Data.getNamesMap().get(vehicleID), "Can't properly add a vehicle name to the vehicleName's hashmap");
+        assertEquals("Honda Accord", Data.getVehicleNameFromID(vehicleID), "Can't properly add a vehicle name to the vehicleName's hashmap");
     }
     @Test
     void testAddVehiclePrice() {
         createExampleVehicle();
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
-        assertEquals(11999.99, Data.getPricesMap().get(vehicleID), "Can't properly add a vehicle price to the vehiclePrice's hashmap");
+        assertEquals(11999.99, Data.getVehiclePriceFromID(vehicleID), "Can't properly add a vehicle price to the vehiclePrice's hashmap");
     }
     @Test
     void testAddVehicleHorsepower() {
         createExampleVehicle();
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
-        assertEquals(1200, Data.getHorsepowersMap().get(vehicleID), "Can't properly add a vehicle horsepower to the vehicleHorsepower's hashmap");
+        assertEquals(1200, Data.getVehicleHorsepowerFromID(vehicleID), "Can't properly add a vehicle horsepower to the vehicleHorsepower's hashmap");
     }
     @Test
     void testAddVehicleMileage() {
         createExampleVehicle();
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
-        assertEquals(42, Data.getMileagesMap().get(vehicleID), "Can't properly add a vehicle mileage to the vehicleMileages's hashmap");
+        assertEquals(42, Data.getVehicleMileageFromID(vehicleID), "Can't properly add a vehicle mileage to the vehicleMileages's hashmap");
     }
     @Test
     void testAddVehicleManufacturingYear() {
         createExampleVehicle();
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
-        assertEquals(2001, Data.getManufacturingYearsMap().get(vehicleID), "Can't properly add a vehicle manufacturing year to the vehicleManufacturingYear's hashmap");
+        assertEquals(2001, Data.getVehicleManufacturingYearFromID(vehicleID), "Can't properly add a vehicle manufacturing year to the vehicleManufacturingYear's hashmap");
     }
     @Test
     void testEditVehicleName() {
         createExampleVehicle();
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         Data.editVehicleName(vehicleID, "Honda Civic");
-        assertEquals("Honda Civic", Data.getNamesMap().get(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
+        assertEquals("Honda Civic", Data.getVehicleNameFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
     }
+
     @Test
     void testDeleteVehicle() {
         createExampleVehicle();
