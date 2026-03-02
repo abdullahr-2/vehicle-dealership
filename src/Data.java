@@ -28,8 +28,18 @@ public class Data {
     public static HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
     public static HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
 
+    public static int getIDFromName(String vehicleName) {
+        for (Integer id : vehicleNames.keySet()) {
+            if (vehicleNames.get(id).equals(vehicleName)) {
+                return id;
+            }
+        }
+
+        return -1; // Not found
+    }
+
     // Function to add general vehicle information
-    public static void addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
+    public static boolean addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
         // Add details of new vehicle into vehicle set/hashmaps w/ keys being new vehicle's ID
         int newVehicleID = makeNewVehicleID();
         vehicleIDs.add(newVehicleID);
@@ -39,6 +49,8 @@ public class Data {
         vehicleHorsepowers.put(newVehicleID, horsepower);
         vehicleMileages.put(newVehicleID, mileage);
         vehicleManufacturingYears.put(newVehicleID, manufacturingYear);
+
+        return true;
     }
 
     // Function to edit vehicle name

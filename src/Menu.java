@@ -329,8 +329,11 @@ public class Menu {
             int mileage = getMileage();
             int manufacturingYear = getManufacturingYear();
             double price = getPrice();
-            // success = Data.storeNewVehicle(vehicleType, name, horsepower, mileage, manufacturingYear, price);
-            success = true;
+            success = Data.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
+
+            int vehicleID = Data.getIDFromName(name);
+            System.out.printf("New %s has been added with the name: %s %n", vehicleType, name);
+            System.out.printf("Its vehicle ID is: %d %n", vehicleID);
         } while (!success);
     }
 
