@@ -1,3 +1,4 @@
+import java.lang.reflect.Array;
 import java.util.*;
 
 /**
@@ -23,15 +24,15 @@ public class Data {
      * @param vehicleName: a String corresponding to the name of the vehicle which we want to find the vehicle ID of
      * @return an int which is the vehicle ID of the requested vehicle
      */
-    public static int getIDFromName(String vehicleName) {
+    public static ArrayList<Integer> getIDFromName(String vehicleName) {
+        ArrayList<Integer> idList = new ArrayList<>();
 
         for (Integer id : vehicleNames.keySet()) {
             if (vehicleNames.get(id).equals(vehicleName)) {
-                return id;
+                idList.add(id);
             }
         }
-
-        return -1; // Not found
+        return idList;
     }
 
     // Hashset for storing vehicle ID's
