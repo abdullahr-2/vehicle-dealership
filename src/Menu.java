@@ -51,6 +51,14 @@ public class Menu {
         outputDataOptions.add("Compare statistics of two Vehicles");
     }
 
+    // Function that allows the menu to display when run from Main.java
+    public static void runMenu() {
+        menuLoop(initialOptions, "Welcome to the vehicle dealership! What would you like to do?");
+
+        // Run when menu loop is done
+        System.out.println("Thanks for visiting the vehicle dealership!");
+    }
+
     /**
      * Creates and returns a formatted menu message
      * Note: This function's design is based off the one given in the example video by Dr. Hudson,
@@ -78,12 +86,6 @@ public class Menu {
 
         optMessage = sb.toString();
         return optMessage;
-    }
-
-    // Function that allows the menu to run when run from Main.java
-    public static void menuLoop() {
-        runMenu(initialOptions, "Welcome to the vehicle dealership! What would you like to do?");
-        System.out.println("Thanks for visiting the vehicle dealership!");
     }
 
     /**
@@ -172,7 +174,7 @@ public class Menu {
      * @param optionsList: an ArrayList of Strings containing the menu options (cannot be null)
      * @param header: a String that gives context to the user, printed before the menu options
      */
-    private static void runMenu(ArrayList<String> optionsList, String header) {
+    private static void menuLoop(ArrayList<String> optionsList, String header) {
         int option = -1;
 
         // Option 0 is always exit
