@@ -104,10 +104,7 @@ public class Data {
     public static boolean addWorkout(String date, int duration, int workoutType) {
         return true;
     }
-    public static void running() {
-        ArrayList<Integer> allMileages = new ArrayList<>();
-        for (Integer key : vehicleMileages.values()) allMileages.add(Data.vehicleMileages.get(key));
-    }
+
 }
 
 
