@@ -11,8 +11,7 @@ public class Menu {
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
-    private static ArrayList<String> options;
-    private static String header;
+
 
     // Initialize options into ArrayLists
     static {
@@ -52,6 +51,23 @@ public class Menu {
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
     }
+
+    // Constants for displaying output
+    private static final String VEHICLE_FORMAT= "%-2s %-10s %-10s %-10s %-20s %-5s %-10s %n";
+    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
+    private static String VEHICLE_SEP = "";
+    static{
+        for (int i = 0; i < VEHICLE_HEADER.length(); i++){
+            VEHICLE_SEP += "-";
+        }
+    }
+
+    public static final int INDEX_NAME = 0;
+    public static final int INDEX_TYPE = 1;
+    public static final int INDEX_PRICE = 2;
+    public static final int INDEX_MILEAGE = 3;
+    public static final int INDEX_HORSEPOWER = 4;
+    public static final int INDEX_MANUFACTURING_YEAR = 5;
 
     /**
      * This function is what runs the menuLoop() function and is called from Main.java
@@ -443,40 +459,23 @@ public class Menu {
     Display all Vehicles
 Display all Vehicles of a specific type
 */
-    private static final String VEHICLE_FORMAT= "%-2s, %-4s %-8s %-20s %-8s %-8s %-9s%n";
-    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE","MANUFACTURING YEAR", "MILLAGE", "HORSEPOWER", "PRICE");
-    private static String VEHICLE_SEP = "";
-    static{
-        for (int i = 0; i < VEHICLE_HEADER.length(); i++){
-            VEHICLE_SEP += "-";
-        }
-    }
-
-    public static final int INDEX_NAME=0;
-    public static final int INDEX_TYPE=1;
-    public static final int INDEX_HORSEPOWER=4;
-    public static final int INDEX_MILEAGE=3;
-    public static final int INDEX_MANUFACTURING_YEAR=2;
-    public static final int INDEX_PRICE=5;
 
     public static String[] getAllVehicles(int ID){
-        String type=Data.vehicleTypes.get(ID);
-        String name=Data.vehicleNames.get(ID);
-        String price=String.valueOf(Data.vehiclePrices.get(ID));
+        String type = Data.vehicleTypes.get(ID);
+        String name = Data.vehicleNames.get(ID);
+        String price = String.valueOf(Data.vehiclePrices.get(ID));
         String horsepower = String.valueOf(Data.vehicleHorsepowers.get(ID));
         String mileage = String.valueOf(Data.vehicleMileages.get(ID));
         String manufacturingYear = String.valueOf(Data.vehicleManufacturingYears.get(ID));
-        return new String[]{type, name,price,horsepower,mileage,manufacturingYear};
+        return new String[]{ name, type, price, mileage, horsepower, manufacturingYear};
     }
-
-//    private static void
 
     public static void displayAll(){
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
         for(Integer ID: Data.vehicleIDs){
             String[] info=getAllVehicles(ID);
-            System.out.printf(VEHICLE_FORMAT,ID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_MANUFACTURING_YEAR], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER],info[INDEX_PRICE]);
+            System.out.printf(VEHICLE_FORMAT, ID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
         }
     }
 //
@@ -528,14 +527,14 @@ Compare statistics of two Vehicles
             int manufacturingYear =Data.vehicleManufacturingYears.get(ID);
             if(!firstThree.contains(mileage)) {
                 System.out.printf(VEHICLE_FORMAT, ID, name, type, manufacturingYear, mileage, horsepower, price);
-                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
+                //iterate through keys, and get mileage. Maybe create a function for this. sort, and print highest three.
                 //Maybe do a new header for that.
             }
 
         }
     }
     public static void topThreeHorsepowerSpecific(String[] args){
-        //same idea as milage
+        // same idea as mileage
     }
     public static void topThreeMileageGeneral(String[] args){
 
@@ -553,7 +552,7 @@ Compare statistics of two Vehicles
         //Use cost
     }
     public static void topThreeBest(String[] args){
-        // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
+        // A bit more complicated. Gonna have to create a Scale for each. get the cheapest, best horsepower, best mileage, and newest.
     }
     public static int averageMileage(){
         return 0;
