@@ -1,7 +1,9 @@
+import java.lang.reflect.Array;
 import java.util.*;
 
 /**
  * CPSC 233 Project Data file.
+ *
  * This file includes a helper class of static functions and storage structures named Data.
  * Collects input from Menu.java, interprets it, then sends an output back to Menu.java
  */
@@ -16,6 +18,23 @@ public class Data {
         return newVehicleID;
     }
 
+    /**
+     * A function which allows us to retrieve a vehicle ID given a vehicle name
+     *
+     * @param vehicleName: a String corresponding to the name of the vehicle which we want to find the vehicle ID of
+     * @return an int which is the vehicle ID of the requested vehicle
+     */
+    public static ArrayList<Integer> getIDFromName(String vehicleName) {
+        ArrayList<Integer> idList = new ArrayList<>();
+
+        for (Integer id : vehicleNames.keySet()) {
+            if (vehicleNames.get(id).equals(vehicleName)) {
+                idList.add(id);
+            }
+        }
+        return idList;
+    }
+
     // Hashset for storing vehicle ID's
     public static HashSet<Integer> vehicleIDs = new HashSet<Integer>();
 
@@ -28,7 +47,7 @@ public class Data {
     public static HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
 
     // Function to add general vehicle information
-    public static void addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
+    public static boolean addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
         // Add details of new vehicle into vehicle set/hashmaps w/ keys being new vehicle's ID
         int newVehicleID = makeNewVehicleID();
         vehicleIDs.add(newVehicleID);
@@ -38,28 +57,26 @@ public class Data {
         vehicleHorsepowers.put(newVehicleID, horsepower);
         vehicleMileages.put(newVehicleID, mileage);
         vehicleManufacturingYears.put(newVehicleID, manufacturingYear);
+
+        return true;
     }
 
     // Function to edit vehicle name
     public static void editVehicleName(int vehicleID, String replacedName) {
         vehicleNames.replace(vehicleID, replacedName);
     }
-
     // Function to edit vehicle price
     public static void editVehiclePrice(int vehicleID, double replacedPrice) {
         vehiclePrices.replace(vehicleID, replacedPrice);
     }
-
     // Function to edit vehicle horsepower
     public static void editVehicleHorsepower(int vehicleID, int replacedHorsepower) {
         vehicleHorsepowers.replace(vehicleID, replacedHorsepower);
     }
-
     // Function to edit vehicle mileage
     public static void editVehicleMileage(int vehicleID, int replacedMileage) {
         vehicleMileages.replace(vehicleID, replacedMileage);
     }
-
     // Function to edit vehicle manufacturing year
     public static void editVehicleManufacturingYear(int vehicleID, int replacedManufacturingYear) {
         vehicleManufacturingYears.replace(vehicleID, replacedManufacturingYear);
@@ -74,6 +91,23 @@ public class Data {
         vehicleHorsepowers.remove(vehicleID);
         vehicleMileages.remove(vehicleID);
         vehicleManufacturingYears.remove(vehicleID);
+    }
+
+    /* Implementing:
+
+    Add a new User (1)
+    Edit a User (9)
+    Delete a User (10)
+
+     */
+    public static boolean addUser(String name) {
+        return true;
+    }
+    public static boolean editUser(String name) {
+        return true;
+    }
+    public static boolean deleteUser(String name) {
+        return true;
     }
 }
 
