@@ -17,6 +17,23 @@ public class Data {
         return newVehicleID;
     }
 
+    /**
+     * A function which allows us to retrieve a vehicle ID given a vehicle name
+     *
+     * @param vehicleName: a String corresponding to the name of the vehicle which we want to find the vehicle ID of
+     * @return an int which is the vehicle ID of the requested vehicle
+     */
+    public static int getIDFromName(String vehicleName) {
+
+        for (Integer id : vehicleNames.keySet()) {
+            if (vehicleNames.get(id).equals(vehicleName)) {
+                return id;
+            }
+        }
+
+        return -1; // Not found
+    }
+
     // Hashset for storing vehicle ID's
     public static HashSet<Integer> vehicleIDs = new HashSet<Integer>();
 
@@ -29,7 +46,7 @@ public class Data {
     public static HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
 
     // Function to add general vehicle information
-    public static void addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
+    public static boolean addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
         // Add details of new vehicle into vehicle set/hashmaps w/ keys being new vehicle's ID
         int newVehicleID = makeNewVehicleID();
         vehicleIDs.add(newVehicleID);
@@ -39,6 +56,8 @@ public class Data {
         vehicleHorsepowers.put(newVehicleID, horsepower);
         vehicleMileages.put(newVehicleID, mileage);
         vehicleManufacturingYears.put(newVehicleID, manufacturingYear);
+
+        return true;
     }
 
     // Function to edit vehicle name

@@ -370,7 +370,7 @@ public class Menu {
         int id = getUserInputInt("ID");
         if (checkRegisteredVehicle(id, name)) {
             Data.deleteVehicle(id);
-            System.out.printf("Deleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
+            System.out.printf("%nDeleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
         }
         else {
             System.out.println("No vehicles have been deleted!");
