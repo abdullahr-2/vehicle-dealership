@@ -488,7 +488,23 @@ Compare statistics of two Vehicles
         }
     }
     public static void topThreeHorsepowerSpecific(String[] args){
+        displayHeader();
+        ArrayList<Integer> allPower = new ArrayList<>();
+        for(Integer value: Data.vehicleHorsepowers.values()) {
+            if(!allPower.contains(value)){
+                allPower.add(value);
+            }
+        }
+        allPower.sort(Collections.reverseOrder());
+        List<Integer> firstThree = allPower.subList(0, 3);
+
+        for(Integer ID: Data.vehicleIDs){
+            String[] info=getAllVehicles(ID);
+            if(!firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
+                display(info, ID);
+            }
         //same idea as milage
+        }
     }
     public static void topThreeMileageGeneral(String[] args){
 
