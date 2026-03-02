@@ -89,24 +89,7 @@ public class Data {
     public static boolean deleteUser(String name) {
         return true;
     }
-
-    /* Implementing:
-
-    Add a workout for a User with date, duration, and workout type (2)
-    Add running details (distance, heart rate, etc.) (3)
-    Add cycling details (distance, heart rate, etc.) (4)
-    Add walking details (distance, heart rate, etc.) (5)
-    Add swimming details (distance, heart rate, etc.) (6)
-    Add weightlifting details (type, reps, sets, weight) (7)
-
-    Using inheritance with Workout class
-     */
-    public static boolean addWorkout(String date, int duration, int workoutType) {
-        return true;
-    }
-
 }
-
 
 // Content for later in project (Includes inheritance)
 /*
