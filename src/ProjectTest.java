@@ -5,16 +5,6 @@ import java.sql.Array;
 import java.util.*;
 
 class ProjectTest {
-    @Test
-    void testTrue() {
-        assertTrue(true, "Should be true");
-    }
-
-    @Test
-    void testFalse() {
-        assertFalse(false, "Should be false");
-    }
-
     // Testing Data.java
     @Test
     void testAddVehicle() {
