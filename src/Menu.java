@@ -466,7 +466,7 @@ Compare statistics of two Vehicles
 
      */
 
-    public static void topThreeMileageSpecific(String[] args){
+    public static void topThreeMileageSpecific(String[] args, String neededType){
         displayHeader();
         ArrayList<Integer> allMileages = new ArrayList<>();
         for(Integer value: Data.vehicleMileages.values()) {
@@ -480,14 +480,15 @@ Compare statistics of two Vehicles
         for(Integer ID: Data.vehicleIDs){
             String[] info=getAllVehicles(ID);
             if(!firstThree.contains(Integer.parseInt(info[INDEX_MILEAGE]))) {
-                display(info, ID);
+                if(info[INDEX_TYPE].equals(neededType)){
+                    display(info, ID);
+                }
                 //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
                 //Maybe do a new header for that.
             }
-
         }
     }
-    public static void topThreeHorsepowerSpecific(String[] args){
+    public static void topThreeHorsepowerSpecific(String[] args, String neededType){
         displayHeader();
         ArrayList<Integer> allPower = new ArrayList<>();
         for(Integer value: Data.vehicleHorsepowers.values()) {
@@ -501,16 +502,52 @@ Compare statistics of two Vehicles
         for(Integer ID: Data.vehicleIDs){
             String[] info=getAllVehicles(ID);
             if(!firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
-                display(info, ID);
+                if(info[INDEX_TYPE].equals(neededType)){
+                    display(info, ID);
+                }
             }
         //same idea as milage
         }
     }
     public static void topThreeMileageGeneral(String[] args){
+        displayHeader();
 
+
+        ArrayList<Integer> allMileages = new ArrayList<>();
+        for(Integer value: Data.vehicleMileages.values()) {
+            if(!allMileages.contains(value)){
+                allMileages.add(value);
+            }
+        }
+        allMileages.sort(Collections.reverseOrder());
+        List<Integer> firstThree = allMileages.subList(0, 3);
+
+        for(Integer ID: Data.vehicleIDs){
+            String[] info=getAllVehicles(ID);
+            if(!firstThree.contains(Integer.parseInt(info[INDEX_MILEAGE]))) {
+                    display(info, ID);
+                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
+                //Maybe do a new header for that.
+            }
+        }
     }
-    public static void topThreeHorsepowerGeneral(String[] args){
+    public static void topThreeHorsepowerGeneral(String[] args) {
+        displayHeader();
+        ArrayList<Integer> allPower = new ArrayList<>();
+        for (Integer value : Data.vehicleHorsepowers.values()) {
+            if (!allPower.contains(value)) {
+                allPower.add(value);
+            }
+        }
+        allPower.sort(Collections.reverseOrder());
+        List<Integer> firstThree = allPower.subList(0, 3);
 
+        for (Integer ID : Data.vehicleIDs) {
+            String[] info = getAllVehicles(ID);
+            if (!firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
+                display(info, ID);
+            }
+        }
     }
     public static void topThreeExpensive(String[] args){
         //Same Idea but with costs included
