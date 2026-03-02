@@ -193,10 +193,10 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Exiting...");
-                case 1 -> addNewVehicle();
-                case 2 -> editVehicleData();
+                case 1 -> addNewVehicleMenu();
+                case 2 -> editVehicleDataMenu();
                 case 3 -> deleteVehicle();
-                case 4 -> getVehicleInfo();
+                case 4 -> getVehicleInfoMenu();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -213,7 +213,7 @@ public class Menu {
      *
      * When you choose a valid option that is not 0, it will run the createNewVehicle(vehicleType) function where the vehicleType is a String corresponding the chosen option
      */
-    private static void addNewVehicle() {
+    private static void addNewVehicleMenu() {
         int option = -1;
 
         while (option != 0) {
@@ -245,7 +245,7 @@ public class Menu {
      * This is a sub-menu for editing the data on already existing vehicles
      * This is merely a copy of the runMenu() functions but with different text and switch cases
      */
-    private static void editVehicleData() {
+    private static void editVehicleDataMenu() {
         int option = -1;
 
         while (option != 0) {
@@ -283,7 +283,7 @@ public class Menu {
      * This is a sub-menu for getting vehicle info
      * This is merely a copy of the runMenu() functions but with different text and switch cases
      */
-    private static void getVehicleInfo() {
+    private static void getVehicleInfoMenu() {
         int option = -1;
 
         while (option != 0) {
