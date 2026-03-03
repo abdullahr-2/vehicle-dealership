@@ -419,22 +419,62 @@ public class Menu {
 
     private static void menuEditVehiclePrice() {
         System.out.println("Editing vehicle price");
-        getPrice(true);
+        int id = getVehicleID();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            double newPrice = getPrice(true);
+            Data.editVehiclePrice(id, newPrice);
+            System.out.printf("%nThe vehicle's new price is now %.2f! %n", newPrice);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleHorsepower() {
         System.out.println("Editing vehicle horsepower");
-        getHorsepower(true);
+        int id = getVehicleID();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            int newHorsepower = getHorsepower(true);
+            Data.editVehicleHorsepower(id, newHorsepower);
+            System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newHorsepower);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleMileage() {
         System.out.println("Editing vehicle mileage");
-        getMileage(true);
+        int id = getVehicleID();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            int newMileage = getMileage(true);
+            Data.editVehicleMileage(id, newMileage);
+            System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newMileage);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleManufacturingYear() {
         System.out.println("Editing vehicle manufacturing year");
-        getManufacturingYear(true);
+        int id = getVehicleID();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            int newManufacturingYear = getManufacturingYear(true);
+            Data.editVehicleManufacturingYear(id, newManufacturingYear);
+            System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newManufacturingYear);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
     private static int getVehicleID() {
@@ -456,6 +496,16 @@ public class Menu {
         } while(name.isEmpty());
 
         return name;
+    }
+
+    /**
+     * Prompts the user for the horsepower they will assign their vehicle
+     *
+     * @param editingPrice: a boolean for if the price is being assigned to an already registered vehicle
+     * @return the inputted price parsed as a double
+     */
+    private static double getPrice(boolean editingPrice) {
+        return getUserInputDouble("Price", editingPrice);
     }
 
     /**
@@ -488,17 +538,6 @@ public class Menu {
         return getUserInputInt("Manufacturing Year", editingManufacturingYear);
     }
 
-    /**
-     * Prompts the user for the horsepower they will assign their vehicle
-     *
-     * @param editingPrice: a boolean for if the price is being assigned to an already registered vehicle
-     * @return the inputted price parsed as a double
-     */
-    private static double getPrice(boolean editingPrice) {
-        return getUserInputDouble("Price", editingPrice);
-    }
-
-
     /*
     Display all Vehicles
 Display all Vehicles of a specific type
@@ -507,7 +546,7 @@ Display all Vehicles of a specific type
     public static String[] getAllVehiclesInfo(int id){
         String type = Data.getVehicleTypeFromID(id);
         String name = Data.getVehicleNameFromID(id);
-        String price = String.valueOf(Data.getVehiclePriceFromID(id));
+        String price = String.format("%.2f", Data.getVehiclePriceFromID(id)); // Rounds displayed price to two decimals
         String horsepower = String.valueOf(Data.getVehicleHorsepowerFromID(id));
         String mileage = String.valueOf(Data.getVehicleMileageFromID(id));
         String manufacturingYear = String.valueOf(Data.getVehicleManufacturingYearFromID(id));
