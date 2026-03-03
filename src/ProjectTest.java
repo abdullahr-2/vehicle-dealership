@@ -64,12 +64,28 @@ class ProjectTest {
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(2001, Data.getVehicleManufacturingYearFromID(vehicleID), "Can't properly add a vehicle manufacturing year to the vehicleManufacturingYear's hashmap");
     }
+
+    @Test
+    void testAddTwoVehiclesTypesSameName() {
+        createExampleVehicle();
+        Data.addVehicle("Plane", "Honda Accord", 42.67, 2000, 5000, 2041);
+        assertEquals(2, Data.getIDsFromName("Honda Accord").size(), "There should be two vehicles registered even if they have the same name");
+    }
+
+    @Test
+    void testAddTwoCarsSameName() {
+        createExampleVehicle();
+        Data.addVehicle("Car", "Honda Accord", 42.67, 2000, 5000, 2041);
+        assertEquals(2, Data.getIDsFromName("Honda Accord").size(), "There should be two cars registered even if they have the same name");
+    }
+
     @Test
     void testEditVehicleName() {
         createExampleVehicle();
         int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         Data.editVehicleName(vehicleID, "Honda Civic");
         assertEquals("Honda Civic", Data.getVehicleNameFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
+        assertTrue(Data.getIDsFromName("Honda Accord").isEmpty(), "There should be no vehicle registered under its old name");
     }
 
     @Test
