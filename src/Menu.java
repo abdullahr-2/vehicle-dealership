@@ -604,11 +604,11 @@ public class Menu {
     }
 
     private static void displayVehicleCount() {
-        System.out.printf("The count of all vehicles is: %d %n", Data.getVehicleCount("General"));
-        System.out.printf("The count of cars is: %d %n", Data.getVehicleCount("Car"));
-        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCount("Motorcycle"));
-        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCount("Truck"));
-        System.out.printf("The count of planes is: %d %n", Data.getVehicleCount("Plane"));
+        System.out.printf("The count of all vehicles is: %d %n", Data.getGeneralVehicleCount());
+        System.out.printf("The count of cars is: %d %n", Data.getVehicleCountByType("Car"));
+        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCountByType("Motorcycle"));
+        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCountByType("Truck"));
+        System.out.printf("The count of planes is: %d %n", Data.getVehicleCountByType("Plane"));
     }
 
 
