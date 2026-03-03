@@ -23,41 +23,48 @@ class ProjectTest {
         createExampleVehicle();
         assertEquals(1, Data.newVehicleID, "makeNewVehicleID logic is false");
     }
+
     @Test
     void testAddVehicleID() {
         createExampleVehicle();
         assertEquals(1, new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst(), "Can't properly add a vehicle ID to the vehicleID's hashset");
     }
+
     @Test
     void testAddVehicleType() {
         createExampleVehicle();
         int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
         assertEquals("Car", Data.getVehicleTypeFromID(vehicleID), "Can't properly add a vehicle type to the vehicleTypes's hashmap");
     }
-        @Test
+
+    @Test
     void testAddVehicleName() {
         createExampleVehicle();
         int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
         assertEquals("Honda Accord", Data.getVehicleNameFromID(vehicleID), "Can't properly add a vehicle name to the vehicleName's hashmap");
     }
+
     @Test
     void testAddVehiclePrice() {
         createExampleVehicle();
         int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(11999.99, Data.getVehiclePriceFromID(vehicleID), "Can't properly add a vehicle price to the vehiclePrice's hashmap");
     }
+
     @Test
     void testAddVehicleHorsepower() {
         createExampleVehicle();
         int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(1200, Data.getVehicleHorsepowerFromID(vehicleID), "Can't properly add a vehicle horsepower to the vehicleHorsepower's hashmap");
     }
+
     @Test
     void testAddVehicleMileage() {
         createExampleVehicle();
         int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(42, Data.getVehicleMileageFromID(vehicleID), "Can't properly add a vehicle mileage to the vehicleMileages's hashmap");
     }
+
     @Test
     void testAddVehicleManufacturingYear() {
         createExampleVehicle();
@@ -80,12 +87,28 @@ class ProjectTest {
     }
 
     @Test
-    void testEditVehicleName() {
+    void testEditVehicleSingleInfo() {
         createExampleVehicle();
-        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+
         Data.editVehicleName(vehicleID, "Honda Civic");
+
         assertEquals("Honda Civic", Data.getVehicleNameFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
         assertTrue(Data.getIDsFromName("Honda Accord").isEmpty(), "There should be no vehicle registered under its old name");
+    }
+
+    @Test
+    void testEditVehicleMultipleInfo() {
+        createExampleVehicle();
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+
+        Data.editVehicleName(vehicleID, "Honda Odyssey");
+        Data.editVehicleManufacturingYear(vehicleID, 1994);
+
+        assertEquals("Honda Odyssey", Data.getVehicleNameFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
+        assertTrue(Data.getIDsFromName("Honda Accord").isEmpty(), "There should be no vehicle registered under its old name");
+
+        assertEquals(1994, Data.getVehicleManufacturingYearFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleManufacturingYear's hashmap");
     }
 
     @Test
@@ -114,7 +137,9 @@ class ProjectTest {
 
     @Test
     void testGetVehicleInfoOnInvalidID() {
-        assertEquals(Data.getVehicleInfo(5), null, "Should not retrieve info for non-existent vehicle ID");
+        assertNull(Data.getVehicleInfo(5), "Should not retrieve info for non-existent vehicle ID");
+        assertNull(Data.getVehicleInfo(-1), "Should not retrieve info for negative vehicle ID");
+        assertNull(Data.getVehicleInfo(0), "Should not retrieve info for zero vehicle ID");
     }
 
     @Test
