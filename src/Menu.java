@@ -40,15 +40,12 @@ public class Menu {
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
         outputDataOptions.add("Display count of Vehicles");
-        outputDataOptions.add("List Top 3 Vehicles (by mileage)");
-        outputDataOptions.add("List Top 3 Vehicles (by horsepower)");
-        outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
-        outputDataOptions.add("List Top 3 Vehicles of a specific type (by horsepower)");
+        outputDataOptions.add("List Top 3 Vehicles by mileage");
+        outputDataOptions.add("List Top 3 Vehicles by horsepower");
         outputDataOptions.add("List Top 3 most expensive Vehicles");
         outputDataOptions.add("List Top 3 cheapest Vehicles");
         outputDataOptions.add("List Top 3 newest Vehicles");
         outputDataOptions.add("List Top 3 oldest Vehicles");
-        outputDataOptions.add("List Top 3 best Vehicles all around");
         outputDataOptions.add("Get average mileage of all Vehicles");
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
@@ -60,6 +57,14 @@ public class Menu {
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
+            VEHICLE_SEP += "-";
+        }
+    }
+
+    private static final String VEHICLE_FORMAT_COMPARE = "%-20s %-2s %-12s %-2s %-12s %n";
+    private static final String VEHICLE_HEADER_COMPARE = String.format(VEHICLE_FORMAT_COMPARE, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
+    static{
+        for (int i = 0; i < VEHICLE_HEADER_COMPARE.length(); i++){
             VEHICLE_SEP += "-";
         }
     }
@@ -246,6 +251,7 @@ public class Menu {
             }
 
             if (option != 0) {
+                System.out.println();
                 System.out.println("Press Enter to continue...");
                 scanner.nextLine();
             }
@@ -343,16 +349,13 @@ public class Menu {
                 case 4 -> displayVehicleCount();
                 case 5 -> topThreeMileageGeneral();
                 case 6 -> topThreeHorsepowerGeneral();
-                case 7 -> System.out.println("7"); // Specific
-                case 8 -> System.out.println("8"); // Specific
-                case 9 -> topThreeExpensive();
-                case 10 -> topThreeCheapest();
-                case 11 -> System.out.println("11"); //Top Three Newest
-                case 12 -> topThreeOldest();
-                case 13 -> System.out.println("13"); //Top Three Best
-                case 14 -> displayAverageMileage();
-                case 15 -> displayAveragePrice();
-                case 16 -> compare();
+                case 7 -> topThreeExpensive();
+                case 8 -> topThreeCheapest();
+                case 9 -> System.out.println("11"); //Top Three Newest
+                case 10 -> topThreeOldest();
+                case 11 -> displayAverageMileage();
+                case 12 -> displayAveragePrice();
+                case 13 -> compareTwoVehicles();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -722,13 +725,6 @@ Compare statistics of two Vehicles
             }
         }
     }
-    private static final String VEHICLE_FORMAT_CUSTOM = "%-20s %-2s %-12s %-2s %-12s %n";
-    private static final String VEHICLE_HEADER_CUSTOM = String.format(VEHICLE_FORMAT_CUSTOM, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
-    static{
-        for (int i = 0; i < VEHICLE_HEADER_CUSTOM.length(); i++){
-            VEHICLE_SEP += "-";
-        }
-    }
 
     public static void topThreeBest(String[] args){
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
@@ -759,26 +755,44 @@ Compare statistics of two Vehicles
         System.out.printf("%nThe average price is: %s %n", formattedPrice);
     }
 
-    public static int getID(int vehicleNumber){
-        System.out.printf("What is Vehicle's %s ID", vehicleNumber);
-        String tempString = scanner.nextLine().trim();
-        return Integer.parseInt(tempString);
+    private static int getVehicleIDForCompare(int vehicleNumber){
+        int value = -1;
 
+        while (value <= 0) {
+            System.out.printf("Enter the vehicle ID of vehicle %d: ", vehicleNumber);
+
+            String input = scanner.nextLine().trim();
+
+            try {
+                value = Integer.parseInt(input);
+                if (value <= 0) {
+                    System.out.printf("%d must be greater than 0!%n", vehicleNumber);
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Not a valid integer!");
+            }
+        }
+
+        return value;
     }
-    public static void compare(){
-        System.out.println(VEHICLE_HEADER_CUSTOM);
+    public static void compareTwoVehicles(){
+        int vehicleOneId = getVehicleIDForCompare(1);
+        int vehicleTwoId = getVehicleIDForCompare(2);
+
+        String[] vehicleOneInfo = Data.getVehiclesInfo(vehicleOneId);
+        String[] vehicleTwoInfo = Data.getVehiclesInfo(vehicleTwoId);
+
+        System.out.println(VEHICLE_HEADER_COMPARE);
         System.out.println(VEHICLE_SEP);
-        int vehicleOneId=getID(1);
-        int vehicleTwoId=getID(2);
-        String[] vehicleOneInfo=Data.getVehiclesInfo(getID(1));
-        String[] vehicleTwoInfo=Data.getVehiclesInfo(getID(2));
-        System.out.printf(VEHICLE_FORMAT_CUSTOM, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
-        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Name", "|", vehicleOneInfo[INDEX_NAME], "|", vehicleTwoInfo[INDEX_NAME]);
-        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Type", "|", vehicleOneInfo[INDEX_TYPE], "|", vehicleTwoInfo[INDEX_TYPE]);
-        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], "|", vehicleTwoInfo[INDEX_MILEAGE]);
-        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], "|", vehicleTwoInfo[INDEX_HORSEPOWER]);
-        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], "|", vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
-        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Price", "|", vehicleOneInfo[INDEX_PRICE], "|", vehicleTwoInfo[INDEX_PRICE]);
+
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], "|", vehicleTwoInfo[INDEX_NAME]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], "|", vehicleTwoInfo[INDEX_TYPE]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], "|", vehicleTwoInfo[INDEX_MILEAGE]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], "|", vehicleTwoInfo[INDEX_HORSEPOWER]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], "|", vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], "|", vehicleTwoInfo[INDEX_PRICE]);
 
 
     }
