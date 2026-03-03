@@ -1,4 +1,3 @@
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -171,5 +170,24 @@ class ProjectTest {
         int carCount = Data.getVehicleCountByType("Car");
         assertNotEquals(1, carCount, "There should be no cars counted");
         assertTrue(Data.getTypesMap().isEmpty(), "Types map should be empty");
+    }
+
+    @Test
+    void testGetAverageForOne() {
+        // Price: 11999.99, Horsepower: 1200, Mileage: 42, Year: 2001
+        createExampleVehicle();
+
+        double calculatedAveragePrice = Data.getAverage(new ArrayList<>(Data.getPricesMap().values()));
+        double expectedAveragePrice = 11999.99;
+        assertEquals(expectedAveragePrice, calculatedAveragePrice, "Calculated average price not equal to expected");
+
+        ArrayList<Double> mileagesList = new ArrayList<>();
+        for (int num : new ArrayList<>(Data.getMileagesMap().values())) {
+            mileagesList.add((double) num);
+        }
+        double calculatedAverageMileage = Data.getAverage(mileagesList);
+        double expectedAverageMileage = 42;
+        assertEquals(expectedAverageMileage, calculatedAverageMileage, "Calculated average mileage not equal to expected");
+
     }
 }
