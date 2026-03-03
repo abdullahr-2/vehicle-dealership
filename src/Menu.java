@@ -630,7 +630,7 @@ Compare statistics of two Vehicles
 
      */
 
-    public static void topThreeMileageGeneral(){
+    private static void topThreeMileageGeneral(){
         displayHeader();
         ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
 
@@ -642,7 +642,7 @@ Compare statistics of two Vehicles
             }
         }
     }
-    public static void topThreeHorsepowerGeneral() {
+    private static void topThreeHorsepowerGeneral() {
         displayHeader();
 
         ArrayList<Integer> allHorsepower = new ArrayList<>();
@@ -661,7 +661,7 @@ Compare statistics of two Vehicles
             }
         }
     }
-    public static void topThreeExpensive(){
+    private static void topThreeExpensive(){
         //Same Idea but with costs included
         displayHeader();
         ArrayList<Double> allPrices = new ArrayList<>();
@@ -680,16 +680,16 @@ Compare statistics of two Vehicles
             }
         }
     }
-    public static void topThreeCheapest(String[] args){
+    private static void topThreeCheapest(String[] args){
 
     }
-    public static void topThreeOldest(String[] args){
+    private static void topThreeOldest(String[] args){
         //Use cost
     }
-    public static void topThreeBest(String[] args){
+    private static void topThreeBest(String[] args){
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
-    public static void displayAverageMileage(){
+    private static void displayAverageMileage(){
         ArrayList<Integer> intMileagesList = new ArrayList<>(Data.getMileagesMap().values());
         ArrayList<Double> doubleMileagesList = new ArrayList<>();
         for (int num : intMileagesList) {
@@ -700,9 +700,10 @@ Compare statistics of two Vehicles
         System.out.printf("%nThe average mileage is: %f %n", averageMileage);
     }
 
-    public static void displayAveragePrice(){
+    private static void displayAveragePrice(){
         ArrayList<Double> pricesList = new ArrayList<>(Data.getPricesMap().values());
         double averagePrice = Data.getAverage(pricesList);
+
         String formattedPrice = String.format("%.2f", averagePrice);
         System.out.printf("%nThe average price is: %s %n", formattedPrice);
     }

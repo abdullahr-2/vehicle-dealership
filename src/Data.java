@@ -205,15 +205,15 @@ public class Data {
     }
 
     public static double getAverage(ArrayList<Double> numList) {
-        double totalPrice = 0;
+        double sum = 0;
         int count = 0;
 
-        for (double price : numList ) {
-            totalPrice += price;
+        for (double quantity : numList ) {
+            sum += quantity;
             count++;
         }
 
-        return totalPrice/count;
+        return sum / count;
     }
 }
 
