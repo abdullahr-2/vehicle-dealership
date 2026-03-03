@@ -79,4 +79,28 @@ class ProjectTest {
         Data.deleteVehicle(vehicleID);
         assertTrue(Data.getNamesMap().isEmpty(), "Can't properly remove a vehicle");
     }
+
+    @Test
+    void testVehicleCountGeneral() {
+        createExampleVehicle();
+        int vehicleCount = Data.getVehicleCount("General");
+        assertEquals(1, vehicleCount, "There should only be one vehicle counted");
+        assertEquals(1, Data.getAllVehicleIDs().size(), "Vehicle ID's set should have one item");
+    }
+
+    @Test
+    void testVehicleCountSpecific() {
+        createExampleVehicle();
+        int carCount = Data.getVehicleCount("Car");
+        assertEquals(1, carCount, "There should only be one car counted");
+        assertEquals(1, Data.getTypesMap().size(), "Types map should have one item");
+    }
+
+    @Test
+    void testVehicleCountForEmpty() {
+        // In this case, an example vehicle is not created
+        int vehicleCount = Data.getVehicleCount("General");
+        assertNotEquals(1, vehicleCount, "There should be no vehicles registered");
+        assertTrue(Data.getAllVehicleIDs().isEmpty(), "The set of vehicle ID's should be empty");
+    }
 }

@@ -39,10 +39,11 @@ public class Menu {
         outputDataOptions.add("Display a specific Vehicle's information");
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
-        outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
-        outputDataOptions.add("List Top 3 Vehicles of a specific type (by horsepower)");
+        outputDataOptions.add("Display count of Vehicles");
         outputDataOptions.add("List Top 3 Vehicles (by mileage)");
         outputDataOptions.add("List Top 3 Vehicles (by horsepower)");
+        outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
+        outputDataOptions.add("List Top 3 Vehicles of a specific type (by horsepower)");
         outputDataOptions.add("List Top 3 most expensive Vehicles");
         outputDataOptions.add("List Top 3 cheapest Vehicles");
         outputDataOptions.add("List Top 3 newest Vehicles");
@@ -312,7 +313,7 @@ public class Menu {
             }
 
             if (option != 0) {
-                System.out.println("Press Enter to continue...");
+                System.out.printf("%nPress Enter to continue... %n");
                 scanner.nextLine();
             }
         }
@@ -338,8 +339,8 @@ public class Menu {
                 case 0 -> System.out.println("Returning to Main Menu...");
                 case 1 -> displayVehicleInfo();
                 case 2 -> displayAllVehicleInfo();
-                case 3 -> System.out.println("3");
-                case 4 -> System.out.println("4");
+                case 3 -> displayAllVehicleInfoSpecificType();
+                case 4 -> displayVehicleCount();
                 case 5 -> System.out.println("5");
                 case 6 -> System.out.println("6");
                 case 7 -> System.out.println("7");
@@ -413,7 +414,6 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehiclePrice() {
@@ -428,7 +428,6 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleHorsepower() {
@@ -443,7 +442,6 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleMileage() {
@@ -458,7 +456,6 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleManufacturingYear() {
@@ -495,6 +492,22 @@ public class Menu {
         } while(name.isEmpty());
 
         return name;
+    }
+
+    /**
+     * Prompts the user for the vehicle type
+     * This will mainly be used when user's need info for vehicles of a specific type
+     *
+     * @return the inputted type String
+     */
+    private static String getTypeInput() {
+        System.out.print("Enter the vehicle type (Car/Motorcycle/Truck/Plane): ");
+        String type;
+        do {
+            type = scanner.nextLine().trim();
+        } while(type.isEmpty());
+
+        return type;
     }
 
     /**
@@ -537,56 +550,66 @@ public class Menu {
         return getUserInputInt("Manufacturing Year", editingManufacturingYear);
     }
 
+    private static void displayHeader() {
+        System.out.println(VEHICLE_HEADER);
+        System.out.println(VEHICLE_SEP);
+    }
+
+    private static void displayFormattedInfo(int vehicleID) {
+        String[] info = Data.getVehiclesInfo(vehicleID);
+        System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+    }
+
     /*
+    New idea: Display vehicle counts
     New idea: Display a vehicle's info
     Display all Vehicles
     Display all Vehicles of a specific type
 */
 
-    public static String[] getVehiclesInfo(int id){
-        String type = Data.getVehicleTypeFromID(id);
-        String name = Data.getVehicleNameFromID(id);
-        String price = String.format("%.2f", Data.getVehiclePriceFromID(id)); // Rounds displayed price to two decimals
-        String horsepower = String.valueOf(Data.getVehicleHorsepowerFromID(id));
-        String mileage = String.valueOf(Data.getVehicleMileageFromID(id));
-        String manufacturingYear = String.valueOf(Data.getVehicleManufacturingYearFromID(id));
-        return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
-    }
-
-    public static void displayVehicleInfo(){
+    private static void displayVehicleInfo(){
         int id = getVehicleIDInput();
         String name = getNameInput(false);
 
         if (checkRegisteredVehicle(id, name)) {
-            System.out.println(VEHICLE_HEADER);
-            System.out.println(VEHICLE_SEP);
-
-            String[] info = getVehiclesInfo(id);
-            System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+            displayHeader();
+            displayFormattedInfo(id);
         }
-        System.out.printf("%nReturning to Main Menu... %n");
     }
 
-    public static void displayAllVehicleInfo(){
-        System.out.println(VEHICLE_HEADER);
-        System.out.println(VEHICLE_SEP);
+    private static void displayAllVehicleInfo(){
+        displayHeader();
 
         for(Integer id: Data.getAllVehicleIDs()){
-            String[] info = getVehiclesInfo(id);
-            System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+            displayFormattedInfo(id);
         }
     }
-//
-//    public static void displayAllSpecific(String[] args, String neededType) {
-//        System.out.println(VEHICLE_HEADER);
-//        System.out.println(VEHICLE_SEP);
-//        for(Integer ID: Data.vehicleIDs){
-//            String[] info=getAllVehicles(ID);
-//            if(type.equals(neededType)){
-//                System.out.printf(VEHICLE_FORMAT,ID, name, type, manufacturingYear, mileage, horsepower, price);
-//            }
-//
-//        }
+
+    private static void displayAllVehicleInfoSpecificType() {
+        String neededType = getTypeInput();
+
+        // First check if the vehicle type is even registered
+        if (Data.getTypesMap().containsValue(neededType)) {
+            displayHeader();
+
+            for (Integer id : Data.getTypesMap().keySet()) {
+                if (Data.getTypesMap().get(id).equals(neededType)) {
+                    displayFormattedInfo(id);
+                }
+            }
+        }
+        else {
+            System.out.printf("There is no vehicle in this dealership with type %s %n", neededType);
+        }
+    }
+
+    private static void displayVehicleCount() {
+        System.out.printf("The count of all vehicles is: %d %n", Data.getVehicleCount("General"));
+        System.out.printf("The count of cars is: %d %n", Data.getVehicleCount("Car"));
+        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCount("Motorcycle"));
+        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCount("Truck"));
+        System.out.printf("The count of planes is: %d %n", Data.getVehicleCount("Plane"));
+    }
 
     /*
 List top 3 Vehicles for a specific Vehicle (by mileage)
@@ -617,14 +640,9 @@ Compare statistics of two Vehicles
         List<Integer> firstThree = allMileages.subList(0, 3);
 
         for (Integer id: Data.getAllVehicleIDs()){
-            String type = Data.getVehicleTypeFromID(id);
-            String name = Data.getVehicleNameFromID(id);
-            double price = Data.getVehiclePriceFromID(id);
-            int horsepower = Data.getVehicleHorsepowerFromID(id);
-            int mileage = Data.getVehicleMileageFromID(id);
-            int manufacturingYear = Data.getVehicleManufacturingYearFromID(id);
-            if (!firstThree.contains(mileage)) {
-                System.out.printf(VEHICLE_FORMAT, id, name, type, manufacturingYear, mileage, horsepower, price);
+            String[] info = Data.getVehiclesInfo(id);
+            if (!firstThree.contains(info[INDEX_MILEAGE])) {
+                System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
                 //iterate through keys, and get mileage. Maybe create a function for this. sort, and print highest three.
                 //Maybe do a new header for that.
             }
