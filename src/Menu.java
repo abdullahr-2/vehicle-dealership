@@ -370,21 +370,17 @@ public class Menu {
      * @param vehicleType: a String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
     private static void registerNewVehicle(String vehicleType) {
-        boolean success = false;
-        do {
-            String name = getNameInput(false);
-            int horsepower = getHorsepowerInput(false);
-            int mileage = getMileageInput(false);
-            int manufacturingYear = getManufacturingYearInput(false);
-            double price = getPriceInput(false);
-            success = Data.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
+        String name = getNameInput(false);
+        int horsepower = getHorsepowerInput(false);
+        int mileage = getMileageInput(false);
+        int manufacturingYear = getManufacturingYearInput(false);
+        double price = getPriceInput(false);
+        Data.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
 
-            // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
-            int vehicleID = Data.getIDsFromName(name).getLast();
+        // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
+        int vehicleID = Data.getIDsFromName(name).getLast();
 
-            System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
-            System.out.printf("The %s's vehicle ID is: %d %n", name, vehicleID);
-        } while (!success);
+        System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
     }
 
     /**
@@ -413,7 +409,7 @@ public class Menu {
             System.out.printf("%nThe vehicle's new name is now %s! %n", newName);
         }
         else {
-            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.printf("There is currently no vehicle here with that vehicle %d! %n", id);
             System.out.println("No vehicles have been edited!");
         }
     }
@@ -552,23 +548,29 @@ public class Menu {
         return getUserInputInt("Manufacturing Year", editingManufacturingYear);
     }
 
+    /**
+     * Display the header design for output
+      */
     private static void displayHeader() {
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
     }
 
+    /**
+     * Displays the information of a requested vehicleID in the proper format
+     * @param vehicleID: the ID of the vehicle whose information will be displayed
+     *
+     */
     private static void displayFormattedInfo(int vehicleID) {
         String[] info = Data.getVehiclesInfo(vehicleID);
         System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
     }
 
-    /*
-    New idea: Display vehicle counts
-    New idea: Display a vehicle's info
-    Display all Vehicles
-    Display all Vehicles of a specific type
-*/
 
+    /**
+     * Combines the header and vehicle information output
+     * This displays the info for one vehicle (the one requested by the user)
+     */
     private static void displayVehicleInfo(){
         int id = getVehicleIDInput();
         String name = getNameInput(false);
@@ -579,6 +581,10 @@ public class Menu {
         }
     }
 
+    /**
+     * Combines the header and vehicle information output
+     * This displays the info for all registered vehicles
+     */
     private static void displayAllVehicleInfo(){
         displayHeader();
 
@@ -587,6 +593,10 @@ public class Menu {
         }
     }
 
+    /**
+     * Combines the header and vehicle information output
+     * This displays the info for all registered vehicles of a single type (the one requested by the user)
+     */
     private static void displayAllVehicleInfoSpecificType() {
         String neededType = getTypeInput();
 
@@ -605,6 +615,9 @@ public class Menu {
         }
     }
 
+    /**
+     * Displays the count of all registered vehicles and the count for each type of vehicle
+     */
     private static void displayVehicleCount() {
         System.out.printf("The count of all vehicles is: %d %n", Data.getGeneralVehicleCount());
         System.out.printf("The count of cars is: %d %n", Data.getVehicleCountByType("Car"));
@@ -689,6 +702,10 @@ Compare statistics of two Vehicles
     private static void topThreeBest(String[] args){
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
+
+    /**
+     * Displays the mean average mileage of all registered vehicles
+     */
     private static void displayAverageMileage(){
         ArrayList<Integer> intMileagesList = new ArrayList<>(Data.getMileagesMap().values());
         ArrayList<Double> doubleMileagesList = new ArrayList<>();
@@ -700,6 +717,9 @@ Compare statistics of two Vehicles
         System.out.printf("%nThe average mileage is: %f %n", averageMileage);
     }
 
+    /**
+     * Displays the mean average price of all registered vehicles
+     */
     private static void displayAveragePrice(){
         ArrayList<Double> pricesList = new ArrayList<>(Data.getPricesMap().values());
         double averagePrice = Data.getAverage(pricesList);
