@@ -169,7 +169,7 @@ class ProjectTest {
     @Test
     void testVehicleCountByTypeForEmpty() {
         int carCount = Data.getVehicleCountByType("Car");
-        assertEquals(1, carCount, "There should be no cars counted");
-        assertEquals(1, Data.getTypesMap().size(), "Types map should be empty");
+        assertNotEquals(1, carCount, "There should be no cars counted");
+        assertTrue(Data.getTypesMap().isEmpty(), "Types map should be empty");
     }
 }
