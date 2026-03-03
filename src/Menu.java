@@ -414,7 +414,6 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehiclePrice() {
@@ -429,7 +428,6 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleHorsepower() {
@@ -444,7 +442,6 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleMileage() {
@@ -459,7 +456,6 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
     }
 
     private static void menuEditVehicleManufacturingYear() {
@@ -554,6 +550,16 @@ public class Menu {
         return getUserInputInt("Manufacturing Year", editingManufacturingYear);
     }
 
+    private static void displayHeader() {
+        System.out.println(VEHICLE_HEADER);
+        System.out.println(VEHICLE_SEP);
+    }
+
+    private static void displayFormattedInfo(int vehicleID) {
+        String[] info = Data.getVehiclesInfo(vehicleID);
+        System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+    }
+
     /*
     New idea: Display vehicle counts
     New idea: Display a vehicle's info
@@ -566,21 +572,16 @@ public class Menu {
         String name = getNameInput(false);
 
         if (checkRegisteredVehicle(id, name)) {
-            System.out.println(VEHICLE_HEADER);
-            System.out.println(VEHICLE_SEP);
-
-            String[] info = Data.getVehiclesInfo(id);
-            System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+            displayHeader();
+            displayFormattedInfo(id);
         }
     }
 
     private static void displayAllVehicleInfo(){
-        System.out.println(VEHICLE_HEADER);
-        System.out.println(VEHICLE_SEP);
+        displayHeader();
 
         for(Integer id: Data.getAllVehicleIDs()){
-            String[] info = Data.getVehiclesInfo(id);
-            System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+            displayFormattedInfo(id);
         }
     }
 
@@ -589,13 +590,11 @@ public class Menu {
 
         // First check if the vehicle type is even registered
         if (Data.getTypesMap().containsValue(neededType)) {
-            System.out.println(VEHICLE_HEADER);
-            System.out.println(VEHICLE_SEP);
+            displayHeader();
 
             for (Integer id : Data.getTypesMap().keySet()) {
                 if (Data.getTypesMap().get(id).equals(neededType)) {
-                    String[] info = Data.getVehiclesInfo(id);
-                    System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+                    displayFormattedInfo(id);
                 }
             }
         }
