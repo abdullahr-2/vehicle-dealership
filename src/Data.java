@@ -264,7 +264,7 @@ public class Data {
      * Getter unction to retrieve all vehicle info associated with an inputted vehicle ID
      *
      * @param vehicleID: the vehicleID of the vehicle whose info is being retrieved
-     * @return iff vehicleID is valid: an Array of Strings containing all the vehicle info associated with the vehicleID parameter,
+     * @return if vehicleID is valid: an Array of Strings containing all the vehicle info associated with the vehicleID parameter,
      *         otherwise returns null
      */
     public static String[] getVehiclesInfo(int vehicleID){
