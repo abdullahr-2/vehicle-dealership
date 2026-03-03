@@ -176,6 +176,7 @@ public class Data {
                 allSpecificInfo.add(value);
             }
         }
+
         return allSpecificInfo;
     }
 
@@ -201,6 +202,18 @@ public class Data {
         }
 
         return vehicleCount;
+    }
+
+    public static double getAverage(ArrayList<Double> numList) {
+        double totalPrice = 0;
+        int count = 0;
+
+        for (double price : numList ) {
+            totalPrice += price;
+            count++;
+        }
+
+        return totalPrice/count;
     }
 }
 
