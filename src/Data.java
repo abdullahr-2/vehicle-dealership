@@ -154,21 +154,22 @@ public class Data {
         vehicleManufacturingYears.remove(vehicleID);
     }
 
-    /* Implementing:
+    public static int getVehicleCount(String targetType) {
+        int vehicleCount = 0;
 
-    Add a new User (1)
-    Edit a User (9)
-    Delete a User (10)
+        // Retrieving count of all vehicles
+        if (targetType.equals("General")) {
+            for (Integer vehicleID : vehicleIDs) { vehicleCount += 1; }
+        }
 
-     */
-    public static boolean addUser(String name) {
-        return true;
-    }
-    public static boolean editUser(String name) {
-        return true;
-    }
-    public static boolean deleteUser(String name) {
-        return true;
+        // Retrieving count of specific vehicle type
+        else {
+            for (String vehicleType : vehicleTypes.values()) {
+                if (vehicleType.equals(targetType)) { vehicleCount += 1; }
+            }
+        }
+
+        return vehicleCount;
     }
 }
 

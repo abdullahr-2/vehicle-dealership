@@ -39,6 +39,7 @@ public class Menu {
         outputDataOptions.add("Display a specific Vehicle's information");
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
+        outputDataOptions.add("Display count of Vehicles");
         outputDataOptions.add("List Top 3 Vehicles (by mileage)");
         outputDataOptions.add("List Top 3 Vehicles (by horsepower)");
         outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
@@ -339,7 +340,7 @@ public class Menu {
                 case 1 -> displayVehicleInfo();
                 case 2 -> displayAllVehicleInfo();
                 case 3 -> displayAllVehicleInfoSpecificType();
-                case 4 -> System.out.println("4");
+                case 4 -> displayVehicleCount();
                 case 5 -> System.out.println("5");
                 case 6 -> System.out.println("6");
                 case 7 -> System.out.println("7");
@@ -504,7 +505,7 @@ public class Menu {
      * @return the inputted type String
      */
     private static String getTypeInput() {
-        System.out.print("Enter the vehicle type: ");
+        System.out.print("Enter the vehicle type (Car/Motorcycle/Truck/Plane): ");
         String type;
         do {
             type = scanner.nextLine().trim();
@@ -554,6 +555,7 @@ public class Menu {
     }
 
     /*
+    New idea: Display vehicle counts
     New idea: Display a vehicle's info
     Display all Vehicles
     Display all Vehicles of a specific type
@@ -610,6 +612,14 @@ public class Menu {
         else {
             System.out.printf("There is no vehicle in this dealership with type %s %n", neededType);
         }
+    }
+
+    private static void displayVehicleCount() {
+        System.out.printf("The count of all vehicles is: %d %n", Data.getVehicleCount("General"));
+        System.out.printf("The count of cars is: %d %n", Data.getVehicleCount("Car"));
+        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCount("Motorcycle"));
+        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCount("Truck"));
+        System.out.printf("The count of planes is: %d %n", Data.getVehicleCount("Plane"));
     }
 
     /*
