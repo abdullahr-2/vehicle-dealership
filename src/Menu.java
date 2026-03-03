@@ -1,4 +1,3 @@
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Collections;
@@ -342,18 +341,18 @@ public class Menu {
                 case 2 -> displayAllVehicleInfo();
                 case 3 -> displayAllVehicleInfoSpecificType();
                 case 4 -> displayVehicleCount();
-                case 5 -> System.out.println("5");
-                case 6 -> System.out.println("6");
-                case 7 -> System.out.println("7");
-                case 8 -> System.out.println("8");
-                case 9 -> System.out.println("9");
-                case 10 -> System.out.println("10");
-                case 11 -> System.out.println("11");
-                case 12 -> System.out.println("12");
-                case 13 -> System.out.println("13");
+                case 5 -> topThreeMileageGeneral();
+                case 6 -> topThreeHorsepowerGeneral();
+                case 7 -> System.out.println("7"); // Specific
+                case 8 -> System.out.println("8"); // Specific
+                case 9 -> topThreeExpensive();
+                case 10 -> topThreeCheapest();
+                case 11 -> System.out.println("11"); //Top Three Newest
+                case 12 -> topThreeOldest();
+                case 13 -> System.out.println("13"); //Top Three Best
                 case 14 -> displayAverageMileage();
                 case 15 -> displayAveragePrice();
-                case 16 -> System.out.println("16");
+                case 16 -> compare();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -669,6 +668,7 @@ Compare statistics of two Vehicles
 
         for (Integer id : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(id);
+            assert info != null;
             if (!firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
                 displayFormattedInfo(id);
             }
@@ -693,7 +693,7 @@ Compare statistics of two Vehicles
             }
         }
     }
-    public static void topThreeCheapest(String[] args){
+    public static void topThreeCheapest(){
         displayHeader();
         ArrayList<Double> allPrices = new ArrayList<>();
         for (Double value : Data.getPricesMap().values()) {
@@ -711,7 +711,7 @@ Compare statistics of two Vehicles
             }
         }
     }
-    public static void topThreeOldest(String[] args) {
+    public static void topThreeOldest() {
         displayHeader();
         ArrayList<Integer> threeMileage = (ArrayList<Integer>) Data.getBottomThree((ArrayList<Integer>) Data.getManufacturingYearsMap().values());
 
@@ -767,9 +767,11 @@ Compare statistics of two Vehicles
         return Integer.parseInt(tempString);
 
     }
-    public static void compare(int vehicleOneId, int vehicleTwoId){
+    public static void compare(){
         System.out.println(VEHICLE_HEADER_CUSTOM);
         System.out.println(VEHICLE_SEP);
+        int vehicleOneId=getID(1);
+        int vehicleTwoId=getID(2);
         String[] vehicleOneInfo=Data.getVehiclesInfo(getID(1));
         String[] vehicleTwoInfo=Data.getVehiclesInfo(getID(2));
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
