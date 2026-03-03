@@ -154,13 +154,19 @@ public class Data {
     }
 
     public static String[] getVehiclesInfo(int id){
-        String type = vehicleTypes.get(id);
-        String name = vehicleNames.get(id);
-        String price = String.format("%.2f", vehiclePrices.get(id)); // Rounds displayed price to two decimals
-        String horsepower = String.valueOf(vehicleHorsepowers.get(id));
-        String mileage = String.valueOf(vehicleMileages.get(id));
-        String manufacturingYear = String.valueOf(vehicleManufacturingYears.get(id));
-        return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
+        if (vehicleIDs.contains(id)) {
+            String type = vehicleTypes.get(id);
+            String name = vehicleNames.get(id);
+            String price = String.format("%.2f", vehiclePrices.get(id)); // Rounds displayed price to two decimals
+            String horsepower = String.valueOf(vehicleHorsepowers.get(id));
+            String mileage = String.valueOf(vehicleMileages.get(id));
+            String manufacturingYear = String.valueOf(vehicleManufacturingYears.get(id));
+            return new String[]{ name, type, price, mileage, horsepower, manufacturingYear};
+        }
+        else {
+            return null;
+        }
+
     }
 
     public static ArrayList<Integer> getAllSpecificInfo(ArrayList<Integer> theList){
@@ -170,6 +176,7 @@ public class Data {
                 allSpecificInfo.add(value);
             }
         }
+
         return allSpecificInfo;
     }
 
@@ -183,22 +190,30 @@ public class Data {
         return specificInfo.subList(0, 3);
     }
 
-    public static int getVehicleCount(String targetType) {
+    public static int getGeneralVehicleCount() {
+        return vehicleIDs.size();
+    }
+
+    public static int getVehicleCountByType(String targetType) {
         int vehicleCount = 0;
 
-        // Retrieving count of all vehicles
-        if (targetType.equals("General")) {
-            for (Integer vehicleID : vehicleIDs) { vehicleCount += 1; }
-        }
-
-        // Retrieving count of specific vehicle type
-        else {
-            for (String vehicleType : vehicleTypes.values()) {
-                if (vehicleType.equals(targetType)) { vehicleCount += 1; }
-            }
+        for (String vehicleType : vehicleTypes.values()) {
+            if (vehicleType.equals(targetType)) { vehicleCount += 1; }
         }
 
         return vehicleCount;
+    }
+
+    public static double getAverage(ArrayList<Double> numList) {
+        double totalPrice = 0;
+        int count = 0;
+
+        for (double price : numList ) {
+            totalPrice += price;
+            count++;
+        }
+
+        return totalPrice/count;
     }
 }
 

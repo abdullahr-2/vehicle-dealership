@@ -1,3 +1,4 @@
+import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Collections;
@@ -350,8 +351,9 @@ public class Menu {
                 case 11 -> System.out.println("11");
                 case 12 -> System.out.println("12");
                 case 13 -> System.out.println("13");
-                case 14 -> System.out.println("14");
-                case 15 -> System.out.println("15");
+                case 14 -> displayAverageMileage();
+                case 15 -> displayAveragePrice();
+                case 16 -> System.out.println("16");
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -604,11 +606,11 @@ public class Menu {
     }
 
     private static void displayVehicleCount() {
-        System.out.printf("The count of all vehicles is: %d %n", Data.getVehicleCount("General"));
-        System.out.printf("The count of cars is: %d %n", Data.getVehicleCount("Car"));
-        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCount("Motorcycle"));
-        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCount("Truck"));
-        System.out.printf("The count of planes is: %d %n", Data.getVehicleCount("Plane"));
+        System.out.printf("The count of all vehicles is: %d %n", Data.getGeneralVehicleCount());
+        System.out.printf("The count of cars is: %d %n", Data.getVehicleCountByType("Car"));
+        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCountByType("Motorcycle"));
+        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCountByType("Truck"));
+        System.out.printf("The count of planes is: %d %n", Data.getVehicleCountByType("Plane"));
     }
 
 
@@ -628,7 +630,7 @@ Compare statistics of two Vehicles
 
      */
 
-    public static void topThreeMileageGeneral(String[] args){
+    public static void topThreeMileageGeneral(){
         displayHeader();
         ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
 
@@ -640,25 +642,26 @@ Compare statistics of two Vehicles
             }
         }
     }
-    public static void topThreeHorsepowerGeneral(String[] args) {
+    public static void topThreeHorsepowerGeneral() {
         displayHeader();
-        ArrayList<Integer> allPower = new ArrayList<>();
+
+        ArrayList<Integer> allHorsepower = new ArrayList<>();
         for (Integer value : Data.getHorsepowersMap().values()) {
-            if (!allPower.contains(value)) {
-                allPower.add(value);
+            if (!allHorsepower.contains(value)) {
+                allHorsepower.add(value);
             }
         }
-        allPower.sort(Collections.reverseOrder());
-        List<Integer> firstThree = allPower.subList(0, 3);
+        allHorsepower.sort(Collections.reverseOrder());
+        List<Integer> firstThree = allHorsepower.subList(0, 3);
 
-        for (Integer ID : Data.getAllVehicleIDs()) {
-            String[] info = Data.getVehiclesInfo(ID);
+        for (Integer id : Data.getAllVehicleIDs()) {
+            String[] info = Data.getVehiclesInfo(id);
             if (!firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
-                displayFormattedInfo(ID);
+                displayFormattedInfo(id);
             }
         }
     }
-    public static void topThreeExpensive(String[] args){
+    public static void topThreeExpensive(){
         //Same Idea but with costs included
         displayHeader();
         ArrayList<Double> allPrices = new ArrayList<>();
@@ -686,27 +689,22 @@ Compare statistics of two Vehicles
     public static void topThreeBest(String[] args){
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
-    public static int averageMileage(){
-        ArrayList<Integer> allPower = new ArrayList<>();
-        int i=0;
-        int allAdded=0;
-        for (Integer value : Data.getMileagesMap().values()) {
-            i++;
-            allAdded+=value;
-            }
-        return allAdded/i;
+    public static void displayAverageMileage(){
+        ArrayList<Integer> intMileagesList = new ArrayList<>(Data.getMileagesMap().values());
+        ArrayList<Double> doubleMileagesList = new ArrayList<>();
+        for (int num : intMileagesList) {
+            doubleMileagesList.add((double) num);
         }
 
+        double averageMileage = Data.getAverage(doubleMileagesList);
+        System.out.printf("%nThe average mileage is: %f %n", averageMileage);
+    }
 
-    public static int averagePrice(){
-        ArrayList<Integer> allPower = new ArrayList<>();
-        int i=0;
-        int allAdded=0;
-        for (Double value : Data.getPricesMap().values()) {
-            i++;
-            allAdded+=value;
-        }
-        return allAdded/i;
+    public static void displayAveragePrice(){
+        ArrayList<Double> pricesList = new ArrayList<>(Data.getPricesMap().values());
+        double averagePrice = Data.getAverage(pricesList);
+        String formattedPrice = String.format("%.2f", averagePrice);
+        System.out.printf("%nThe average price is: %s %n", formattedPrice);
     }
     public static void compare(){
 
