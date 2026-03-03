@@ -72,56 +72,6 @@ public class Data {
         vehicleMileages.remove(vehicleID);
         vehicleManufacturingYears.remove(vehicleID);
     }
-
-    // Get All vehicles and their attributes
-    public static ArrayList<String[]> getAllVehicles(){
-        ArrayList<String[]> allVehicles = new ArrayList<>();
-        int[] vehicleIDsIterable = new int[vehicleIDs.size()];
-
-        // The following 4 lines of code were assisted by Google's "AI in search" feature using Google Gemini
-        int index = 0;
-        for (Integer i : vehicleIDs) {
-            vehicleIDsIterable[index++] = i;
-        }
-
-        for (int j : vehicleIDsIterable) {
-            String type = Data.vehicleTypes.get(j);
-            String name = Data.vehicleNames.get(j);
-            String price = String.valueOf(Data.vehiclePrices.get(j));
-            String horsepower = String.valueOf(Data.vehicleHorsepowers.get(j));
-            String mileage = String.valueOf(Data.vehicleMileages.get(j));
-            String manufacturingYear = String.valueOf(Data.vehicleManufacturingYears.get(j));
-
-            allVehicles.add(new String[]{type, name, price, horsepower, mileage, manufacturingYear});
-        }
-        return allVehicles;
-    }
-
-    // Get all Vehicles and their attributes if they are a specific type
-    public static ArrayList<String[]> getTypeOfVehicles(String typeOfVehicle){
-        ArrayList<String[]> allVehicles = new ArrayList<>();
-        int[] vehicleIDsIterable = new int[vehicleIDs.size()];
-
-        // The following 4 lines of code were assisted by Google's "AI in search" feature using Google Gemini (and copied from getAllVehicles)
-        int index = 0;
-        for (Integer i : vehicleIDs) {
-            vehicleIDsIterable[index++] = i;
-        }
-
-        for (int j : vehicleIDsIterable) {
-            if (Objects.equals(typeOfVehicle, Data.vehicleTypes.get(j))) {
-                String type = Data.vehicleTypes.get(j);
-                String name = Data.vehicleNames.get(j);
-                String price = String.valueOf(Data.vehiclePrices.get(j));
-                String horsepower = String.valueOf(Data.vehicleHorsepowers.get(j));
-                String mileage = String.valueOf(Data.vehicleMileages.get(j));
-                String manufacturingYear = String.valueOf(Data.vehicleManufacturingYears.get(j));
-
-                allVehicles.add(new String[]{type, name, price, horsepower, mileage, manufacturingYear});
-            }
-        }
-        return allVehicles;
-    }
 }
 
 
