@@ -1,3 +1,4 @@
+import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Collections;
@@ -350,7 +351,7 @@ public class Menu {
                 case 11 -> System.out.println("11");
                 case 12 -> System.out.println("12");
                 case 13 -> System.out.println("13");
-                case 14 -> System.out.println("14");
+                case 14 -> displayAverageMileage();
                 case 15 -> displayAveragePrice();
                 case 16 -> System.out.println("16");
                 default -> System.out.printf("Option %d not recognized!%n", option);
@@ -644,7 +645,7 @@ Compare statistics of two Vehicles
     public static void topThreeHorsepowerGeneral() {
         displayHeader();
 
-        ArrayList<Integer> allHorsepower = new ArrayList<Integer>();
+        ArrayList<Integer> allHorsepower = new ArrayList<>();
         for (Integer value : Data.getHorsepowersMap().values()) {
             if (!allHorsepower.contains(value)) {
                 allHorsepower.add(value);
@@ -689,15 +690,15 @@ Compare statistics of two Vehicles
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
     public static void displayAverageMileage(){
-        ArrayList<Integer> allPower = new ArrayList<>();
-        int i=0;
-        int allAdded=0;
-        for (Integer value : Data.getMileagesMap().values()) {
-            i++;
-            allAdded+=value;
+        ArrayList<Integer> intMileagesList = new ArrayList<>(Data.getMileagesMap().values());
+        ArrayList<Double> doubleMileagesList = new ArrayList<>();
+        for (int num : intMileagesList) {
+            doubleMileagesList.add((double) num);
         }
-    }
 
+        double averageMileage = Data.getAverage(doubleMileagesList);
+        System.out.printf("%nThe average mileage is: %f %n", averageMileage);
+    }
 
     public static void displayAveragePrice(){
         ArrayList<Double> pricesList = new ArrayList<>(Data.getPricesMap().values());
