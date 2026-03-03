@@ -370,11 +370,11 @@ public class Menu {
     private static void registerNewVehicle(String vehicleType) {
         boolean success = false;
         do {
-            String name = getName(false);
-            int horsepower = getHorsepower(false);
-            int mileage = getMileage(false);
-            int manufacturingYear = getManufacturingYear(false);
-            double price = getPrice(false);
+            String name = getNameInput(false);
+            int horsepower = getHorsepowerInput(false);
+            int mileage = getMileageInput(false);
+            int manufacturingYear = getManufacturingYearInput(false);
+            double price = getPriceInput(false);
             success = Data.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
 
             // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
@@ -390,8 +390,8 @@ public class Menu {
      */
     private static void menuDeleteVehicle() {
         System.out.println("Please enter the vehicle info you would like to delete");
-        String name = getName(false);
-        int id = getVehicleID();
+        String name = getNameInput(false);
+        int id = getVehicleIDInput();
         if (checkRegisteredVehicle(id, name)) {
             Data.deleteVehicle(id);
             System.out.printf("%nDeleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
@@ -404,9 +404,9 @@ public class Menu {
 
     private static void menuEditVehicleName() {
         System.out.println("Editing vehicle name");
-        int id = getVehicleID();
+        int id = getVehicleIDInput();
         if (Data.getAllVehicleIDs().contains(id)) {
-            String newName = getName(true);
+            String newName = getNameInput(true);
             Data.editVehicleName(id, newName);
             System.out.printf("%nThe vehicle's new name is now %s! %n", newName);
         }
@@ -419,9 +419,9 @@ public class Menu {
 
     private static void menuEditVehiclePrice() {
         System.out.println("Editing vehicle price");
-        int id = getVehicleID();
+        int id = getVehicleIDInput();
         if (Data.getAllVehicleIDs().contains(id)) {
-            double newPrice = getPrice(true);
+            double newPrice = getPriceInput(true);
             Data.editVehiclePrice(id, newPrice);
             System.out.printf("%nThe vehicle's new price is now %.2f! %n", newPrice);
         }
@@ -434,9 +434,9 @@ public class Menu {
 
     private static void menuEditVehicleHorsepower() {
         System.out.println("Editing vehicle horsepower");
-        int id = getVehicleID();
+        int id = getVehicleIDInput();
         if (Data.getAllVehicleIDs().contains(id)) {
-            int newHorsepower = getHorsepower(true);
+            int newHorsepower = getHorsepowerInput(true);
             Data.editVehicleHorsepower(id, newHorsepower);
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newHorsepower);
         }
@@ -449,9 +449,9 @@ public class Menu {
 
     private static void menuEditVehicleMileage() {
         System.out.println("Editing vehicle mileage");
-        int id = getVehicleID();
+        int id = getVehicleIDInput();
         if (Data.getAllVehicleIDs().contains(id)) {
-            int newMileage = getMileage(true);
+            int newMileage = getMileageInput(true);
             Data.editVehicleMileage(id, newMileage);
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newMileage);
         }
@@ -464,9 +464,9 @@ public class Menu {
 
     private static void menuEditVehicleManufacturingYear() {
         System.out.println("Editing vehicle manufacturing year");
-        int id = getVehicleID();
+        int id = getVehicleIDInput();
         if (Data.getAllVehicleIDs().contains(id)) {
-            int newManufacturingYear = getManufacturingYear(true);
+            int newManufacturingYear = getManufacturingYearInput(true);
             Data.editVehicleManufacturingYear(id, newManufacturingYear);
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newManufacturingYear);
         }
@@ -477,7 +477,7 @@ public class Menu {
         System.out.println("Returning to Main Menu...");
     }
 
-    private static int getVehicleID() {
+    private static int getVehicleIDInput() {
         return getUserInputInt("Vehicle ID", false);
     }
 
@@ -487,7 +487,7 @@ public class Menu {
      * @param editingName: a boolean for if the name is being assigned to an already registered vehicle
      * @return the inputted name String
      */
-    private static String getName(boolean editingName) {
+    private static String getNameInput(boolean editingName) {
         if (editingName) { System.out.print("Enter the vehicle's new name: "); }
         else { System.out.print("Enter the vehicle's name: "); }
         String name;
@@ -504,7 +504,7 @@ public class Menu {
      * @param editingPrice: a boolean for if the price is being assigned to an already registered vehicle
      * @return the inputted price parsed as a double
      */
-    private static double getPrice(boolean editingPrice) {
+    private static double getPriceInput(boolean editingPrice) {
         return getUserInputDouble("Price", editingPrice);
     }
 
@@ -514,7 +514,7 @@ public class Menu {
      * @param editingHorsepower: a boolean for if the horsepower is being assigned to an already registered vehicle
      * @return the inputted horsepower parsed as an int
      */
-    private static int getHorsepower(boolean editingHorsepower) {
+    private static int getHorsepowerInput(boolean editingHorsepower) {
         return getUserInputInt("Horsepower", editingHorsepower);
     }
 
@@ -524,7 +524,7 @@ public class Menu {
      * @param editingMileage: a boolean for if the mileage is being assigned to an already registered vehicle
      * @return the inputted mileage parsed as an int
      */
-    private static int getMileage(boolean editingMileage) {
+    private static int getMileageInput(boolean editingMileage) {
         return getUserInputInt("Mileage", editingMileage);
     }
 
@@ -534,7 +534,7 @@ public class Menu {
      * @param editingManufacturingYear: a boolean for if the manufacturing year is being assigned to an already registered vehicle
      * @return the inputted manufacturing year parsed as an int
      */
-    private static int getManufacturingYear(boolean editingManufacturingYear) {
+    private static int getManufacturingYearInput(boolean editingManufacturingYear) {
         return getUserInputInt("Manufacturing Year", editingManufacturingYear);
     }
 
