@@ -9,6 +9,15 @@ class ProjectTest {
         Data.addVehicle("Car", "Honda Accord", 11999.99, 1200, 42, 2001);
     }
 
+    private static void createSecondExampleVehicle() {
+        Data.addVehicle("Motorcycle", "Honda", 1999.99, 1500, 100, 2005);
+    }
+
+    private static void createThirdExampleVehicle() {
+        Data.addVehicle("Plane", "Cessna", 199999.99, 30000, 1000, 2010);
+    }
+
+
     // Reset data before each unit test
     @BeforeEach
     void reset() {
