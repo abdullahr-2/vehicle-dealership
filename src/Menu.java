@@ -680,9 +680,21 @@ Compare statistics of two Vehicles
     public static void topThreeCheapest(String[] args){
 
     }
-    public static void topThreeOldest(String[] args){
-        //Use cost
+    public static void threeOldest(String[] args) {
+        displayHeader();
+        ArrayList<Integer> threeMileage = (ArrayList<Integer>) Data.getBottomThree((ArrayList<Integer>) Data.getManufacturingYearsMap().values());
+
+        for (Integer id : Data.getAllVehicleIDs()) {
+            if (threeMileage.contains(Data.getVehicleManufacturingYearFromID(id))) {
+                displayFormattedInfo(id);
+                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
+                //Maybe do a new header for that.
+
+            }
+        }
     }
+    private static final String VEHICLE_FORMAT_CUSTOM = "%-20s %-12s %-2 %-12s %n";
+    private static final String VEHICLE_HEADER_CUSTOM = String.format(VEHICLE_FORMAT_CUSTOM, "                  ", "VEHICLE 1", "|", "VEHICLE 2");
     public static void topThreeBest(String[] args){
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
@@ -709,6 +721,6 @@ Compare statistics of two Vehicles
         return allAdded/i;
     }
     public static void compare(){
-
+        System.out.println("");
     }
 }
