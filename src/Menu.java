@@ -20,7 +20,7 @@ public class Menu {
         initialOptions.add("Add a new Vehicle");
         initialOptions.add("Edit Vehicle data");
         initialOptions.add("Delete a Vehicle");
-        initialOptions.add("Get vehicle info from current data");
+        initialOptions.add("Get vehicle information from currently registered vehicles");
 
         addVehicleOptions.add("Return to main menu");
         addVehicleOptions.add("Add a new Car");
@@ -36,6 +36,7 @@ public class Menu {
         editVehicleDataOptions.add("Edit Vehicle manufacturing year");
 
         outputDataOptions.add("Return to main menu");
+        outputDataOptions.add("Display a specific Vehicle's information");
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
         outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
@@ -53,8 +54,8 @@ public class Menu {
     }
 
     // Constants for displaying output
-    private static final String VEHICLE_FORMAT= "%-2s %-10s %-10s %-10s %-20s %-5s %-10s %n";
-    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
+    private static final String VEHICLE_FORMAT = "%-3s %-10s %-12s %-12s %-10s %-10s %-14s %n";
+    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
@@ -134,13 +135,15 @@ public class Menu {
      * Also handles errors in input
      *
      * @param quantityName: a String representing the quantity name of which we are asking an integer for
+     * @param editingInt: a boolean for if the quantity is being assigned to an already registered vehicle
      * @return the input string parsed as an integer
      */
-    private static int getUserInputInt(String quantityName) {
+    private static int getUserInputInt(String quantityName, boolean editingInt) {
         int value = -1;
 
         while (value <= 0) {
-            System.out.printf("Enter the vehicle's %s: ", quantityName);
+            if (editingInt) { System.out.printf("Enter the vehicle's new %s: ", quantityName); }
+            else { System.out.printf("Enter the vehicle's %s: ", quantityName); }
 
             String input = scanner.nextLine().trim();
 
@@ -163,13 +166,15 @@ public class Menu {
      * Also handles errors in input
      *
      * @param quantityName: a String representing the quantity name of which we are asking a double for
+     * @param editingDouble: a boolean for if the quantity is being assigned to an already registered vehicle
      * @return the input string parsed as a double
      */
-    private static double getUserInputDouble(String quantityName) {
+    private static double getUserInputDouble(String quantityName, boolean editingDouble) {
         double value = -1;
 
         while (value <= 0) {
-            System.out.printf("Enter the vehicle's %s: ", quantityName);
+            if (editingDouble) { System.out.printf("Enter the vehicle's new %s: ", quantityName); }
+            else { System.out.printf("Enter the vehicle's %s: ", quantityName); }
 
             String input = scanner.nextLine().trim();
 
@@ -234,7 +239,7 @@ public class Menu {
                 case 0 -> System.out.println("Exiting...");
                 case 1 -> addNewVehicleMenu();
                 case 2 -> editVehicleDataMenu();
-                case 3 -> deleteVehicleMenu();
+                case 3 -> menuDeleteVehicle();
                 case 4 -> getVehicleInfoMenu();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
@@ -298,11 +303,11 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> editVehicleName();
-                case 2 -> editVehiclePrice();
-                case 3 -> editVehicleHorsepower();
-                case 4 -> editVehicleMileage();
-                case 5 -> editVehicleManufacturingYear();
+                case 1 -> menuEditVehicleName();
+                case 2 -> menuEditVehiclePrice();
+                case 3 -> menuEditVehicleHorsepower();
+                case 4 -> menuEditVehicleMileage();
+                case 5 -> menuEditVehicleManufacturingYear();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -331,11 +336,8 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> {
-                    System.out.println("1");
-                    displayAll();
-                }
-                case 2 -> System.out.println("2");
+                case 1 -> displayVehicleInfo();
+                case 2 -> displayAllVehicleInfo();
                 case 3 -> System.out.println("3");
                 case 4 -> System.out.println("4");
                 case 5 -> System.out.println("5");
@@ -348,6 +350,7 @@ public class Menu {
                 case 12 -> System.out.println("12");
                 case 13 -> System.out.println("13");
                 case 14 -> System.out.println("14");
+                case 15 -> System.out.println("15");
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -366,11 +369,11 @@ public class Menu {
     private static void registerNewVehicle(String vehicleType) {
         boolean success = false;
         do {
-            String name = getName();
-            int horsepower = getHorsepower();
-            int mileage = getMileage();
-            int manufacturingYear = getManufacturingYear();
-            double price = getPrice();
+            String name = getNameInput(false);
+            int horsepower = getHorsepowerInput(false);
+            int mileage = getMileageInput(false);
+            int manufacturingYear = getManufacturingYearInput(false);
+            double price = getPriceInput(false);
             success = Data.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
 
             // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
@@ -384,48 +387,108 @@ public class Menu {
     /**
      * This allows a user to delete a registered vehicle from the menu
      */
-    private static void deleteVehicleMenu() {
+    private static void menuDeleteVehicle() {
         System.out.println("Please enter the vehicle info you would like to delete");
-        String name = getName();
-        int id = getUserInputInt("ID");
+        String name = getNameInput(false);
+        int id = getVehicleIDInput();
         if (checkRegisteredVehicle(id, name)) {
             Data.deleteVehicle(id);
             System.out.printf("%nDeleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
         }
         else {
-            System.out.println("No vehicles have been deleted! %n");
+            System.out.println("No vehicles have been deleted!");
         }
         System.out.println("Returning to Main Menu...");
     }
 
-    private static void editVehicleName() {
+    private static void menuEditVehicleName() {
         System.out.println("Editing vehicle name");
-        getName();
+        int id = getVehicleIDInput();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            String newName = getNameInput(true);
+            Data.editVehicleName(id, newName);
+            System.out.printf("%nThe vehicle's new name is now %s! %n", newName);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
-    private static void editVehiclePrice() {
+    private static void menuEditVehiclePrice() {
         System.out.println("Editing vehicle price");
-        getPrice();
+        int id = getVehicleIDInput();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            double newPrice = getPriceInput(true);
+            Data.editVehiclePrice(id, newPrice);
+            System.out.printf("%nThe vehicle's new price is now %.2f! %n", newPrice);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
-    private static void editVehicleHorsepower() {
+    private static void menuEditVehicleHorsepower() {
         System.out.println("Editing vehicle horsepower");
-        getHorsepower();
+        int id = getVehicleIDInput();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            int newHorsepower = getHorsepowerInput(true);
+            Data.editVehicleHorsepower(id, newHorsepower);
+            System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newHorsepower);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
-    private static void editVehicleMileage() {
+    private static void menuEditVehicleMileage() {
         System.out.println("Editing vehicle mileage");
-        getMileage();
+        int id = getVehicleIDInput();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            int newMileage = getMileageInput(true);
+            Data.editVehicleMileage(id, newMileage);
+            System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newMileage);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
-    private static void editVehicleManufacturingYear() {
+    private static void menuEditVehicleManufacturingYear() {
         System.out.println("Editing vehicle manufacturing year");
-        getManufacturingYear();
+        int id = getVehicleIDInput();
+        if (Data.getAllVehicleIDs().contains(id)) {
+            int newManufacturingYear = getManufacturingYearInput(true);
+            Data.editVehicleManufacturingYear(id, newManufacturingYear);
+            System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newManufacturingYear);
+        }
+        else {
+            System.out.println("There is no vehicle here with that vehicle ID!");
+            System.out.println("No vehicles have been edited!");
+        }
+        System.out.println("Returning to Main Menu...");
     }
 
-    // Prompts the user for a vehicle's name
-    private static String getName() {
-        System.out.print("Enter the vehicle's name: ");
+    private static int getVehicleIDInput() {
+        return getUserInputInt("Vehicle ID", false);
+    }
+
+    /**
+     * Prompts the user for the name they will give assign vehicle
+     *
+     * @param editingName: a boolean for if the name is being assigned to an already registered vehicle
+     * @return the inputted name String
+     */
+    private static String getNameInput(boolean editingName) {
+        if (editingName) { System.out.print("Enter the vehicle's new name: "); }
+        else { System.out.print("Enter the vehicle's name: "); }
         String name;
         do {
             name = scanner.nextLine().trim();
@@ -434,47 +497,82 @@ public class Menu {
         return name;
     }
 
-    // Prompts the user for a vehicle's horsepower
-    private static int getHorsepower() {
-        return getUserInputInt("Horsepower");
+    /**
+     * Prompts the user for the horsepower they will assign their vehicle
+     *
+     * @param editingPrice: a boolean for if the price is being assigned to an already registered vehicle
+     * @return the inputted price parsed as a double
+     */
+    private static double getPriceInput(boolean editingPrice) {
+        return getUserInputDouble("Price", editingPrice);
     }
 
-    // Prompts the user for a vehicle's mileage
-    private static int getMileage() {
-        return getUserInputInt("Mileage");
+    /**
+     * Prompts the user for the horsepower they will assign their vehicle
+     *
+     * @param editingHorsepower: a boolean for if the horsepower is being assigned to an already registered vehicle
+     * @return the inputted horsepower parsed as an int
+     */
+    private static int getHorsepowerInput(boolean editingHorsepower) {
+        return getUserInputInt("Horsepower", editingHorsepower);
     }
 
-    // Prompts the user for a vehicle's manufacturing year
-    private static int getManufacturingYear() {
-        return getUserInputInt("Manufacturing Year");
+    /**
+     * Prompts the user for the horsepower they will assign their vehicle
+     *
+     * @param editingMileage: a boolean for if the mileage is being assigned to an already registered vehicle
+     * @return the inputted mileage parsed as an int
+     */
+    private static int getMileageInput(boolean editingMileage) {
+        return getUserInputInt("Mileage", editingMileage);
     }
 
-    // Prompts the user for a vehicle's price
-    private static double getPrice() {
-        return getUserInputDouble("Price");
+    /**
+     * Prompts the user for the horsepower they will assign their vehicle
+     *
+     * @param editingManufacturingYear: a boolean for if the manufacturing year is being assigned to an already registered vehicle
+     * @return the inputted manufacturing year parsed as an int
+     */
+    private static int getManufacturingYearInput(boolean editingManufacturingYear) {
+        return getUserInputInt("Manufacturing Year", editingManufacturingYear);
     }
-
 
     /*
+    New idea: Display a vehicle's info
     Display all Vehicles
-Display all Vehicles of a specific type
+    Display all Vehicles of a specific type
 */
 
-    public static String[] getAllVehiclesInfo(int id){
+    public static String[] getVehiclesInfo(int id){
         String type = Data.getVehicleTypeFromID(id);
         String name = Data.getVehicleNameFromID(id);
-        String price = String.valueOf(Data.getVehiclePriceFromID(id));
+        String price = String.format("%.2f", Data.getVehiclePriceFromID(id)); // Rounds displayed price to two decimals
         String horsepower = String.valueOf(Data.getVehicleHorsepowerFromID(id));
         String mileage = String.valueOf(Data.getVehicleMileageFromID(id));
         String manufacturingYear = String.valueOf(Data.getVehicleManufacturingYearFromID(id));
         return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
     }
 
-    public static void displayAll(){
+    public static void displayVehicleInfo(){
+        int id = getVehicleIDInput();
+        String name = getNameInput(false);
+
+        if (checkRegisteredVehicle(id, name)) {
+            System.out.println(VEHICLE_HEADER);
+            System.out.println(VEHICLE_SEP);
+
+            String[] info = getVehiclesInfo(id);
+            System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+        }
+        System.out.printf("%nReturning to Main Menu... %n");
+    }
+
+    public static void displayAllVehicleInfo(){
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
+
         for(Integer id: Data.getAllVehicleIDs()){
-            String[] info = getAllVehiclesInfo(id);
+            String[] info = getVehiclesInfo(id);
             System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
         }
     }

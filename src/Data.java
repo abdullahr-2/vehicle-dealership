@@ -12,12 +12,6 @@ public class Data {
     // Initialize ID for vehicle's
     public static int newVehicleID = 0;
 
-    // Function to get a new ID for a new vehicle
-    private static int makeNewVehicleID() {
-        newVehicleID += 1;
-        return newVehicleID;
-    }
-
     // Hashset for storing vehicle ID's
     private static final HashSet<Integer> vehicleIDs = new HashSet<Integer>();
 
@@ -28,6 +22,25 @@ public class Data {
     private static final HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<Integer, Integer>();
     private static final HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
     private static final HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
+
+    // Function to get a new ID for a new vehicle
+    private static int makeNewVehicleID() {
+        newVehicleID += 1;
+        return newVehicleID;
+    }
+
+    // Allows us to manually delete all current data (useful for unit tests)
+    public static void resetData() {
+        newVehicleID = 0;
+
+        vehicleIDs.clear();
+        vehicleTypes.clear();
+        vehicleNames.clear();
+        vehiclePrices.clear();
+        vehicleHorsepowers.clear();
+        vehicleMileages.clear();
+        vehicleManufacturingYears.clear();
+    }
 
     /**
      * A function which allows us to retrieve a vehicle ID given a vehicle name
