@@ -118,7 +118,7 @@ public class Menu {
     /**
      * Handle choice input from user and test for errors
      *
-     * @return a choice string which corresponds to an option number given by the menu
+     * @return a choice int which corresponds to an option number given by the menu
      */
     private static int getChoice() {
         int choice = -1;
@@ -256,8 +256,7 @@ public class Menu {
             }
 
             if (option != 0) {
-                System.out.println();
-                System.out.println("Press Enter to continue...");
+                System.out.printf("%nPress Enter to continue... %n");
                 scanner.nextLine();
             }
         }
