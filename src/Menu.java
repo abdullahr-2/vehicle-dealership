@@ -20,7 +20,7 @@ public class Menu {
         initialOptions.add("Add a new Vehicle");
         initialOptions.add("Edit Vehicle data");
         initialOptions.add("Delete a Vehicle");
-        initialOptions.add("Get vehicle info from current data");
+        initialOptions.add("Get vehicle information from currently registered vehicles");
 
         addVehicleOptions.add("Return to main menu");
         addVehicleOptions.add("Add a new Car");
@@ -36,6 +36,7 @@ public class Menu {
         editVehicleDataOptions.add("Edit Vehicle manufacturing year");
 
         outputDataOptions.add("Return to main menu");
+        outputDataOptions.add("Display a specific Vehicle's information");
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
         outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
@@ -53,8 +54,8 @@ public class Menu {
     }
 
     // Constants for displaying output
-    private static final String VEHICLE_FORMAT= "%-2s %-10s %-10s %-10s %-20s %-5s %-10s %n";
-    private static final String VEHICLE_HEADER= String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
+    private static final String VEHICLE_FORMAT = "%-3s %-10s %-12s %-12s %-10s %-10s %-14s %n";
+    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
@@ -335,11 +336,8 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> {
-                    System.out.println("1");
-                    displayAll();
-                }
-                case 2 -> System.out.println("2");
+                case 1 -> displayVehicleInfo();
+                case 2 -> displayAllVehicleInfo();
                 case 3 -> System.out.println("3");
                 case 4 -> System.out.println("4");
                 case 5 -> System.out.println("5");
@@ -352,6 +350,7 @@ public class Menu {
                 case 12 -> System.out.println("12");
                 case 13 -> System.out.println("13");
                 case 14 -> System.out.println("14");
+                case 15 -> System.out.println("15");
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -539,11 +538,12 @@ public class Menu {
     }
 
     /*
+    New idea: Display a vehicle's info
     Display all Vehicles
-Display all Vehicles of a specific type
+    Display all Vehicles of a specific type
 */
 
-    public static String[] getAllVehiclesInfo(int id){
+    public static String[] getVehiclesInfo(int id){
         String type = Data.getVehicleTypeFromID(id);
         String name = Data.getVehicleNameFromID(id);
         String price = String.format("%.2f", Data.getVehiclePriceFromID(id)); // Rounds displayed price to two decimals
@@ -553,11 +553,26 @@ Display all Vehicles of a specific type
         return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
     }
 
-    public static void displayAll(){
+    public static void displayVehicleInfo(){
+        int id = getVehicleIDInput();
+        String name = getNameInput(false);
+
+        if (checkRegisteredVehicle(id, name)) {
+            System.out.println(VEHICLE_HEADER);
+            System.out.println(VEHICLE_SEP);
+
+            String[] info = getVehiclesInfo(id);
+            System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+        }
+        System.out.printf("%nReturning to Main Menu... %n");
+    }
+
+    public static void displayAllVehicleInfo(){
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
+
         for(Integer id: Data.getAllVehicleIDs()){
-            String[] info = getAllVehiclesInfo(id);
+            String[] info = getVehiclesInfo(id);
             System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
         }
     }
