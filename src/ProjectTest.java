@@ -1,55 +1,227 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.sql.Array;
 import java.util.*;
 
 class ProjectTest {
-    // Testing Data.java
-    @Test
-    void testAddVehicle() {
-        Data.addVehicle("Car", "Honda Accord", 11999.99, 1200, 42, 2001);
-        int vehicleID = new ArrayList<>(Data.vehicleIDs).getFirst();
 
-        assertEquals(1, new ArrayList<>(Data.vehicleIDs).getFirst(), "Cant properly add a vehicle ID to the vehicleID's hashset");
-        assertEquals("Car", Data.vehicleTypes.get(vehicleID), "Cant properly add a vehicle type to the vehicleTypes hashmap");
-        assertEquals("Honda Accord", Data.vehicleNames.get(vehicleID), "Cant properly add a vehicle name to the vehicleNames hashmap");
-        assertEquals(11999.99, Data.vehiclePrices.get(vehicleID), "Cant properly add a vehicle price to the vehiclePrices hashmap");
-        assertEquals(1200, Data.vehicleHorsepowers.get(vehicleID), "Cant properly add a vehicle horsepower to the vehicleHorsepowers hashmap");
-        assertEquals(42, Data.vehicleMileages.get(vehicleID), "Cant properly add a vehicle mileage to the vehicleMileages hashmap");
-        assertEquals(2001, Data.vehicleManufacturingYears.get(vehicleID), "Cant properly add a vehicle manufacturing year to the vehicleManufacturingYears hashmap");
-    }
-    @Test
-    void testEditVehicle() {
+    private static void createExampleVehicle() {
         Data.addVehicle("Car", "Honda Accord", 11999.99, 1200, 42, 2001);
-        int vehicleID = new ArrayList<>(Data.vehicleIDs).getFirst();
+    }
+
+    // Reset data before each unit test
+    @BeforeEach
+    void reset() {
+        Data.resetData();
+    }
+
+    //----------Testing Data.java----------
+    @Test
+    void testMakeNewVehicleID() {
+        // Since makeNewVehicleID is private in Data, add new Vehicle to test if function works
+        createExampleVehicle();
+
+        int expectedNum = 1;
+        assertEquals(expectedNum, Data.newVehicleID, "makeNewVehicleID logic is false");
+    }
+
+    @Test
+    void testAddVehicleID() {
+        createExampleVehicle();
+
+        int expectedID = 1;
+        assertEquals(expectedID, new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst(), "Can't properly add a vehicle ID to the vehicleID's hashset");
+    }
+
+    @Test
+    void testAddVehicleType() {
+        createExampleVehicle();
+
+        String expectedType = "Car";
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        assertEquals(expectedType, Data.getVehicleTypeFromID(vehicleID), "Can't properly add a vehicle type to the vehicleTypes's hashmap");
+    }
+
+    @Test
+    void testAddVehicleName() {
+        createExampleVehicle();
+
+        String expectedName = "Honda Accord";
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        assertEquals(expectedName, Data.getVehicleNameFromID(vehicleID), "Can't properly add a vehicle name to the vehicleName's hashmap");
+    }
+
+    @Test
+    void testAddVehiclePrice() {
+        createExampleVehicle();
+
+        double expectedPrice = 11999.99;
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        assertEquals(expectedPrice, Data.getVehiclePriceFromID(vehicleID), "Can't properly add a vehicle price to the vehiclePrice's hashmap");
+    }
+
+    @Test
+    void testAddVehicleHorsepower() {
+        createExampleVehicle();
+
+        int expectedHorsepower = 1200;
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        assertEquals(expectedHorsepower, Data.getVehicleHorsepowerFromID(vehicleID), "Can't properly add a vehicle horsepower to the vehicleHorsepower's hashmap");
+    }
+
+    @Test
+    void testAddVehicleMileage() {
+        createExampleVehicle();
+
+        int expectedMileage = 42;
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        assertEquals(expectedMileage, Data.getVehicleMileageFromID(vehicleID), "Can't properly add a vehicle mileage to the vehicleMileages's hashmap");
+    }
+
+    @Test
+    void testAddVehicleManufacturingYear() {
+        createExampleVehicle();
+
+        int expectedManufacturingYear = 2001;
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        assertEquals(expectedManufacturingYear, Data.getVehicleManufacturingYearFromID(vehicleID), "Can't properly add a vehicle manufacturing year to the vehicleManufacturingYear's hashmap");
+    }
+
+    @Test
+    void testAddTwoVehiclesTypesSameName() {
+        createExampleVehicle();
+
+        int expectedCount = 2;
+        Data.addVehicle("Plane", "Honda Accord", 42.67, 2000, 5000, 2041);
+        assertEquals(expectedCount, Data.getIDsFromName("Honda Accord").size(), "There should be two vehicles registered even if they have the same name");
+    }
+
+    @Test
+    void testAddTwoCarsSameName() {
+        createExampleVehicle();
+
+        int expectedCount = 2;
+        Data.addVehicle("Car", "Honda Accord", 42.67, 2000, 5000, 2041);
+        assertEquals(expectedCount, Data.getIDsFromName("Honda Accord").size(), "There should be two cars registered even if they have the same name");
+    }
+
+    @Test
+    void testEditVehicleSingleInfo() {
+        createExampleVehicle();
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
 
         Data.editVehicleName(vehicleID, "Honda Civic");
-        Data.editVehiclePrice(vehicleID, 12999.99);
-        Data.editVehicleHorsepower(vehicleID, 1300);
-        Data.editVehicleMileage(vehicleID, 50);
-        Data.editVehicleManufacturingYear(vehicleID, 2003);
 
-        assertEquals("Honda Civic", Data.vehicleNames.get(vehicleID), "Cant properly edit a vehicle name in the vehicleName's hashmap");
-        assertEquals(12999.99, Data.vehiclePrices.get(vehicleID), "Cant properly edit a vehicle price in the vehiclePrices hashmap");
-        assertEquals(1300, Data.vehicleHorsepowers.get(vehicleID), "Cant properly edit a vehicle horsepower in the vehicleHorsepowers hashmap");
-        assertEquals(50, Data.vehicleMileages.get(vehicleID), "Cant properly edit a vehicle mileage in the vehicleMileages hashmap");
-        assertEquals(2003, Data.vehicleManufacturingYears.get(vehicleID), "Cant properly edit a vehicle manufacturing year in the vehicleManufacturingYears hashmap");
+        String expectedName = "Honda Civic";
+        assertEquals(expectedName, Data.getVehicleNameFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
+        assertTrue(Data.getIDsFromName("Honda Accord").isEmpty(), "There should be no vehicle registered under its old name");
     }
+
+    @Test
+    void testEditVehicleMultipleInfo() {
+        createExampleVehicle();
+        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+
+        Data.editVehicleName(vehicleID, "Honda Odyssey");
+        Data.editVehicleManufacturingYear(vehicleID, 1994);
+
+        String expectedName = "Honda Odyssey";
+        assertEquals(expectedName, Data.getVehicleNameFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
+        assertTrue(Data.getIDsFromName("Honda Accord").isEmpty(), "There should be no vehicle registered under its old name");
+
+        int expectedManufacturingYear = 1994;
+        assertEquals(expectedManufacturingYear, Data.getVehicleManufacturingYearFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleManufacturingYear's hashmap");
+    }
+
     @Test
     void testDeleteVehicle() {
-        Data.addVehicle("Car", "Honda Accord", 11999.99, 1200, 42, 2001);
-        int vehicleID = new ArrayList<>(Data.vehicleIDs).getFirst();
+        createExampleVehicle();
 
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         Data.deleteVehicle(vehicleID);
-
-        assertTrue(Data.vehicleIDs.isEmpty(), "Cant properly remove a vehicle from vehicleIDs");
-        assertTrue(Data.vehicleTypes.isEmpty(), "Cant properly remove a vehicle from vehicleTypes");
-        assertTrue(Data.vehicleNames.isEmpty(), "Cant properly remove a vehicle from vehicleNames");
-        assertTrue(Data.vehiclePrices.isEmpty(), "Cant properly remove a vehicle from vehiclePrices");
-        assertTrue(Data.vehicleHorsepowers.isEmpty(), "Cant properly remove a vehicle from vehicleHorsepowers");
-        assertTrue(Data.vehicleMileages.isEmpty(), "Cant properly remove a vehicle from vehicleMileages");
-        assertTrue(Data.vehicleManufacturingYears.isEmpty(), "Cant properly remove a vehicle from vehicleManufacturingYears");
+        assertTrue(Data.getNamesMap().isEmpty(), "Can't properly remove a vehicle");
     }
 
+    @Test
+    void testGetVehicleInfo() {
+        createExampleVehicle();
+
+        Data.addVehicle("Plane", "Belta Air T276", 72906.5863, 5000, 50000, 2192);
+        ArrayList<Integer> vehicleIDs = new ArrayList<Integer>(Data.getAllVehicleIDs());
+
+        int hondaVehicleID = vehicleIDs.getFirst();
+        int beltaVehicleID = vehicleIDs.get(1);
+
+        String[] expectedHondaInfo = { "Honda Accord", "Car", "11999.99", "42", "1200", "2001" };
+        String[] expectedBeltaInfo = { "Belta Air T276", "Plane", "72906.59", "50000", "5000", "2192" };
+
+        assertArrayEquals(expectedHondaInfo, Data.getVehiclesInfo(hondaVehicleID), "Retrieved Honda Accord info not same as expected");
+        assertArrayEquals(expectedBeltaInfo, Data.getVehiclesInfo(beltaVehicleID), "Retrieve Belta Air T267 info not same as expected");
+    }
+
+    @Test
+    void testGetVehicleInfoOnInvalidID() {
+        assertNull(Data.getVehiclesInfo(5), "Should not retrieve info for non-existent vehicle ID");
+        assertNull(Data.getVehiclesInfo(-1), "Should not retrieve info for negative vehicle ID");
+        assertNull(Data.getVehiclesInfo(0), "Should not retrieve info for zero vehicle ID");
+    }
+
+    @Test
+    void testVehicleCountGeneral() {
+        createExampleVehicle();
+
+        int expectedCount = 1;
+        int vehicleCount = Data.getGeneralVehicleCount();
+
+        assertEquals(expectedCount, vehicleCount, "There should only be one general vehicle counted");
+        assertEquals(expectedCount, Data.getAllVehicleIDs().size(), "Vehicle ID's set should have one item");
+    }
+
+    @Test
+    void testGeneralVehicleCountForEmpty() {
+        // In this case, an example vehicle is not created
+        int unexpectedCount = 1;
+        int vehicleCount = Data.getGeneralVehicleCount();
+
+        assertNotEquals(unexpectedCount, vehicleCount, "There should be no vehicles counted");
+        assertTrue(Data.getAllVehicleIDs().isEmpty(), "The set of vehicle ID's should be empty");
+    }
+
+    @Test
+    void testVehicleCountByType() {
+        createExampleVehicle();
+
+        int expectedCount = 1;
+        int carCount = Data.getVehicleCountByType("Car");
+
+        assertEquals(expectedCount, carCount, "There should only be one car counted");
+        assertEquals(expectedCount, Data.getTypesMap().size(), "Types map should have one item");
+    }
+
+    @Test
+    void testVehicleCountByTypeForEmpty() {
+        int unexpectedCount = 1;
+        int carCount = Data.getVehicleCountByType("Car");
+
+        assertNotEquals(unexpectedCount, carCount, "There should be no cars counted");
+        assertTrue(Data.getTypesMap().isEmpty(), "Types map should be empty");
+    }
+
+    @Test
+    void testGetAverageForOne() {
+        // Price: 11999.99, Horsepower: 1200, Mileage: 42, Year: 2001
+        createExampleVehicle();
+
+        double calculatedAveragePrice = Data.getAverage(new ArrayList<>(Data.getPricesMap().values()));
+        double expectedAveragePrice = 11999.99;
+        assertEquals(expectedAveragePrice, calculatedAveragePrice, "Calculated average price not equal to expected");
+
+        ArrayList<Double> mileagesList = new ArrayList<>();
+        for (int num : new ArrayList<>(Data.getMileagesMap().values())) {
+            mileagesList.add((double) num);
+        }
+        double calculatedAverageMileage = Data.getAverage(mileagesList);
+        double expectedAverageMileage = 42;
+        assertEquals(expectedAverageMileage, calculatedAverageMileage, "Calculated average mileage not equal to expected");
+    }
 }
