@@ -672,13 +672,28 @@ Compare statistics of two Vehicles
 
         for (Integer ID : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(ID);
-            if (!firstThree.contains(Double.parseDouble(info[INDEX_HORSEPOWER]))) {
+            if (!firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
                 displayFormattedInfo(ID);
             }
         }
     }
     public static void topThreeCheapest(String[] args){
+        displayHeader();
+        ArrayList<Double> allPrices = new ArrayList<>();
+        for (Double value : Data.getPricesMap().values()) {
+            if (!allPrices.contains(value)) {
+                allPrices.add(value);
+            }
+        }
+        Collections.sort(allPrices);
+        List<Double> firstThree = allPrices.subList(0, 3);
 
+        for (Integer ID : Data.getAllVehicleIDs()) {
+            String[] info = Data.getVehiclesInfo(ID);
+            if (!firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
+                displayFormattedInfo(ID);
+            }
+        }
     }
     public static void threeOldest(String[] args) {
         displayHeader();
@@ -726,11 +741,18 @@ Compare statistics of two Vehicles
         }
         return allAdded/i;
     }
+
+    public static int getID(int vehicleNumber){
+        System.out.printf("What is Vehicle's %s ID", vehicleNumber);
+        String tempString = scanner.nextLine().trim();
+        return Integer.parseInt(tempString);
+
+    }
     public static void compare(int vehicleOneId, int vehicleTwoId){
         System.out.println(VEHICLE_HEADER_CUSTOM);
         System.out.println(VEHICLE_SEP);
-        String[] vehicleOneInfo=Data.getVehiclesInfo(vehicleOneId);
-        String[] vehicleTwoInfo=Data.getVehiclesInfo(vehicleTwoId);
+        String[] vehicleOneInfo=Data.getVehiclesInfo(getID(1));
+        String[] vehicleTwoInfo=Data.getVehiclesInfo(getID(2));
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "Name", "|", vehicleOneInfo[INDEX_NAME], "|", vehicleTwoInfo[INDEX_NAME]);
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "Type", "|", vehicleOneInfo[INDEX_TYPE], "|", vehicleTwoInfo[INDEX_TYPE]);
