@@ -693,8 +693,14 @@ Compare statistics of two Vehicles
             }
         }
     }
-    private static final String VEHICLE_FORMAT_CUSTOM = "%-20s %-12s %-2 %-12s %n";
-    private static final String VEHICLE_HEADER_CUSTOM = String.format(VEHICLE_FORMAT_CUSTOM, "                  ", "VEHICLE 1", "|", "VEHICLE 2");
+    private static final String VEHICLE_FORMAT_CUSTOM = "%-20s %-2s %-12s %-2s %-12s %n";
+    private static final String VEHICLE_HEADER_CUSTOM = String.format(VEHICLE_FORMAT_CUSTOM, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
+    static{
+        for (int i = 0; i < VEHICLE_HEADER_CUSTOM.length(); i++){
+            VEHICLE_SEP += "-";
+        }
+    }
+
     public static void topThreeBest(String[] args){
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
@@ -720,7 +726,19 @@ Compare statistics of two Vehicles
         }
         return allAdded/i;
     }
-    public static void compare(){
-        System.out.println("");
+    public static void compare(int vehicleOneId, int vehicleTwoId){
+        System.out.println(VEHICLE_HEADER_CUSTOM);
+        System.out.println(VEHICLE_SEP);
+        String[] vehicleOneInfo=Data.getVehiclesInfo(vehicleOneId);
+        String[] vehicleTwoInfo=Data.getVehiclesInfo(vehicleTwoId);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Name", "|", vehicleOneInfo[INDEX_NAME], "|", vehicleTwoInfo[INDEX_NAME]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Type", "|", vehicleOneInfo[INDEX_TYPE], "|", vehicleTwoInfo[INDEX_TYPE]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], "|", vehicleTwoInfo[INDEX_MILEAGE]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], "|", vehicleTwoInfo[INDEX_HORSEPOWER]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], "|", vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Price", "|", vehicleOneInfo[INDEX_PRICE], "|", vehicleTwoInfo[INDEX_PRICE]);
+
+
     }
 }
