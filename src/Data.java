@@ -169,22 +169,21 @@ public class Data {
         }
     }
 
-    public static int getVehicleCount(String targetType) {
+    public static int getGeneralVehicleCount() {
+        return vehicleIDs.size();
+    }
+
+    public static int getVehicleCountByType(String targetType) {
         int vehicleCount = 0;
 
-        // Retrieving count of all vehicles
-        if (targetType.equals("General")) {
-            for (Integer vehicleID : vehicleIDs) { vehicleCount += 1; }
-        }
-
-        // Retrieving count of specific vehicle type
-        else {
-            for (String vehicleType : vehicleTypes.values()) {
-                if (vehicleType.equals(targetType)) { vehicleCount += 1; }
-            }
-        }
-
+         for (String vehicleType : vehicleTypes.values()) {
+             if (vehicleType.equals(targetType)) { vehicleCount++; }
+         }
         return vehicleCount;
+    }
+
+    public static void getIDOfTopThree(String infoType) {
+
     }
 }
 

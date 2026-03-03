@@ -604,58 +604,31 @@ public class Menu {
     }
 
     private static void displayVehicleCount() {
-        System.out.printf("The count of all vehicles is: %d %n", Data.getVehicleCount("General"));
-        System.out.printf("The count of cars is: %d %n", Data.getVehicleCount("Car"));
-        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCount("Motorcycle"));
-        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCount("Truck"));
-        System.out.printf("The count of planes is: %d %n", Data.getVehicleCount("Plane"));
+        System.out.printf("The count of all vehicles is: %d %n", Data.getGeneralVehicleCount());
+        System.out.printf("The count of cars is: %d %n", Data.getVehicleCountByType("Car"));
+        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCountByType("Motorcycle"));
+        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCountByType("Truck"));
+        System.out.printf("The count of planes is: %d %n", Data.getVehicleCountByType("Plane"));
     }
 
     /*
-List top 3 Vehicles for a specific Vehicle (by mileage)
-List top 3 Vehicles for a specific Vehicle (by horsepower)
-List top 3 Vehicles in general (by mileage)
-List top 3 Vehicles in general (by horsepower)
-List top 3 most expensive Vehicles
-List top 3 cheapest Vehicles
-List top 3 newest Vehicles
-List top 3 oldest Vehicles
-List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
-Get average mileage of all Vehicles
-Get average price of all Vehicles
-Compare statistics of two Vehicles
+    List top 3 Vehicles by mileage
+    List top 3 Vehicles by horsepower
+    List top 3 most expensive Vehicles
+    List top 3 cheapest Vehicles
+    List top 3 newest Vehicles
+    List top 3 oldest Vehicles
+    List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
+    Get average mileage of all Vehicles
+    Get average price of all Vehicles
+    Compare statistics of two Vehicles
+    */
 
-     */
 
-    public static void topThreeMileageSpecific(String[] args){
-        System.out.println(VEHICLE_HEADER);
-        System.out.println(VEHICLE_SEP);
-        ArrayList<Integer> allMileages = new ArrayList<>();
-        for(Integer value : Data.getMileagesMap().values()) {
-            if(!allMileages.contains(value)){
-                allMileages.add(value);
-            }
-        }
-        allMileages.sort(Collections.reverseOrder());
-        List<Integer> firstThree = allMileages.subList(0, 3);
-
-        for (Integer id: Data.getAllVehicleIDs()){
-            String[] info = Data.getVehicleInfo(id);
-            if (!firstThree.contains(info[INDEX_MILEAGE])) {
-                System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
-                //iterate through keys, and get mileage. Maybe create a function for this. sort, and print highest three.
-                //Maybe do a new header for that.
-            }
-
-        }
-    }
-    public static void topThreeHorsepowerSpecific(String[] args){
-        // same idea as mileage
-    }
-    public static void topThreeMileageGeneral(String[] args){
+    public static void topThreeMileage(String[] args){
 
     }
-    public static void topThreeHorsepowerGeneral(String[] args){
+    public static void topThreeHorsepower(String[] args){
 
     }
     public static void topThreeExpensive(String[] args){
