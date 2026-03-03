@@ -154,6 +154,16 @@ public class Data {
         vehicleManufacturingYears.remove(vehicleID);
     }
 
+    public static String[] getVehiclesInfo(int id){
+        String type = vehicleTypes.get(id);
+        String name = vehicleNames.get(id);
+        String price = String.format("%.2f", vehiclePrices.get(id)); // Rounds displayed price to two decimals
+        String horsepower = String.valueOf(vehicleHorsepowers.get(id));
+        String mileage = String.valueOf(vehicleMileages.get(id));
+        String manufacturingYear = String.valueOf(vehicleManufacturingYears.get(id));
+        return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
+    }
+
     public static int getVehicleCount(String targetType) {
         int vehicleCount = 0;
 

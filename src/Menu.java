@@ -561,16 +561,6 @@ public class Menu {
     Display all Vehicles of a specific type
 */
 
-    private static String[] getVehiclesInfo(int id){
-        String type = Data.getVehicleTypeFromID(id);
-        String name = Data.getVehicleNameFromID(id);
-        String price = String.format("%.2f", Data.getVehiclePriceFromID(id)); // Rounds displayed price to two decimals
-        String horsepower = String.valueOf(Data.getVehicleHorsepowerFromID(id));
-        String mileage = String.valueOf(Data.getVehicleMileageFromID(id));
-        String manufacturingYear = String.valueOf(Data.getVehicleManufacturingYearFromID(id));
-        return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
-    }
-
     private static void displayVehicleInfo(){
         int id = getVehicleIDInput();
         String name = getNameInput(false);
@@ -579,7 +569,7 @@ public class Menu {
             System.out.println(VEHICLE_HEADER);
             System.out.println(VEHICLE_SEP);
 
-            String[] info = getVehiclesInfo(id);
+            String[] info = Data.getVehiclesInfo(id);
             System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
         }
     }
@@ -589,7 +579,7 @@ public class Menu {
         System.out.println(VEHICLE_SEP);
 
         for(Integer id: Data.getAllVehicleIDs()){
-            String[] info = getVehiclesInfo(id);
+            String[] info = Data.getVehiclesInfo(id);
             System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
         }
     }
@@ -604,7 +594,7 @@ public class Menu {
 
             for (Integer id : Data.getTypesMap().keySet()) {
                 if (Data.getTypesMap().get(id).equals(neededType)) {
-                    String[] info = getVehiclesInfo(id);
+                    String[] info = Data.getVehiclesInfo(id);
                     System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
                 }
             }
@@ -651,14 +641,9 @@ Compare statistics of two Vehicles
         List<Integer> firstThree = allMileages.subList(0, 3);
 
         for (Integer id: Data.getAllVehicleIDs()){
-            String type = Data.getVehicleTypeFromID(id);
-            String name = Data.getVehicleNameFromID(id);
-            double price = Data.getVehiclePriceFromID(id);
-            int horsepower = Data.getVehicleHorsepowerFromID(id);
-            int mileage = Data.getVehicleMileageFromID(id);
-            int manufacturingYear = Data.getVehicleManufacturingYearFromID(id);
-            if (!firstThree.contains(mileage)) {
-                System.out.printf(VEHICLE_FORMAT, id, name, type, manufacturingYear, mileage, horsepower, price);
+            String[] info = Data.getVehiclesInfo(id);
+            if (!firstThree.contains(info[INDEX_MILEAGE])) {
+                System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
                 //iterate through keys, and get mileage. Maybe create a function for this. sort, and print highest three.
                 //Maybe do a new header for that.
             }
