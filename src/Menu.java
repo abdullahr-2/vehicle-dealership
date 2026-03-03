@@ -628,8 +628,6 @@ public class Menu {
 
 
     /*
-List top 3 Vehicles for a specific Vehicle (by mileage)
-List top 3 Vehicles for a specific Vehicle (by horsepower)
 List top 3 Vehicles in general (by mileage)
 List top 3 Vehicles in general (by horsepower)
 List top 3 most expensive Vehicles
