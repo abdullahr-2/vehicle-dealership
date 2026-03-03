@@ -556,7 +556,7 @@ public class Menu {
     }
 
     private static void displayFormattedInfo(int vehicleID) {
-        String[] info = Data.getVehiclesInfo(vehicleID);
+        String[] info = Data.getVehicleInfo(vehicleID);
         System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
     }
 
@@ -640,7 +640,7 @@ Compare statistics of two Vehicles
         List<Integer> firstThree = allMileages.subList(0, 3);
 
         for (Integer id: Data.getAllVehicleIDs()){
-            String[] info = Data.getVehiclesInfo(id);
+            String[] info = Data.getVehicleInfo(id);
             if (!firstThree.contains(info[INDEX_MILEAGE])) {
                 System.out.printf(VEHICLE_FORMAT, id, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
                 //iterate through keys, and get mileage. Maybe create a function for this. sort, and print highest three.
