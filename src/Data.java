@@ -1,6 +1,5 @@
-import java.lang.reflect.Array;
 import java.util.*;
-
+import java.util.ArrayList;
 /**
  * CPSC 233 Project Data file.
  *
@@ -162,6 +161,26 @@ public class Data {
         String mileage = String.valueOf(vehicleMileages.get(id));
         String manufacturingYear = String.valueOf(vehicleManufacturingYears.get(id));
         return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
+    }
+
+    public static ArrayList<Integer> getAllSpecificInfo(ArrayList<Integer> theList){
+        ArrayList<Integer> allSpecificInfo = new ArrayList<>();
+        for(Integer value: theList) {
+            if(!allSpecificInfo.contains(value)){
+                allSpecificInfo.add(value);
+            }
+        }
+        return allSpecificInfo;
+    }
+
+    public static List<Integer> getTopThree(ArrayList<Integer> specificInfo){
+        getAllSpecificInfo(specificInfo).sort(Collections.reverseOrder());
+        return specificInfo.subList(0, 3);
+    }
+
+    public static List<Integer> getBottomThree(ArrayList<Integer> specificInfo){
+        Collections.sort(getAllSpecificInfo(specificInfo));
+        return specificInfo.subList(0, 3);
     }
 
     public static int getVehicleCount(String targetType) {

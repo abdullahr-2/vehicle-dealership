@@ -630,21 +630,11 @@ Compare statistics of two Vehicles
 
     public static void topThreeMileageGeneral(String[] args){
         displayHeader();
+        ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
 
-
-        ArrayList<Integer> allMileages = new ArrayList<>();
-        for(Integer value: Data.getMileagesMap().values()) {
-            if(!allMileages.contains(value)){
-                allMileages.add(value);
-            }
-        }
-        allMileages.sort(Collections.reverseOrder());
-        List<Integer> firstThree = allMileages.subList(0, 3);
-
-        for(Integer ID: Data.getAllVehicleIDs()){
-            String[] info=Data.getVehiclesInfo(ID);
-            if(!firstThree.contains(Integer.parseInt(info[INDEX_MILEAGE]))) {
-                    displayFormattedInfo(ID);
+        for(Integer id : Data.getAllVehicleIDs()){
+            if(topThreeMileage.contains(Data.getMileagesMap().get(id))) {
+                    displayFormattedInfo(id);
                 //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
                 //Maybe do a new header for that.
             }
@@ -653,7 +643,7 @@ Compare statistics of two Vehicles
     public static void topThreeHorsepowerGeneral(String[] args) {
         displayHeader();
         ArrayList<Integer> allPower = new ArrayList<>();
-        for (Integer value : Data.vehicleHorsepowers.values()) {
+        for (Integer value : Data.getHorsepowersMap().values()) {
             if (!allPower.contains(value)) {
                 allPower.add(value);
             }
@@ -661,7 +651,7 @@ Compare statistics of two Vehicles
         allPower.sort(Collections.reverseOrder());
         List<Integer> firstThree = allPower.subList(0, 3);
 
-        for (Integer ID : Data.vehicleIDs) {
+        for (Integer ID : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(ID);
             if (!firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
                 displayFormattedInfo(ID);
@@ -670,6 +660,22 @@ Compare statistics of two Vehicles
     }
     public static void topThreeExpensive(String[] args){
         //Same Idea but with costs included
+        displayHeader();
+        ArrayList<Double> allPrices = new ArrayList<>();
+        for (Double value : Data.getPricesMap().values()) {
+            if (!allPrices.contains(value)) {
+                allPrices.add(value);
+            }
+        }
+        allPrices.sort(Collections.reverseOrder());
+        List<Double> firstThree = allPrices.subList(0, 3);
+
+        for (Integer ID : Data.getAllVehicleIDs()) {
+            String[] info = Data.getVehiclesInfo(ID);
+            if (!firstThree.contains(Double.parseDouble(info[INDEX_HORSEPOWER]))) {
+                displayFormattedInfo(ID);
+            }
+        }
     }
     public static void topThreeCheapest(String[] args){
 
@@ -684,7 +690,7 @@ Compare statistics of two Vehicles
         ArrayList<Integer> allPower = new ArrayList<>();
         int i=0;
         int allAdded=0;
-        for (Integer value : Data.vehicleMileages.values()) {
+        for (Integer value : Data.getMileagesMap().values()) {
             i++;
             allAdded+=value;
             }
@@ -696,7 +702,7 @@ Compare statistics of two Vehicles
         ArrayList<Integer> allPower = new ArrayList<>();
         int i=0;
         int allAdded=0;
-        for (Double value : Data.vehiclePrices.values()) {
+        for (Double value : Data.getPricesMap().values()) {
             i++;
             allAdded+=value;
         }
