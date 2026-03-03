@@ -1,3 +1,4 @@
+import java.lang.reflect.Array;
 import java.util.*;
 
 /**
@@ -11,25 +12,103 @@ public class Data {
     // Initialize ID for vehicle's
     public static int newVehicleID = 0;
 
+    // Hashset for storing vehicle ID's
+    private static final HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+
+    // Hashmap to store all vehicle details (K=newVehicleID, V={detail})
+    private static final HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
+    private static final HashMap<Integer, String> vehicleNames = new HashMap<Integer, String>();
+    private static final HashMap<Integer, Double> vehiclePrices = new HashMap<Integer, Double>();
+    private static final HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<Integer, Integer>();
+    private static final HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
+    private static final HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
+
     // Function to get a new ID for a new vehicle
     private static int makeNewVehicleID() {
         newVehicleID += 1;
         return newVehicleID;
     }
 
-    // Hashset for storing vehicle ID's
-    public static HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+    // Allows us to manually delete all current data (useful for unit tests)
+    public static void resetData() {
+        newVehicleID = 0;
 
-    // Hashmap to store all vehicle details (K=newVehicleID, V={detail})
-    public static HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
-    public static HashMap<Integer, String> vehicleNames = new HashMap<Integer, String>();
-    public static HashMap<Integer, Double> vehiclePrices = new HashMap<Integer, Double>();
-    public static HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<Integer, Integer>();
-    public static HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
-    public static HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
+        vehicleIDs.clear();
+        vehicleTypes.clear();
+        vehicleNames.clear();
+        vehiclePrices.clear();
+        vehicleHorsepowers.clear();
+        vehicleMileages.clear();
+        vehicleManufacturingYears.clear();
+    }
+
+    /**
+     * A function which allows us to retrieve a vehicle ID given a vehicle name
+     *
+     * @param vehicleName: a String corresponding to the name of the vehicle which we want to find the vehicle ID of
+     * @return an int which is the vehicle ID of the requested vehicle
+     */
+    public static ArrayList<Integer> getIDsFromName(String vehicleName) {
+        ArrayList<Integer> idList = new ArrayList<>();
+
+        for (Integer id : vehicleNames.keySet()) {
+            if (vehicleNames.get(id).equals(vehicleName)) {
+                idList.add(id);
+            }
+        }
+        return idList;
+    }
+    public static Set<Integer> getAllVehicleIDs() {
+        return vehicleIDs;
+    }
+
+    public static Map<Integer, String> getNamesMap() {
+        return vehicleNames;
+    }
+    public static Map<Integer, String> getTypesMap() {
+        return vehicleTypes;
+    }
+
+    public static Map<Integer, Double> getPricesMap() {
+        return vehiclePrices;
+    }
+    public static Map<Integer, Integer> getHorsepowersMap() {
+        return vehicleHorsepowers;
+    }
+
+    public static Map<Integer, Integer> getMileagesMap() {
+        return vehicleMileages;
+    }
+
+    public static Map<Integer, Integer> getManufacturingYearsMap() {
+        return vehicleManufacturingYears;
+    }
+    public static String getVehicleTypeFromID(int vehicleID) {
+        return vehicleTypes.get(vehicleID);
+    }
+
+    public static String getVehicleNameFromID(int vehicleID) {
+        return vehicleNames.get(vehicleID);
+    }
+
+    public static double getVehiclePriceFromID(int vehicleID) {
+        return vehiclePrices.get(vehicleID);
+    }
+
+    public static int getVehicleHorsepowerFromID(int vehicleID) {
+        return vehicleHorsepowers.get(vehicleID);
+    }
+
+    public static int getVehicleMileageFromID(int vehicleID) {
+        return vehicleMileages.get(vehicleID);
+    }
+
+    public static int getVehicleManufacturingYearFromID(int vehicleID) {
+        return vehicleManufacturingYears.get(vehicleID);
+    }
 
     // Function to add general vehicle information
-    public static void addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
+    public static boolean addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
         // Add details of new vehicle into vehicle set/hashmaps w/ keys being new vehicle's ID
         int newVehicleID = makeNewVehicleID();
         vehicleIDs.add(newVehicleID);
@@ -39,6 +118,8 @@ public class Data {
         vehicleHorsepowers.put(newVehicleID, horsepower);
         vehicleMileages.put(newVehicleID, mileage);
         vehicleManufacturingYears.put(newVehicleID, manufacturingYear);
+
+        return true;
     }
 
     // Function to edit vehicle name
@@ -73,21 +154,32 @@ public class Data {
         vehicleManufacturingYears.remove(vehicleID);
     }
 
-    /* Implementing:
-
-    Add a new User (1)
-    Edit a User (9)
-    Delete a User (10)
-
-     */
-    public static boolean addUser(String name) {
-        return true;
+    public static String[] getVehiclesInfo(int id){
+        String type = vehicleTypes.get(id);
+        String name = vehicleNames.get(id);
+        String price = String.format("%.2f", vehiclePrices.get(id)); // Rounds displayed price to two decimals
+        String horsepower = String.valueOf(vehicleHorsepowers.get(id));
+        String mileage = String.valueOf(vehicleMileages.get(id));
+        String manufacturingYear = String.valueOf(vehicleManufacturingYears.get(id));
+        return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
     }
-    public static boolean editUser(String name) {
-        return true;
-    }
-    public static boolean deleteUser(String name) {
-        return true;
+
+    public static int getVehicleCount(String targetType) {
+        int vehicleCount = 0;
+
+        // Retrieving count of all vehicles
+        if (targetType.equals("General")) {
+            for (Integer vehicleID : vehicleIDs) { vehicleCount += 1; }
+        }
+
+        // Retrieving count of specific vehicle type
+        else {
+            for (String vehicleType : vehicleTypes.values()) {
+                if (vehicleType.equals(targetType)) { vehicleCount += 1; }
+            }
+        }
+
+        return vehicleCount;
     }
 }
 
