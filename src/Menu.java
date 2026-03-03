@@ -120,19 +120,25 @@ public class Menu {
      *
      * @return a choice string which corresponds to an option number given by the menu
      */
-    private static String getChoice() {
-        String choice = "";
-        do {
+    private static int getChoice() {
+        int choice = -1;
+
+        while (choice < 0) {
+            System.out.print("Choose an option: ");
+
+            String input = scanner.nextLine().trim();
+
             try {
-                String tempString = scanner.nextLine().trim();
-                int tempInt = Integer.parseInt(tempString);
-                choice = tempString;
+                choice = Integer.parseInt(input);
+                if (choice < 0) {
+                    System.out.println("Your choice must be 0 or greater!");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Not a valid choice!");
             }
-            catch (NumberFormatException e){
-                System.out.println("Not a number!");
-                System.out.print("Try again: ");
-            }
-        } while (choice.isEmpty());
+        }
+
         return choice;
     }
 
@@ -233,8 +239,7 @@ public class Menu {
             System.out.println(optMessage);
 
             // Get user input
-            String choice = getChoice();
-            option = Integer.parseInt(choice);
+            option = getChoice();
 
             if (option > 0 && option < optionsList.size()) {
                 System.out.printf("Selected option %d. %s%n",
@@ -273,8 +278,7 @@ public class Menu {
             System.out.println(menu);
 
             // Get user input
-            String choice = getChoice();
-            option = Integer.parseInt(choice);
+            option = getChoice();
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
@@ -305,8 +309,7 @@ public class Menu {
             System.out.println(menu);
 
             // Get user input
-            String choice = getChoice();
-            option = Integer.parseInt(choice);
+            option = getChoice();
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
