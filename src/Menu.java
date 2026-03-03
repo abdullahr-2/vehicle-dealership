@@ -688,18 +688,51 @@ Compare statistics of two Vehicles
 
         for (Integer ID : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(ID);
-            if (!firstThree.contains(Double.parseDouble(info[INDEX_HORSEPOWER]))) {
+            if (!firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
                 displayFormattedInfo(ID);
             }
         }
     }
-    private static void topThreeCheapest(String[] args){
+    public static void topThreeCheapest(String[] args){
+        displayHeader();
+        ArrayList<Double> allPrices = new ArrayList<>();
+        for (Double value : Data.getPricesMap().values()) {
+            if (!allPrices.contains(value)) {
+                allPrices.add(value);
+            }
+        }
+        Collections.sort(allPrices);
+        List<Double> firstThree = allPrices.subList(0, 3);
 
+        for (Integer ID : Data.getAllVehicleIDs()) {
+            String[] info = Data.getVehiclesInfo(ID);
+            if (!firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
+                displayFormattedInfo(ID);
+            }
+        }
     }
-    private static void topThreeOldest(String[] args){
-        //Use cost
+    public static void topThreeOldest(String[] args) {
+        displayHeader();
+        ArrayList<Integer> threeMileage = (ArrayList<Integer>) Data.getBottomThree((ArrayList<Integer>) Data.getManufacturingYearsMap().values());
+
+        for (Integer id : Data.getAllVehicleIDs()) {
+            if (threeMileage.contains(Data.getVehicleManufacturingYearFromID(id))) {
+                displayFormattedInfo(id);
+                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
+                //Maybe do a new header for that.
+
+            }
+        }
     }
-    private static void topThreeBest(String[] args){
+    private static final String VEHICLE_FORMAT_CUSTOM = "%-20s %-2s %-12s %-2s %-12s %n";
+    private static final String VEHICLE_HEADER_CUSTOM = String.format(VEHICLE_FORMAT_CUSTOM, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
+    static{
+        for (int i = 0; i < VEHICLE_HEADER_CUSTOM.length(); i++){
+            VEHICLE_SEP += "-";
+        }
+    }
+
+    public static void topThreeBest(String[] args){
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
     }
 
@@ -727,7 +760,26 @@ Compare statistics of two Vehicles
         String formattedPrice = String.format("%.2f", averagePrice);
         System.out.printf("%nThe average price is: %s %n", formattedPrice);
     }
-    public static void compare(){
+
+    public static int getID(int vehicleNumber){
+        System.out.printf("What is Vehicle's %s ID", vehicleNumber);
+        String tempString = scanner.nextLine().trim();
+        return Integer.parseInt(tempString);
+
+    }
+    public static void compare(int vehicleOneId, int vehicleTwoId){
+        System.out.println(VEHICLE_HEADER_CUSTOM);
+        System.out.println(VEHICLE_SEP);
+        String[] vehicleOneInfo=Data.getVehiclesInfo(getID(1));
+        String[] vehicleTwoInfo=Data.getVehiclesInfo(getID(2));
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Name", "|", vehicleOneInfo[INDEX_NAME], "|", vehicleTwoInfo[INDEX_NAME]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Type", "|", vehicleOneInfo[INDEX_TYPE], "|", vehicleTwoInfo[INDEX_TYPE]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], "|", vehicleTwoInfo[INDEX_MILEAGE]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], "|", vehicleTwoInfo[INDEX_HORSEPOWER]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], "|", vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+        System.out.printf(VEHICLE_FORMAT_CUSTOM, "Price", "|", vehicleOneInfo[INDEX_PRICE], "|", vehicleTwoInfo[INDEX_PRICE]);
+
 
     }
 }
