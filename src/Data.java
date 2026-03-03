@@ -1,6 +1,5 @@
-import java.lang.reflect.Array;
 import java.util.*;
-
+import java.util.ArrayList;
 /**
  * CPSC 233 Project Data file.
  *
@@ -154,36 +153,52 @@ public class Data {
         vehicleManufacturingYears.remove(vehicleID);
     }
 
-    public static String[] getVehicleInfo(int id){
-        if (vehicleIDs.contains(id)) {
-            String type = vehicleTypes.get(id);
-            String name = vehicleNames.get(id);
-            String price = String.format("%.2f", vehiclePrices.get(id)); // Rounds displayed price to two decimals
-            String horsepower = String.valueOf(vehicleHorsepowers.get(id));
-            String mileage = String.valueOf(vehicleMileages.get(id));
-            String manufacturingYear = String.valueOf(vehicleManufacturingYears.get(id));
-            return new String[]{name, type, price, mileage, horsepower, manufacturingYear};
-        }
-        else {
-            return null;
-        }
+    public static String[] getVehiclesInfo(int id){
+        String type = vehicleTypes.get(id);
+        String name = vehicleNames.get(id);
+        String price = String.format("%.2f", vehiclePrices.get(id)); // Rounds displayed price to two decimals
+        String horsepower = String.valueOf(vehicleHorsepowers.get(id));
+        String mileage = String.valueOf(vehicleMileages.get(id));
+        String manufacturingYear = String.valueOf(vehicleManufacturingYears.get(id));
+        return new String[]{ name, type, price, mileage, horsepower, manufacturingYear };
     }
 
-    public static int getGeneralVehicleCount() {
-        return vehicleIDs.size();
+    public static ArrayList<Integer> getAllSpecificInfo(ArrayList<Integer> theList){
+        ArrayList<Integer> allSpecificInfo = new ArrayList<>();
+        for(Integer value: theList) {
+            if(!allSpecificInfo.contains(value)){
+                allSpecificInfo.add(value);
+            }
+        }
+        return allSpecificInfo;
     }
 
-    public static int getVehicleCountByType(String targetType) {
+    public static List<Integer> getTopThree(ArrayList<Integer> specificInfo){
+        getAllSpecificInfo(specificInfo).sort(Collections.reverseOrder());
+        return specificInfo.subList(0, 3);
+    }
+
+    public static List<Integer> getBottomThree(ArrayList<Integer> specificInfo){
+        Collections.sort(getAllSpecificInfo(specificInfo));
+        return specificInfo.subList(0, 3);
+    }
+
+    public static int getVehicleCount(String targetType) {
         int vehicleCount = 0;
 
-         for (String vehicleType : vehicleTypes.values()) {
-             if (vehicleType.equals(targetType)) { vehicleCount++; }
-         }
+        // Retrieving count of all vehicles
+        if (targetType.equals("General")) {
+            for (Integer vehicleID : vehicleIDs) { vehicleCount += 1; }
+        }
+
+        // Retrieving count of specific vehicle type
+        else {
+            for (String vehicleType : vehicleTypes.values()) {
+                if (vehicleType.equals(targetType)) { vehicleCount += 1; }
+            }
+        }
+
         return vehicleCount;
-    }
-
-    public static void getIDOfTopThree(String infoType) {
-
     }
 }
 
