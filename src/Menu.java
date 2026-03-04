@@ -656,7 +656,7 @@ Compare statistics of two Vehicles
 
 
     public static void topThreeMileageGeneral(){
-        topThree(INDEX_MILEAGE, true);
+        getThree(INDEX_MILEAGE, true);
 
     }
 
@@ -665,10 +665,10 @@ Compare statistics of two Vehicles
      * Won't order how it is printed
      */
     public static void topThreeHorsepowerGeneral() {
-        topThree(INDEX_HORSEPOWER, true);
+        getThree(INDEX_HORSEPOWER, true);
     }
 
-    private static void topThree(int index, boolean top) {
+    private static void getThree(int index, boolean top) {
         displayHeader();
         Map<Integer, Integer> existingMap = new HashMap<>();
         switch(index){
@@ -730,7 +730,7 @@ Compare statistics of two Vehicles
         }
     }
     public static void topThreeOldest() {
-        topThree(INDEX_MANUFACTURING_YEAR, false);
+        getThree(INDEX_MANUFACTURING_YEAR, false);
     }
 
 
