@@ -651,6 +651,13 @@ Compare statistics of two Vehicles
 
      */
 
+    /**
+     *All topThree functions work the similiarly. They get the top three given info in a list and
+     *output all vehicles that the given info in the list
+     */
+
+
+
     public static void topThreeMileageGeneral(){
         displayHeader();
         ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
@@ -661,7 +668,12 @@ Compare statistics of two Vehicles
             }
         }
     }
-    private static void topThreeHorsepowerGeneral() {
+
+    /**
+     * Gets the top three Horsepowers and outputs all necessary info on all of vehicles with those amounts.
+     * Won't order how it is printed
+     */
+    public static void topThreeHorsepowerGeneral() {
         displayHeader();
 
         ArrayList<Integer> allHorsepower = new ArrayList<>();
@@ -676,13 +688,16 @@ Compare statistics of two Vehicles
         for (Integer id : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(id);
             assert info != null;
-            if (!firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
+            if (firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
                 displayFormattedInfo(id);
             }
         }
     }
-    private static void topThreeExpensive(){
-        //Same Idea but with costs included
+
+    /**
+     * Same idea as the other topThree.
+     */
+    public static void topThreeExpensive(){
         displayHeader();
         ArrayList<Double> allPrices = new ArrayList<>();
         for (Double value : Data.getPricesMap().values()) {
@@ -695,11 +710,12 @@ Compare statistics of two Vehicles
 
         for (Integer ID : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(ID);
-            if (!firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
+            if (firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
                 displayFormattedInfo(ID);
             }
         }
     }
+
     public static void topThreeCheapest(){
         displayHeader();
         ArrayList<Double> allPrices = new ArrayList<>();
@@ -732,9 +748,6 @@ Compare statistics of two Vehicles
         }
     }
 
-    public static void topThreeBest(String[] args){
-        // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
-    }
 
     /**
      * Displays the mean average mileage of all registered vehicles

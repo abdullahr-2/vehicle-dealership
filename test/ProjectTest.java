@@ -9,6 +9,17 @@ class ProjectTest {
         Data.addVehicle("Car", "Honda Accord", 11999.99, 1200, 42, 2001);
     }
 
+    private static void createSecondExampleVehicle() {
+        Data.addVehicle("Motorcycle", "Honda", 1999.99, 1500, 100, 2005);
+    }
+
+    private static void createThirdExampleVehicle() {
+        Data.addVehicle("Plane", "Cessna", 199999.99, 30000, 1000, 2010);
+    }
+    private static void createFourthExampleVehicle() {
+        Data.addVehicle("Car", "Jeep", 999.99, 5000, 2000, 1999);
+    }
+
     // Reset data before each unit test
     @BeforeEach
     void reset() {
@@ -208,7 +219,7 @@ class ProjectTest {
     }
 
     @Test
-    void testGetAverageForOne() {
+    void testGetAverageWithOneVehicle() {
         // Price: 11999.99, Horsepower: 1200, Mileage: 42, Year: 2001
         createExampleVehicle();
 
@@ -223,5 +234,78 @@ class ProjectTest {
         double calculatedAverageMileage = Data.getAverage(mileagesList);
         double expectedAverageMileage = 42;
         assertEquals(expectedAverageMileage, calculatedAverageMileage, "Calculated average mileage not equal to expected");
+    }
+
+    @Test
+    void testGetAverageWithMultipleVehicles() {
+        // Price: 11999.99, Horsepower: 1200, Mileage: 42, Year: 2001
+        createExampleVehicle();
+        Data.addVehicle("Motorcycle", "Dullahan", 1.99, 500, 2000, 1266);
+
+        double calculatedAveragePrice = Data.getAverage(new ArrayList<>(Data.getPricesMap().values()));
+        double expectedAveragePrice = (11999.99 + 1.99) / 2;
+
+        assertEquals(expectedAveragePrice, calculatedAveragePrice, "Calculated average price not equal to expected");
+
+        ArrayList<Double> mileagesList = new ArrayList<>();
+        for (int num : new ArrayList<>(Data.getMileagesMap().values())) {
+            mileagesList.add((double) num);
+        }
+        double calculatedAverageMileage = Data.getAverage(mileagesList);
+        double expectedAverageMileage = (double) (42 + 2000) / 2;
+
+        assertEquals(expectedAverageMileage, calculatedAverageMileage, "Calculated average mileage not equal to expected");
+    }
+
+    @Test
+    void testAverageAfterEditingVehicle() {
+        // Price: 11999.99, Horsepower: 1200, Mileage: 42, Year: 2001
+        createExampleVehicle();
+        Data.addVehicle("Motorcycle", "Dullahan", 1.99, 500, 2000, 1266);
+
+        // Example vehicle's vehicleID is the first added
+        int exampleVehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
+        Data.editVehiclePrice(exampleVehicleID, 1899.99);
+
+        double calculatedAveragePrice = Data.getAverage(new ArrayList<>(Data.getPricesMap().values()));
+        double expectedAveragePrice = (1899.99 + 1.99) / 2;
+
+        assertEquals(expectedAveragePrice, calculatedAveragePrice, "Calculated average price did not update after editing price");
+    }
+
+    @Test
+    void testTop3Mileage(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+        Menu.topThreeMileageGeneral();
+    }
+
+    @Test
+    void testTop3HorsePower(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+        Menu.topThreeHorsepowerGeneral();
+    }
+
+    @Test
+    void testTop3Expensive(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+        Menu.topThreeExpensive();
+    }
+
+    @Test
+    void testTop3Oldest(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+        Menu.topThreeOldest();
     }
 }
