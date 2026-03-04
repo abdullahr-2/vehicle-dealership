@@ -650,7 +650,20 @@ Compare statistics of two Vehicles
      *output all vehicles that the given info in the list
      */
 
+    /**
+     *
+     * @param index What function is used for. Ex. Horsepower, Mileage, Manufacturing Year. Use the INDEX numbers
+     * @param top boolean, should function give the top three or bottom three. If looking for top three then true. If false then bottom
+     */
+    private static void displayTopOrBottomN(int topNSize, boolean getTop, Map<Integer, Integer> infoMap) {
+        displayHeader();
 
+        ArrayList<Integer> firstThreeIDs = Data.getTopOrBottomIDsFromIntMap(topNSize, getTop, infoMap);
+
+        for (int id : firstThreeIDs) {
+            displayFormattedInfo(id);
+        }
+    }
 
     public static void topThreeMileageGeneral(){
         displayHeader();
@@ -663,14 +676,9 @@ Compare statistics of two Vehicles
     public static void topThreeHorsepowerGeneral() {
         // There must at least be three vehicles registered to use this function
         if (Data.getAllVehicleIDs().size() >= 3) {
-            displayHeader();
-
             Map<Integer, Integer> horsepowersMap = Data.getHorsepowersMap();
-            ArrayList<Integer> topThreeIDs = Data.getTopOrBottomIDsFromIntMap(3, true, horsepowersMap);
 
-            for (int id : topThreeIDs) {
-                displayFormattedInfo(id);
-            }
+            displayTopOrBottomN(3, true, horsepowersMap);
         }
         else {
             System.out.println("Not enough vehicles registered to determine top 3!");
