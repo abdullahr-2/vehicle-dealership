@@ -42,7 +42,11 @@ If you wish to exit the program, return to main menu and enter 0.
 [//]: # (Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.)
 
 ## Roadmap
-Future releases may include an interface that can include better user experience and usability, and maybe be able to include pictures.
+Currently, completed stage 1. Which includes basic storage, calculations, and display functionality of the program.
+
+Stage 2 will have a similar user experience as stage 1. However, the backend will be revamped using OOP as opposed to the procedural method currently utilized.
+
+Stage 3 will have the greatest improvement in user experience. Using JavaFX the program will be displayed on a window with buttons as supposed to a terminal.
 
 ## Authors and acknowledgment
 Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
@@ -53,4 +57,4 @@ Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
 
 
 ## Project status
-Still in development
+Currently, in stage 1 of 3, beginning transition to stage 2 soon.
