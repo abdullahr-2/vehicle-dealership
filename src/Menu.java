@@ -654,13 +654,6 @@ Compare statistics of two Vehicles
 
     public static void topThreeMileageGeneral(){
         displayHeader();
-        ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopIntegersFromList(3, (ArrayList<Integer>) Data.getMileagesMap().values());
-        //Need to wrok on this, not working really.
-        for(Integer id : Data.getAllVehicleIDs()){
-            if(topThreeMileage.contains(Data.getMileagesMap().get(id))) { //compares a single mileage to the top there mileage. If it is included in the list it will print.
-                displayFormattedInfo(id);
-            }
-        }
     }
 
     /**
@@ -673,17 +666,10 @@ Compare statistics of two Vehicles
             displayHeader();
 
             Map<Integer, Integer> horsepowersMap = Data.getHorsepowersMap();
-            ArrayList<Integer> horsepowersList = new ArrayList<>(horsepowersMap.values());
-
-            ArrayList<Integer> topThreeList = Data.getTopIntegersFromList(3, horsepowersList);
-
-            for (Integer topHorsepower : topThreeList) {
-                for (Map.Entry<Integer, Integer> entry : horsepowersMap.entrySet()) {
-                    if (entry.getValue().equals(topHorsepower)) {
-                        displayFormattedInfo(entry.getKey());
-                        break; // Only show one vehicle per horsepower value
-                    }
-                }
+            ArrayList<Integer> topThreeIDs = Data.getTopOrBottomIDsFromIntMap(3, true, horsepowersMap);
+            
+            for (int id : topThreeIDs) {
+                displayFormattedInfo(id);
             }
         }
         else {
@@ -733,16 +719,7 @@ Compare statistics of two Vehicles
     }
     public static void topThreeOldest() {
         displayHeader();
-        ArrayList<Integer> threeMileage = (ArrayList<Integer>) Data.getBottomIntegersFromList(3, (ArrayList<Integer>) Data.getManufacturingYearsMap().values());
 
-        for (Integer id : Data.getAllVehicleIDs()) {
-            if (threeMileage.contains(Data.getVehicleManufacturingYearFromID(id))) {
-                displayFormattedInfo(id);
-                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
-                //Maybe do a new header for that.
-
-            }
-        }
     }
 
 

@@ -282,34 +282,42 @@ public class Data {
         }
     }
 
-    public static ArrayList<Integer> getTopIntegersFromList(int listSize, ArrayList<Integer> infoValuesList){
+    public static ArrayList<Integer> getTopOrBottomFromIntList(int listSize, boolean getTop, ArrayList<Integer> infoValuesList){
         ArrayList<Integer> copiedList = new ArrayList<>(infoValuesList);
-        copiedList.sort(Collections.reverseOrder()); // Sorts into descending order (highest values first)
 
-        ArrayList<Integer> topIntegersList = new ArrayList<>();
+        // Sort on whether top or bottom is requested
+        if (getTop) { copiedList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(copiedList); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
         for (int i = 0; i < listSize; i++ ) {
-            topIntegersList.add(copiedList.get(i));
+            sortedSublist.add(copiedList.get(i));
         }
 
-        return topIntegersList;
+        return sortedSublist;
     }
 
-    public static List<Integer> getBottomIntegersFromList(int listSize, ArrayList<Integer> infoValuesList){
-        ArrayList<Integer> copiedList = new ArrayList<>(infoValuesList);
-        Collections.sort(copiedList); // Sorts into ascending order (lowest values first)
-        return copiedList.subList(0, listSize);
-    }
+    public static ArrayList<Integer> getTopOrBottomIDsFromIntMap(int listSize, boolean getTop, Map<Integer, Integer> infoMap) {
+        ArrayList<Integer> valuesList = new ArrayList<>(infoMap.values());
 
-    public static List<Double> getTopDoublesFromList(int listSize, ArrayList<Double> infoValuesList){
-        ArrayList<Double> copiedList = new ArrayList<>(infoValuesList);
-        copiedList.sort(Collections.reverseOrder()); // Sorts into descending order (highest values first)
-        return copiedList.subList(0, listSize);
-    }
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        sortedSublist = getTopOrBottomFromIntList(listSize, getTop, valuesList);
 
-    public static List<Double> getBottomDoublesFromList(int listSize, ArrayList<Double> infoValuesList){
-        ArrayList<Double> copiedList = new ArrayList<>(infoValuesList);
-        Collections.sort(copiedList); // Sorts into ascending order (lowest values first)
-        return copiedList.subList(0, listSize);
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        for (Integer value : sortedSublist) {
+            for (Integer id : infoMap.keySet()) {
+
+                if (!usedIDs.contains(id) && infoMap.get(id).equals(value)) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
     }
 
     /**
