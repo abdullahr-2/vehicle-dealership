@@ -69,11 +69,12 @@ public class Menu {
         }
     }
 
-    private static final String VEHICLE_FORMAT_COMPARE = "%-20s %-2s %-12s %-2s %-12s %n";
+    private static final String VEHICLE_FORMAT_COMPARE = "%18s %-2s %8s %1s %-10s %n";
     private static final String VEHICLE_HEADER_COMPARE = String.format(VEHICLE_FORMAT_COMPARE, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
+    private static String VEHICLE_SEP_COMPARE = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER_COMPARE.length(); i++){
-            VEHICLE_SEP += "-";
+            VEHICLE_SEP_COMPARE += "-";
         }
     }
 
@@ -807,17 +808,38 @@ public class Menu {
 
         String[] vehicleOneInfo = Data.getVehiclesInfo(vehicleOneId);
         String[] vehicleTwoInfo = Data.getVehiclesInfo(vehicleTwoId);
-
+        System.out.println();
+        System.out.println();
         System.out.println(VEHICLE_HEADER_COMPARE);
-        System.out.println(VEHICLE_SEP);
+        System.out.println(VEHICLE_SEP_COMPARE);
 
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], "|", vehicleTwoInfo[INDEX_NAME]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], "|", vehicleTwoInfo[INDEX_TYPE]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], "|", vehicleTwoInfo[INDEX_MILEAGE]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], "|", vehicleTwoInfo[INDEX_HORSEPOWER]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], "|", vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], "|", vehicleTwoInfo[INDEX_PRICE]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, " ", vehicleTwoId); //ID
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], " ", vehicleTwoInfo[INDEX_NAME]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], " ", vehicleTwoInfo[INDEX_TYPE]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], compareNumbers(Data.getVehicleMileageFromID(vehicleOneId),Data.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], compareNumbers(Data.getVehicleHorsepowerFromID(vehicleOneId),Data.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], compareNumbers(Data.getVehicleManufacturingYearFromID(vehicleOneId),Data.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], " ", vehicleTwoInfo[INDEX_PRICE]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+    }
+
+    private static String compareNumbers(int one, int two){
+        if(one>two){
+            return ">";
+        }
+        if(one<two){
+            return "<";
+        }
+        else{
+            return "=";
+        }
+
 
     }
 }
