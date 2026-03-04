@@ -633,7 +633,7 @@ public class Menu {
 
 
 
-    private static void topThreeMileageGeneral(){
+    public static void topThreeMileageGeneral(){
         displayHeader();
         ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
         //Need to wrok on this, not working really.
@@ -648,7 +648,7 @@ public class Menu {
      * Gets the top three Horsepowers and outputs all necessary info on all of vehicles with those amounts.
      * Won't order how it is printed
      */
-    private static void topThreeHorsepowerGeneral() {
+    public static void topThreeHorsepowerGeneral() {
         displayHeader();
 
         ArrayList<Integer> allHorsepower = new ArrayList<>();

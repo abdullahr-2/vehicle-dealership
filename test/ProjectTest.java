@@ -16,6 +16,9 @@ class ProjectTest {
     private static void createThirdExampleVehicle() {
         Data.addVehicle("Plane", "Cessna", 199999.99, 30000, 1000, 2010);
     }
+    private static void createFourthExampleVehicle() {
+        Data.addVehicle("Car", "Jeep", 999.99, 5000, 2000, 1999);
+    }
 
 
     // Reset data before each unit test
@@ -241,6 +244,26 @@ class ProjectTest {
         createThirdExampleVehicle();
 //        compare():
     }
+
+    @Test
+    void testTop3Mileage(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+        Menu.topThreeMileageGeneral();
+    }
+
+    @Test
+    void testTop3HorsePower(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+        Menu.topThreeHorsepowerGeneral();
+    }
+
+
 
 
 
