@@ -1,4 +1,3 @@
-import java.sql.Array;
 import java.util.*;
 
 public class Menu {
@@ -666,7 +665,15 @@ Compare statistics of two Vehicles
     }
 
     public static void topThreeMileageGeneral(){
-        displayHeader();
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> mileageMap = Data.getMileagesMap();
+
+            displayTopOrBottomN(3, true, mileageMap);
+        }
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
+        }
     }
 
     /**
@@ -726,8 +733,15 @@ Compare statistics of two Vehicles
         }
     }
     public static void topThreeOldest() {
-        displayHeader();
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> manufacturingYearsMap = Data.getManufacturingYearsMap();
 
+            displayTopOrBottomN(3, false, manufacturingYearsMap);
+        }
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
+        }
     }
 
 
