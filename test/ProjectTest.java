@@ -173,8 +173,8 @@ class ProjectTest {
         int hondaVehicleID = vehicleIDs.getFirst();
         int beltaVehicleID = vehicleIDs.get(1);
 
-        String[] expectedHondaInfo = { "Honda Accord", "Car", "11999.99", "42", "1200", "2001" };
-        String[] expectedBeltaInfo = { "Belta Air T276", "Plane", "72906.59", "50000", "5000", "2192" };
+        String[] expectedHondaInfo = { "Car", "Honda Accord", "11999.99", "42", "1200", "2001" };
+        String[] expectedBeltaInfo = { "Plane", "Belta Air T276", "72906.59", "50000", "5000", "2192" };
 
         assertArrayEquals(expectedHondaInfo, Data.getVehiclesInfo(hondaVehicleID), "Retrieved Honda Accord info not same as expected");
         assertArrayEquals(expectedBeltaInfo, Data.getVehiclesInfo(beltaVehicleID), "Retrieve Belta Air T267 info not same as expected");
