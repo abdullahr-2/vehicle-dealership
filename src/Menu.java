@@ -604,6 +604,8 @@ public class Menu {
      * Display the header design for output
       */
     private static void displayHeader() {
+        System.out.println();
+        System.out.println();
         System.out.println(VEHICLE_HEADER);
         System.out.println(VEHICLE_SEP);
     }
