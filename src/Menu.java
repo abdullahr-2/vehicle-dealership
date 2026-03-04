@@ -1,4 +1,3 @@
-import java.sql.Array;
 import java.util.*;
 
 /**
@@ -9,6 +8,13 @@ import java.util.*;
  * Kian Natividad kian.natividad@ucalgary.ca TUT 03
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
+/**
+ * CPSC 233 Project Menu file.
+ *
+ * This file displays the menu to the terminal, allows user input to store data and retrieve data.
+ * This data is stored and retrieved from Data.java, Menu.java simply does the display.
  */
 
 public class Menu {
@@ -28,7 +34,7 @@ public class Menu {
         initialOptions.add("Add a new Vehicle");
         initialOptions.add("Edit Vehicle data");
         initialOptions.add("Delete a Vehicle");
-        initialOptions.add("Get vehicle information from currently registered vehicles");
+        initialOptions.add("Output vehicle information from currently registered vehicles");
 
         addVehicleOptions.add("Return to main menu");
         addVehicleOptions.add("Add a new Car");
@@ -60,8 +66,8 @@ public class Menu {
     }
 
     // Constants for displaying output
-    private static final String VEHICLE_FORMAT = "%-10s %-8s %-12s %-12s %-10s %-14s %-20s %n";
-    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
+    private static final String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s %n";
+    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
@@ -69,20 +75,21 @@ public class Menu {
         }
     }
 
-    private static final String VEHICLE_FORMAT_COMPARE = "%-20s %-2s %-12s %-2s %-12s %n";
+    private static final String VEHICLE_FORMAT_COMPARE = "%18s %-2s %8s %1s %-10s %n";
     private static final String VEHICLE_HEADER_COMPARE = String.format(VEHICLE_FORMAT_COMPARE, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
+    private static String VEHICLE_SEP_COMPARE = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER_COMPARE.length(); i++){
-            VEHICLE_SEP += "-";
+            VEHICLE_SEP_COMPARE += "-";
         }
     }
 
-    public static final int INDEX_NAME = 0;
-    public static final int INDEX_TYPE = 1;
-    public static final int INDEX_PRICE = 2;
-    public static final int INDEX_MILEAGE = 3;
-    public static final int INDEX_HORSEPOWER = 4;
-    public static final int INDEX_MANUFACTURING_YEAR = 5;
+    private static final int INDEX_TYPE = 0;
+    private static final int INDEX_NAME = 1;
+    private static final int INDEX_PRICE = 2;
+    private static final int INDEX_MILEAGE = 3;
+    private static final int INDEX_HORSEPOWER = 4;
+    private static final int INDEX_MANUFACTURING_YEAR = 5;
 
     /**
      * This function is what runs the menuLoop() function and is called from Main.java
@@ -99,9 +106,9 @@ public class Menu {
      * Note: This function's design is based off the one given in the example video by Dr. Hudson,
      *       however we have turned that design into a function for better flexibility and reusability
      *
-     * @param options: an ArrayList of Strings containing the menu options (cannot be null)
-     * @param header: a String that gives context to the user, printed before the menu options
-     * @return a menu message with a header and numbered menu options
+     * @param options: An ArrayList of Strings containing the menu options (cannot be null)
+     * @param header: A String that gives context to the user, printed before the menu options
+     * @return A menu message with a header and numbered menu options
      */
     private static String getMenuOptions(ArrayList<String> options, String header) {
         String optMessage = header + "\n \tMenu Options \n";
@@ -126,7 +133,7 @@ public class Menu {
     /**
      * Handle choice input from user and test for errors
      *
-     * @return a choice string which corresponds to an option number given by the menu
+     * @return A choice string which corresponds to an option number given by the menu
      */
     private static int getChoice() {
         int choice = -1;
@@ -143,7 +150,7 @@ public class Menu {
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Not a valid choice!");
+                System.out.printf("%nNot a valid choice! %n");
             }
         }
 
@@ -154,9 +161,9 @@ public class Menu {
      * Gets input string from user and parses it into an integer
      * Also handles errors in input
      *
-     * @param quantityName: a String representing the quantity name of which we are asking an integer for
-     * @param editingInt: a boolean for if the quantity is being assigned to an already registered vehicle
-     * @return the input string parsed as an integer
+     * @param quantityName: A String representing the quantity name of which we are asking an integer for
+     * @param editingInt: A boolean for if the quantity is being assigned to an already registered vehicle
+     * @return The input string parsed as an integer
      */
     private static int getUserInputInt(String quantityName, boolean editingInt) {
         int value = -1;
@@ -174,7 +181,7 @@ public class Menu {
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Not a valid integer!");
+                System.out.printf("%nNot a valid integer! %n");
             }
         }
 
@@ -185,9 +192,9 @@ public class Menu {
      * Gets input string from user and parses it into a double
      * Also handles errors in input
      *
-     * @param quantityName: a String representing the quantity name of which we are asking a double for
-     * @param editingDouble: a boolean for if the quantity is being assigned to an already registered vehicle
-     * @return the input string parsed as a double
+     * @param quantityName: A String representing the quantity name of which we are asking a double for
+     * @param editingDouble: A boolean for if the quantity is being assigned to an already registered vehicle
+     * @return The input string parsed as a double
      */
     private static double getUserInputDouble(String quantityName, boolean editingDouble) {
         double value = -1;
@@ -205,7 +212,7 @@ public class Menu {
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Not a valid number!");
+                System.out.printf("%nNot a valid number! %n");
             }
         }
 
@@ -215,9 +222,9 @@ public class Menu {
     /**
      * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Data.java
      *
-     * @param id: an inputted int representing a vehicle's registered ID
-     * @param name: an inputted String which is the vehicle's registered name
-     * @return true if there exists a vehicle with the inputted name and ID in Data.java, false otherwise
+     * @param id: An inputted int representing a vehicle's registered ID
+     * @param name: An inputted String which is the vehicle's registered name
+     * @return True if there exists a vehicle with the inputted name and ID in Data.java, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
         ArrayList<Integer> registeredIDs = Data.getIDsFromName(name);
@@ -235,8 +242,8 @@ public class Menu {
      * This function runs the menu display
      * Note: This function's design is based off the one given in the example video by Dr. Hudson
      *
-     * @param optionsList: an ArrayList of Strings containing the menu options (cannot be null)
-     * @param header: a String that gives context to the user, printed before the menu options
+     * @param optionsList: An ArrayList of Strings containing the menu options (cannot be null)
+     * @param header: A String that gives context to the user, printed before the menu options
      */
     private static void menuLoop(ArrayList<String> optionsList, String header) {
         int option = -1;
@@ -360,6 +367,11 @@ public class Menu {
             // Get user input
             option = getChoice();
 
+            if (option > 0 && option < outputDataOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, outputDataOptions.get(option));
+            }
+
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
                 case 1 -> displayVehicleInfo();
@@ -388,7 +400,7 @@ public class Menu {
     /**
      * Allows a user to register a new vehicle (add its info to Data.java) from the menu
      *
-     * @param vehicleType: a String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
+     * @param vehicleType: A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
     private static void registerNewVehicle(String vehicleType) {
         String name = getNameInput(false);
@@ -421,6 +433,9 @@ public class Menu {
         System.out.println("Returning to Main Menu...");
     }
 
+    /**
+     * This allows a user to edit the name of a registered vehicle from the menu
+     */
     private static void menuEditVehicleName() {
         System.out.println("Editing vehicle name");
         int id = getVehicleIDInput();
@@ -435,6 +450,9 @@ public class Menu {
         }
     }
 
+    /**
+     * This allows a user to edit the price of a registered vehicle from the menu
+     */
     private static void menuEditVehiclePrice() {
         System.out.println("Editing vehicle price");
         int id = getVehicleIDInput();
@@ -449,6 +467,9 @@ public class Menu {
         }
     }
 
+    /**
+     * This allows a user to edit the horsepower of a registered vehicle from the menu
+     */
     private static void menuEditVehicleHorsepower() {
         System.out.println("Editing vehicle horsepower");
         int id = getVehicleIDInput();
@@ -463,6 +484,9 @@ public class Menu {
         }
     }
 
+    /**
+     * This allows a user to edit the mileage of a registered vehicle from the menu
+     */
     private static void menuEditVehicleMileage() {
         System.out.println("Editing vehicle mileage");
         int id = getVehicleIDInput();
@@ -477,6 +501,9 @@ public class Menu {
         }
     }
 
+    /**
+     * This allows a user to edit the manufacturing year of a registered vehicle from the menu
+     */
     private static void menuEditVehicleManufacturingYear() {
         System.out.println("Editing vehicle manufacturing year");
         int id = getVehicleIDInput();
@@ -492,6 +519,10 @@ public class Menu {
         System.out.println("Returning to Main Menu...");
     }
 
+    /**
+     * Prompts the user for a vehicle ID int
+     * @return The int value the user inputted
+     */
     private static int getVehicleIDInput() {
         return getUserInputInt("Vehicle ID", false);
     }
@@ -499,8 +530,8 @@ public class Menu {
     /**
      * Prompts the user for the name they will give assign vehicle
      *
-     * @param editingName: a boolean for if the name is being assigned to an already registered vehicle
-     * @return the inputted name String
+     * @param editingName: A boolean for if the name is being assigned to an already registered vehicle
+     * @return The inputted name String
      */
     private static String getNameInput(boolean editingName) {
         if (editingName) { System.out.print("Enter the vehicle's new name: "); }
@@ -517,7 +548,7 @@ public class Menu {
      * Prompts the user for the vehicle type
      * This will mainly be used when user's need info for vehicles of a specific type
      *
-     * @return the inputted type String
+     * @return The inputted type String
      */
     private static String getTypeInput() {
         System.out.print("Enter the vehicle type (Car/Motorcycle/Truck/Plane): ");
@@ -532,8 +563,8 @@ public class Menu {
     /**
      * Prompts the user for the horsepower they will assign their vehicle
      *
-     * @param editingPrice: a boolean for if the price is being assigned to an already registered vehicle
-     * @return the inputted price parsed as a double
+     * @param editingPrice: A boolean for if the price is being assigned to an already registered vehicle
+     * @return The inputted price parsed as a double
      */
     private static double getPriceInput(boolean editingPrice) {
         return getUserInputDouble("Price", editingPrice);
@@ -542,8 +573,8 @@ public class Menu {
     /**
      * Prompts the user for the horsepower they will assign their vehicle
      *
-     * @param editingHorsepower: a boolean for if the horsepower is being assigned to an already registered vehicle
-     * @return the inputted horsepower parsed as an int
+     * @param editingHorsepower: A boolean for if the horsepower is being assigned to an already registered vehicle
+     * @return The inputted horsepower parsed as an int
      */
     private static int getHorsepowerInput(boolean editingHorsepower) {
         return getUserInputInt("Horsepower", editingHorsepower);
@@ -552,8 +583,8 @@ public class Menu {
     /**
      * Prompts the user for the horsepower they will assign their vehicle
      *
-     * @param editingMileage: a boolean for if the mileage is being assigned to an already registered vehicle
-     * @return the inputted mileage parsed as an int
+     * @param editingMileage: A boolean for if the mileage is being assigned to an already registered vehicle
+     * @return The inputted mileage parsed as an int
      */
     private static int getMileageInput(boolean editingMileage) {
         return getUserInputInt("Mileage", editingMileage);
@@ -562,8 +593,8 @@ public class Menu {
     /**
      * Prompts the user for the horsepower they will assign their vehicle
      *
-     * @param editingManufacturingYear: a boolean for if the manufacturing year is being assigned to an already registered vehicle
-     * @return the inputted manufacturing year parsed as an int
+     * @param editingManufacturingYear: A boolean for if the manufacturing year is being assigned to an already registered vehicle
+     * @return The inputted manufacturing year parsed as an int
      */
     private static int getManufacturingYearInput(boolean editingManufacturingYear) {
         return getUserInputInt("Manufacturing Year", editingManufacturingYear);
@@ -579,14 +610,33 @@ public class Menu {
 
     /**
      * Displays the information of a requested vehicleID in the proper format
-     * @param vehicleID: the ID of the vehicle whose information will be displayed
      *
+     * @param vehicleID: the ID of the vehicle whose information will be displayed
      */
     private static void displayFormattedInfo(int vehicleID) {
         String[] info = Data.getVehiclesInfo(vehicleID);
-        System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_NAME], info[INDEX_TYPE], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+        System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_TYPE], info[INDEX_NAME], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
     }
 
+    /**
+     * Given values of the same type from vehicle 1 and vehicle 2, returns an appropriate equality symbol depending on which value is greater
+     *
+     * @param vehicleOneValue: The value of a specific type for vehicle 1
+     * @param vehicleTwoValue: The value of a specific type for vehicle 2
+     * @return The appropriate equality symbol depending on the values given
+     */
+
+    private static String printEqualitySymbol(double vehicleOneValue, double vehicleTwoValue){
+        if( vehicleOneValue > vehicleTwoValue) {
+            return ">";
+        }
+        else if (vehicleOneValue < vehicleTwoValue) {
+            return "<";
+        }
+        else {
+            return "=";
+        }
+    }
 
     /**
      * Combines the header and vehicle information output
@@ -653,10 +703,11 @@ public class Menu {
      */
 
     /**
+     * Displays the top or bottom N of a specified vehicle info type
      *
-     * @param topNSize: an int representing the top N you want from the data
-     * @param getTop: true if we want the top three from the sorted data, false if we want the bottom three
-     * @param infoMap: the map of the info type we are assessing
+     * @param topNSize: An int representing the top N you want from the data
+     * @param getTop: True if we want the top three from the sorted data, false if we want the bottom three
+     * @param infoMap: The map of the info type we are assessing
      */
     private static void displayTopOrBottomN(int topNSize, boolean getTop, Map<Integer, Integer> infoMap) {
         displayHeader();
@@ -668,7 +719,10 @@ public class Menu {
         }
     }
 
-    public static void topThreeMileageGeneral(){
+    /**
+     * Gets the top three highest mileages registered and outputs all necessary info on all the vehicles with those amounts.
+     */
+    private static void topThreeMileageGeneral(){
         // There must at least be three vehicles registered to use this function
         if (Data.getAllVehicleIDs().size() >= 3) {
             Map<Integer, Integer> mileagesMap = Data.getMileagesMap();
@@ -681,9 +735,9 @@ public class Menu {
     }
 
     /**
-     * Gets the top three horsepowers and outputs all necessary info on all the vehicles with those amounts.
+     * Gets the top three highest horsepowers registered and outputs all necessary info on all the vehicles with those amounts.
      */
-    public static void topThreeHorsepowerGeneral() {
+    private static void topThreeHorsepowerGeneral() {
         // There must at least be three vehicles registered to use this function
         if (Data.getAllVehicleIDs().size() >= 3) {
             Map<Integer, Integer> horsepowersMap = Data.getHorsepowersMap();
@@ -696,9 +750,9 @@ public class Menu {
     }
 
     /**
-     * Gets the top three prices and outputs all necessary info on all the vehicles with those amounts.
+     * Gets the top three highest prices registered and outputs all necessary info on all the vehicles with those amounts.
      */
-    public static void topThreeExpensive(){
+    private static void topThreeExpensive(){
         // There must at least be three vehicles registered to use this function
         if (Data.getAllVehicleIDs().size() >= 3) {
             Map<Integer, Double> pricesMap = Data.getPricesMap();
@@ -715,7 +769,10 @@ public class Menu {
         }
     }
 
-    public static void topThreeCheapest(){
+    /**
+     * Gets the bottom three lowest prices registered and outputs all necessary info on all the vehicles with those amounts.
+     */
+    private static void topThreeCheapest(){
         // There must at least be three vehicles registered to use this function
         if (Data.getAllVehicleIDs().size() >= 3) {
             Map<Integer, Double> pricesMap = Data.getPricesMap();
@@ -732,7 +789,10 @@ public class Menu {
         }
     }
 
-    public static void topThreeNewest() {
+    /**
+     * Gets the top three highest manufacturing years registered and outputs all necessary info on all the vehicles with those amounts.
+     */
+    private static void topThreeNewest() {
         // There must at least be three vehicles registered to use this function
         if (Data.getAllVehicleIDs().size() >= 3) {
             Map<Integer, Integer> manufacturingYearsMap = Data.getManufacturingYearsMap();
@@ -744,7 +804,10 @@ public class Menu {
         }
     }
 
-    public static void topThreeOldest() {
+    /**
+     * Gets the bottom three lowest manufacturing years registered and outputs all necessary info on all the vehicles with those amounts.
+     */
+    private static void topThreeOldest() {
         // There must at least be three vehicles registered to use this function
         if (Data.getAllVehicleIDs().size() >= 3) {
             Map<Integer, Integer> manufacturingYearsMap = Data.getManufacturingYearsMap();
@@ -781,6 +844,11 @@ public class Menu {
         System.out.printf("%nThe average price is: %s %n", formattedPrice);
     }
 
+    /**
+     * Prompts the user for the vehicleID's of the vehicles they want comparisons of
+     * @param vehicleNumber: Int representing when the vehicle's info will be displayed (first or second vehicle in comparison)
+     * @return The int value of the user's input
+     */
     private static int getVehicleIDForCompare(int vehicleNumber){
         int value = -1;
 
@@ -796,29 +864,39 @@ public class Menu {
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Not a valid integer!");
+                System.out.printf("%nNot a valid integer! %n");
             }
         }
         return value;
     }
 
+    /**
+     * Displays/Compares the statistics of two vehicles chosen by the user
+     */
     private static void compareTwoVehicles(){
         int vehicleOneId = getVehicleIDForCompare(1);
         int vehicleTwoId = getVehicleIDForCompare(2);
 
         String[] vehicleOneInfo = Data.getVehiclesInfo(vehicleOneId);
         String[] vehicleTwoInfo = Data.getVehiclesInfo(vehicleTwoId);
-
+        System.out.println();
+        System.out.println();
         System.out.println(VEHICLE_HEADER_COMPARE);
-        System.out.println(VEHICLE_SEP);
+        System.out.println(VEHICLE_SEP_COMPARE);
 
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], "|", vehicleTwoInfo[INDEX_NAME]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], "|", vehicleTwoInfo[INDEX_TYPE]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], "|", vehicleTwoInfo[INDEX_MILEAGE]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], "|", vehicleTwoInfo[INDEX_HORSEPOWER]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], "|", vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], "|", vehicleTwoInfo[INDEX_PRICE]);
-
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, " ", vehicleTwoId); //ID
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], " ", vehicleTwoInfo[INDEX_TYPE]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], " ", vehicleTwoInfo[INDEX_NAME]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], printEqualitySymbol(Data.getVehicleMileageFromID(vehicleOneId), Data.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], printEqualitySymbol(Data.getVehicleHorsepowerFromID(vehicleOneId), Data.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], printEqualitySymbol(Data.getVehicleManufacturingYearFromID(vehicleOneId), Data.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], printEqualitySymbol(Data.getVehiclePriceFromID(vehicleOneId), Data.getVehiclePriceFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_PRICE]);
+        System.out.println(VEHICLE_SEP_COMPARE);
     }
 }
