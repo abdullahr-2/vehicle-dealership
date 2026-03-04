@@ -282,49 +282,44 @@ public class Data {
         }
     }
 
-    /**
-     *
-     * @param specificInfo
-     * @return
-     */
-    public static List<Integer> getTopThree(Map<Integer,Integer> specificInfo){
+    public static ArrayList<Integer> getTopOrBottomFromIntList(int listSize, boolean getTop, ArrayList<Integer> infoValuesList){
+        ArrayList<Integer> copiedList = new ArrayList<>(infoValuesList);
 
-        return specificInfo.values().stream()
-                .sorted(Comparator.reverseOrder())
-                .limit(3)
-                .toList();
-    }
+        // Sort on whether top or bottom is requested
+        if (getTop) { copiedList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(copiedList); } // Sorts into ascending order (lowest values first)
 
-    /**
-     *
-     * @param specificInfo
-     * @return
-     */
-    public static List<Integer> getBottomThree(Map<Integer,Integer> specificInfo){
-        return specificInfo.values().stream()
-                .sorted()
-                .limit(3)
-                .toList();
-    }
-
-    /**
-     *
-     * @param index
-     * @param top
-     * @param fullMap
-     * @return
-     */
-    public static List<Integer> getThree(int index, boolean top, Map<Integer,Integer> fullMap){
-        switch(index){
-            case Menu.INDEX_MILEAGE -> fullMap.putAll(Data.getMileagesMap());
-            case Menu.INDEX_HORSEPOWER-> fullMap.putAll(Data.getHorsepowersMap());
-            case Menu.INDEX_MANUFACTURING_YEAR -> fullMap.putAll(Data.getManufacturingYearsMap());
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        for (int i = 0; i < listSize; i++ ) {
+            sortedSublist.add(copiedList.get(i));
         }
-        List<Integer> firstThree;
-        if(top){firstThree=Data.getTopThree(fullMap);}
-        else{firstThree=Data.getBottomThree(fullMap);}
-        return firstThree;
+
+        return sortedSublist;
     }
+
+    public static ArrayList<Integer> getTopOrBottomIDsFromIntMap(int listSize, boolean getTop, Map<Integer, Integer> infoMap) {
+        ArrayList<Integer> valuesList = new ArrayList<>(infoMap.values());
+
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        sortedSublist = getTopOrBottomFromIntList(listSize, getTop, valuesList);
+
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        for (Integer value : sortedSublist) {
+            for (Integer id : infoMap.keySet()) {
+
+                if (!usedIDs.contains(id) && infoMap.get(id).equals(value)) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
+    }
+
     /**
      * Returns the count of registered vehicles
      * @return the size of the vehicleIDs HashSet
