@@ -106,8 +106,8 @@ public class Menu {
      * Note: This function's design is based off the one given in the example video by Dr. Hudson,
      *       however we have turned that design into a function for better flexibility and reusability
      *
-     * @param options: An ArrayList of Strings containing the menu options (cannot be null)
-     * @param header: A String that gives context to the user, printed before the menu options
+     * @param options An ArrayList of Strings containing the menu options (cannot be null)
+     * @param header A String that gives context to the user, printed before the menu options
      * @return A menu message with a header and numbered menu options
      */
     private static String getMenuOptions(ArrayList<String> options, String header) {
@@ -161,8 +161,8 @@ public class Menu {
      * Gets input string from user and parses it into an integer
      * Also handles errors in input
      *
-     * @param quantityName: A String representing the quantity name of which we are asking an integer for
-     * @param editingInt: A boolean for if the quantity is being assigned to an already registered vehicle
+     * @param quantityName A String representing the quantity name of which we are asking an integer for
+     * @param editingInt A boolean for if the quantity is being assigned to an already registered vehicle
      * @return The input string parsed as an integer
      */
     private static int getUserInputInt(String quantityName, boolean editingInt) {
@@ -192,8 +192,8 @@ public class Menu {
      * Gets input string from user and parses it into a double
      * Also handles errors in input
      *
-     * @param quantityName: A String representing the quantity name of which we are asking a double for
-     * @param editingDouble: A boolean for if the quantity is being assigned to an already registered vehicle
+     * @param quantityName A String representing the quantity name of which we are asking a double for
+     * @param editingDouble A boolean for if the quantity is being assigned to an already registered vehicle
      * @return The input string parsed as a double
      */
     private static double getUserInputDouble(String quantityName, boolean editingDouble) {
@@ -222,8 +222,8 @@ public class Menu {
     /**
      * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Data.java
      *
-     * @param id: An inputted int representing a vehicle's registered ID
-     * @param name: An inputted String which is the vehicle's registered name
+     * @param id An inputted int representing a vehicle's registered ID
+     * @param name An inputted String which is the vehicle's registered name
      * @return True if there exists a vehicle with the inputted name and ID in Data.java, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
@@ -242,8 +242,8 @@ public class Menu {
      * This function runs the menu display
      * Note: This function's design is based off the one given in the example video by Dr. Hudson
      *
-     * @param optionsList: An ArrayList of Strings containing the menu options (cannot be null)
-     * @param header: A String that gives context to the user, printed before the menu options
+     * @param optionsList An ArrayList of Strings containing the menu options (cannot be null)
+     * @param header A String that gives context to the user, printed before the menu options
      */
     private static void menuLoop(ArrayList<String> optionsList, String header) {
         int option = -1;
@@ -400,7 +400,7 @@ public class Menu {
     /**
      * Allows a user to register a new vehicle (add its info to Data.java) from the menu
      *
-     * @param vehicleType: A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
+     * @param vehicleType A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
     private static void registerNewVehicle(String vehicleType) {
         String name = getNameInput(false);
@@ -530,7 +530,7 @@ public class Menu {
     /**
      * Prompts the user for the name they will give assign vehicle
      *
-     * @param editingName: A boolean for if the name is being assigned to an already registered vehicle
+     * @param editingName A boolean for if the name is being assigned to an already registered vehicle
      * @return The inputted name String
      */
     private static String getNameInput(boolean editingName) {
@@ -563,7 +563,7 @@ public class Menu {
     /**
      * Prompts the user for the horsepower they will assign their vehicle
      *
-     * @param editingPrice: A boolean for if the price is being assigned to an already registered vehicle
+     * @param editingPrice A boolean for if the price is being assigned to an already registered vehicle
      * @return The inputted price parsed as a double
      */
     private static double getPriceInput(boolean editingPrice) {
@@ -573,7 +573,7 @@ public class Menu {
     /**
      * Prompts the user for the horsepower they will assign their vehicle
      *
-     * @param editingHorsepower: A boolean for if the horsepower is being assigned to an already registered vehicle
+     * @param editingHorsepower A boolean for if the horsepower is being assigned to an already registered vehicle
      * @return The inputted horsepower parsed as an int
      */
     private static int getHorsepowerInput(boolean editingHorsepower) {
@@ -583,7 +583,7 @@ public class Menu {
     /**
      * Prompts the user for the horsepower they will assign their vehicle
      *
-     * @param editingMileage: A boolean for if the mileage is being assigned to an already registered vehicle
+     * @param editingMileage A boolean for if the mileage is being assigned to an already registered vehicle
      * @return The inputted mileage parsed as an int
      */
     private static int getMileageInput(boolean editingMileage) {
@@ -593,7 +593,7 @@ public class Menu {
     /**
      * Prompts the user for the horsepower they will assign their vehicle
      *
-     * @param editingManufacturingYear: A boolean for if the manufacturing year is being assigned to an already registered vehicle
+     * @param editingManufacturingYear A boolean for if the manufacturing year is being assigned to an already registered vehicle
      * @return The inputted manufacturing year parsed as an int
      */
     private static int getManufacturingYearInput(boolean editingManufacturingYear) {
@@ -611,7 +611,7 @@ public class Menu {
     /**
      * Displays the information of a requested vehicleID in the proper format
      *
-     * @param vehicleID: the ID of the vehicle whose information will be displayed
+     * @param vehicleID the ID of the vehicle whose information will be displayed
      */
     private static void displayFormattedInfo(int vehicleID) {
         String[] info = Data.getVehiclesInfo(vehicleID);
@@ -621,8 +621,8 @@ public class Menu {
     /**
      * Given values of the same type from vehicle 1 and vehicle 2, returns an appropriate equality symbol depending on which value is greater
      *
-     * @param vehicleOneValue: The value of a specific type for vehicle 1
-     * @param vehicleTwoValue: The value of a specific type for vehicle 2
+     * @param vehicleOneValue The value of a specific type for vehicle 1
+     * @param vehicleTwoValue The value of a specific type for vehicle 2
      * @return The appropriate equality symbol depending on the values given
      */
 
@@ -705,9 +705,9 @@ public class Menu {
     /**
      * Displays the top or bottom N of a specified vehicle info type
      *
-     * @param topNSize: An int representing the top N you want from the data
-     * @param getTop: True if we want the top three from the sorted data, false if we want the bottom three
-     * @param infoMap: The map of the info type we are assessing
+     * @param topNSize An int representing the top N you want from the data
+     * @param getTop True if we want the top three from the sorted data, false if we want the bottom three
+     * @param infoMap The map of the info type we are assessing
      */
     private static void displayTopOrBottomN(int topNSize, boolean getTop, Map<Integer, Integer> infoMap) {
         displayHeader();
@@ -846,7 +846,7 @@ public class Menu {
 
     /**
      * Prompts the user for the vehicleID's of the vehicles they want comparisons of
-     * @param vehicleNumber: Int representing when the vehicle's info will be displayed (first or second vehicle in comparison)
+     * @param vehicleNumber Int representing when the vehicle's info will be displayed (first or second vehicle in comparison)
      * @return The int value of the user's input
      */
     private static int getVehicleIDForCompare(int vehicleNumber){
