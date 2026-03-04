@@ -52,7 +52,7 @@ public class Menu {
     }
 
     // Constants for displaying output
-    private static final String VEHICLE_FORMAT = "%-10s %-8s %-12s %-12s %-10s %-14s %-20s %n";
+    private static final String VEHICLE_FORMAT = "%-2s %-15s %-12s %-12s %-10s %-14s %-20s %n";
     private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
     private static String VEHICLE_SEP = "";
     static{
