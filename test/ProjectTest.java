@@ -320,6 +320,27 @@ class ProjectTest {
         createSecondExampleVehicle();
         createThirdExampleVehicle();
         createFourthExampleVehicle();
+
+        // Add all vehicle IDs & Prices to pricesMap
+        Map<Integer, Double> pricesMap = new HashMap<>();
+        for (int ID : Data.getAllVehicleIDs()) {
+            pricesMap.put(ID, Data.getPricesMap().get(ID));
+        }
+
+        // Get the top 3 cheapest
+        ArrayList<Integer> actualTop3CheapestIDs = Data.getTopOrBottomIDsFromDoubleMap(3, false, pricesMap);
+        ArrayList<Double> actualTop3Cheapest = new ArrayList<>();
+        for (int ID : actualTop3CheapestIDs) {
+            actualTop3Cheapest.add(Data.getVehiclePriceFromID(ID));
+        }
+
+        // Get the expected top 3 cheapest
+        ArrayList<Double> expectedTop3Expensive = new ArrayList<>();
+        expectedTop3Expensive.add(999.99); expectedTop3Expensive.add(1999.99);; expectedTop3Expensive.add(11999.99);
+
+        // Compare expected with actual
+        assertEquals(expectedTop3Expensive, actualTop3Cheapest);
+
     }
     @Test
     void testTop3Newest(){
