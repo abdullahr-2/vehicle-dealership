@@ -309,7 +309,9 @@ public class Data {
         else { Collections.sort(copiedList); } // Sorts into ascending order (lowest values first)
 
         ArrayList<Integer> sortedSublist = new ArrayList<>();
-        for (int i = 0; i < listSize; i++ ) {
+        int returnSize = Math.min(listSize, copiedList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
             sortedSublist.add(copiedList.get(i));
         }
 
@@ -363,7 +365,9 @@ public class Data {
         else { Collections.sort(copiedList); } // Sorts into ascending order (lowest values first)
 
         ArrayList<Double> sortedSublist = new ArrayList<>();
-        for (int i = 0; i < listSize; i++ ) {
+        int returnSize = Math.min(listSize, copiedList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
             sortedSublist.add(copiedList.get(i));
         }
 
