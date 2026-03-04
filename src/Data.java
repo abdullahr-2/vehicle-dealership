@@ -282,25 +282,34 @@ public class Data {
         }
     }
 
-    public static ArrayList<Integer> getAllSpecificInfo(ArrayList<Integer> theList){
-        ArrayList<Integer> allSpecificInfo = new ArrayList<>();
-        for(Integer value: theList) {
-            if(!allSpecificInfo.contains(value)){
-                allSpecificInfo.add(value);
-            }
+    public static ArrayList<Integer> getTopIntegersFromList(int listSize, ArrayList<Integer> infoValuesList){
+        ArrayList<Integer> copiedList = new ArrayList<>(infoValuesList);
+        copiedList.sort(Collections.reverseOrder()); // Sorts into descending order (highest values first)
+
+        ArrayList<Integer> topIntegersList = new ArrayList<>();
+        for (int i = 0; i < listSize; i++ ) {
+            topIntegersList.add(copiedList.get(i));
         }
 
-        return allSpecificInfo;
+        return topIntegersList;
     }
 
-    public static List<Integer> getTopThree(ArrayList<Integer> specificInfo){
-        getAllSpecificInfo(specificInfo).sort(Collections.reverseOrder());
-        return specificInfo.subList(0, 3);
+    public static List<Integer> getBottomIntegersFromList(int listSize, ArrayList<Integer> infoValuesList){
+        ArrayList<Integer> copiedList = new ArrayList<>(infoValuesList);
+        Collections.sort(copiedList); // Sorts into ascending order (lowest values first)
+        return copiedList.subList(0, listSize);
     }
 
-    public static List<Integer> getBottomThree(ArrayList<Integer> specificInfo){
-        Collections.sort(getAllSpecificInfo(specificInfo));
-        return specificInfo.subList(0, 3);
+    public static List<Double> getTopDoublesFromList(int listSize, ArrayList<Double> infoValuesList){
+        ArrayList<Double> copiedList = new ArrayList<>(infoValuesList);
+        copiedList.sort(Collections.reverseOrder()); // Sorts into descending order (highest values first)
+        return copiedList.subList(0, listSize);
+    }
+
+    public static List<Double> getBottomDoublesFromList(int listSize, ArrayList<Double> infoValuesList){
+        ArrayList<Double> copiedList = new ArrayList<>(infoValuesList);
+        Collections.sort(copiedList); // Sorts into ascending order (lowest values first)
+        return copiedList.subList(0, listSize);
     }
 
     /**

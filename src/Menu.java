@@ -1,7 +1,5 @@
-import java.util.ArrayList;
-import java.util.Scanner;
-import java.util.Collections;
-import java.util.List;
+import java.sql.Array;
+import java.util.*;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
@@ -42,13 +40,10 @@ public class Menu {
         outputDataOptions.add("Display count of Vehicles");
         outputDataOptions.add("List Top 3 Vehicles by mileage");
         outputDataOptions.add("List Top 3 Vehicles by horsepower");
-        outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
-        outputDataOptions.add("List Top 3 Vehicles of a specific type (by horsepower)");
         outputDataOptions.add("List Top 3 most expensive Vehicles");
         outputDataOptions.add("List Top 3 cheapest Vehicles");
         outputDataOptions.add("List Top 3 newest Vehicles");
         outputDataOptions.add("List Top 3 oldest Vehicles");
-        outputDataOptions.add("List Top 3 best Vehicles all around");
         outputDataOptions.add("Get average mileage of all Vehicles");
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
@@ -358,10 +353,9 @@ public class Menu {
                 case 8 -> topThreeCheapest();
                 case 9 -> System.out.println("11"); //Top Three Newest
                 case 10 -> topThreeOldest();
-                case 11 -> System.out.println("13"); //Top Three Best
-                case 12 -> displayAverageMileage();
-                case 13 -> displayAveragePrice();
-                case 14 -> compareTwoVehicles();
+                case 11 -> displayAverageMileage();
+                case 12 -> displayAveragePrice();
+                case 13 -> compareTwoVehicles();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -660,7 +654,7 @@ Compare statistics of two Vehicles
 
     public static void topThreeMileageGeneral(){
         displayHeader();
-        ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
+        ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopIntegersFromList(3, (ArrayList<Integer>) Data.getMileagesMap().values());
         //Need to wrok on this, not working really.
         for(Integer id : Data.getAllVehicleIDs()){
             if(topThreeMileage.contains(Data.getMileagesMap().get(id))) { //compares a single mileage to the top there mileage. If it is included in the list it will print.
@@ -674,23 +668,26 @@ Compare statistics of two Vehicles
      * Won't order how it is printed
      */
     public static void topThreeHorsepowerGeneral() {
-        displayHeader();
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            displayHeader();
 
-        ArrayList<Integer> allHorsepower = new ArrayList<>();
-        for (Integer value : Data.getHorsepowersMap().values()) {
-            if (!allHorsepower.contains(value)) {
-                allHorsepower.add(value);
+            Map<Integer, Integer> horsepowersMap = Data.getHorsepowersMap();
+            ArrayList<Integer> horsepowersList = new ArrayList<>(horsepowersMap.values());
+
+            ArrayList<Integer> topThreeList = Data.getTopIntegersFromList(3, horsepowersList);
+
+            for (Integer topHorsepower : topThreeList) {
+                for (Map.Entry<Integer, Integer> entry : horsepowersMap.entrySet()) {
+                    if (entry.getValue().equals(topHorsepower)) {
+                        displayFormattedInfo(entry.getKey());
+                        break; // Only show one vehicle per horsepower value
+                    }
+                }
             }
         }
-        allHorsepower.sort(Collections.reverseOrder());
-        List<Integer> firstThree = allHorsepower.subList(0, 3);
-
-        for (Integer id : Data.getAllVehicleIDs()) {
-            String[] info = Data.getVehiclesInfo(id);
-            assert info != null;
-            if (firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
-                displayFormattedInfo(id);
-            }
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
         }
     }
 
@@ -736,7 +733,7 @@ Compare statistics of two Vehicles
     }
     public static void topThreeOldest() {
         displayHeader();
-        ArrayList<Integer> threeMileage = (ArrayList<Integer>) Data.getBottomThree((ArrayList<Integer>) Data.getManufacturingYearsMap().values());
+        ArrayList<Integer> threeMileage = (ArrayList<Integer>) Data.getBottomIntegersFromList(3, (ArrayList<Integer>) Data.getManufacturingYearsMap().values());
 
         for (Integer id : Data.getAllVehicleIDs()) {
             if (threeMileage.contains(Data.getVehicleManufacturingYearFromID(id))) {
