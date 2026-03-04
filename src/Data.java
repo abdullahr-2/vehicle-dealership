@@ -297,6 +297,17 @@ public class Data {
                 .toList();
     }
 
+    public static List<Integer> getThree(int index, boolean top, Map<Integer,Integer> existingMap){
+        switch(index){
+            case Menu.INDEX_MILEAGE -> existingMap.putAll(Data.getMileagesMap());
+            case Menu.INDEX_HORSEPOWER-> existingMap.putAll(Data.getHorsepowersMap());
+            case Menu.INDEX_MANUFACTURING_YEAR -> existingMap.putAll(Data.getManufacturingYearsMap());
+        }
+        List<Integer> firstThree;
+        if(top){firstThree=Data.getTopThree(existingMap);}
+        else{firstThree=Data.getBottomThree(existingMap);}
+        return firstThree;
+    }
     /**
      * Returns the count of registered vehicles
      * @return the size of the vehicleIDs HashSet

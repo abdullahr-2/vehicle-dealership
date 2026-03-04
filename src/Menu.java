@@ -656,7 +656,7 @@ Compare statistics of two Vehicles
 
 
     public static void topThreeMileageGeneral(){
-        getThree(INDEX_MILEAGE, true);
+        displayThree(INDEX_MILEAGE, true);
 
     }
 
@@ -665,27 +665,20 @@ Compare statistics of two Vehicles
      * Won't order how it is printed
      */
     public static void topThreeHorsepowerGeneral() {
-        getThree(INDEX_HORSEPOWER, true);
+        displayThree(INDEX_HORSEPOWER, true);
     }
 
-    private static void getThree(int index, boolean top) {
+    private static void displayThree(int index, boolean top) {
         displayHeader();
         Map<Integer, Integer> existingMap = new HashMap<>();
-        switch(index){
-            case INDEX_MILEAGE -> existingMap.putAll(Data.getMileagesMap());
-            case INDEX_HORSEPOWER-> existingMap.putAll(Data.getHorsepowersMap());
-            case INDEX_MANUFACTURING_YEAR -> existingMap.putAll(Data.getManufacturingYearsMap());
-
-        }
-        List<Integer> firstThree;
-        if(top){firstThree=Data.getTopThree(existingMap);}
-        else{firstThree=Data.getBottomThree(existingMap);}
+        List<Integer> firstThree=Data.getThree(index,top, existingMap);
 
         for (Integer id : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(id);
             if(info==null){
                 System.out.println("There are no Vehicles added");
-                break;}
+                break;
+            }
             if (firstThree.contains(Integer.parseInt(info[index]))) {
                 displayFormattedInfo(id);
             }
@@ -733,7 +726,7 @@ Compare statistics of two Vehicles
         }
     }
     public static void topThreeOldest() {
-        getThree(INDEX_MANUFACTURING_YEAR, false);
+        displayThree(INDEX_MANUFACTURING_YEAR, false);
     }
 
 
