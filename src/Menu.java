@@ -40,12 +40,15 @@ public class Menu {
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
         outputDataOptions.add("Display count of Vehicles");
-        outputDataOptions.add("List Top 3 Vehicles by mileage");
-        outputDataOptions.add("List Top 3 Vehicles by horsepower");
+        outputDataOptions.add("List Top 3 Vehicles (by mileage)");
+        outputDataOptions.add("List Top 3 Vehicles (by horsepower)");
+        outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
+        outputDataOptions.add("List Top 3 Vehicles of a specific type (by horsepower)");
         outputDataOptions.add("List Top 3 most expensive Vehicles");
         outputDataOptions.add("List Top 3 cheapest Vehicles");
         outputDataOptions.add("List Top 3 newest Vehicles");
         outputDataOptions.add("List Top 3 oldest Vehicles");
+        outputDataOptions.add("List Top 3 best Vehicles all around");
         outputDataOptions.add("Get average mileage of all Vehicles");
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
@@ -57,14 +60,6 @@ public class Menu {
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
-            VEHICLE_SEP += "-";
-        }
-    }
-
-    private static final String VEHICLE_FORMAT_COMPARE = "%-20s %-2s %-12s %-2s %-12s %n";
-    private static final String VEHICLE_HEADER_COMPARE = String.format(VEHICLE_FORMAT_COMPARE, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
-    static{
-        for (int i = 0; i < VEHICLE_HEADER_COMPARE.length(); i++){
             VEHICLE_SEP += "-";
         }
     }
@@ -118,27 +113,21 @@ public class Menu {
     /**
      * Handle choice input from user and test for errors
      *
-     * @return a choice int which corresponds to an option number given by the menu
+     * @return a choice string which corresponds to an option number given by the menu
      */
-    private static int getChoice() {
-        int choice = -1;
-
-        while (choice < 0) {
-            System.out.print("Choose an option: ");
-
-            String input = scanner.nextLine().trim();
-
+    private static String getChoice() {
+        String choice = "";
+        do {
             try {
-                choice = Integer.parseInt(input);
-                if (choice < 0) {
-                    System.out.println("Your choice must be 0 or greater!");
-                }
-
-            } catch (NumberFormatException e) {
-                System.out.println("Not a valid choice!");
+                String tempString = scanner.nextLine().trim();
+                int tempInt = Integer.parseInt(tempString);
+                choice = tempString;
             }
-        }
-
+            catch (NumberFormatException e){
+                System.out.println("Not a number!");
+                System.out.print("Try again: ");
+            }
+        } while (choice.isEmpty());
         return choice;
     }
 
@@ -239,7 +228,8 @@ public class Menu {
             System.out.println(optMessage);
 
             // Get user input
-            option = getChoice();
+            String choice = getChoice();
+            option = Integer.parseInt(choice);
 
             if (option > 0 && option < optionsList.size()) {
                 System.out.printf("Selected option %d. %s%n",
@@ -256,7 +246,7 @@ public class Menu {
             }
 
             if (option != 0) {
-                System.out.printf("%nPress Enter to continue... %n");
+                System.out.println("Press Enter to continue...");
                 scanner.nextLine();
             }
         }
@@ -277,7 +267,8 @@ public class Menu {
             System.out.println(menu);
 
             // Get user input
-            option = getChoice();
+            String choice = getChoice();
+            option = Integer.parseInt(choice);
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
@@ -308,7 +299,8 @@ public class Menu {
             System.out.println(menu);
 
             // Get user input
-            option = getChoice();
+            String choice = getChoice();
+            option = Integer.parseInt(choice);
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
@@ -351,13 +343,16 @@ public class Menu {
                 case 4 -> displayVehicleCount();
                 case 5 -> topThreeMileageGeneral();
                 case 6 -> topThreeHorsepowerGeneral();
-                case 7 -> topThreeExpensive();
-                case 8 -> topThreeCheapest();
-                case 9 -> System.out.println("11"); //Top Three Newest
-                case 10 -> topThreeOldest();
-                case 11 -> displayAverageMileage();
-                case 12 -> displayAveragePrice();
-                case 13 -> compareTwoVehicles();
+                case 7 -> System.out.println("7"); // Specific
+                case 8 -> System.out.println("8"); // Specific
+                case 9 -> topThreeExpensive();
+                case 10 -> topThreeCheapest();
+                case 11 -> System.out.println("11"); //Top Three Newest
+                case 12 -> topThreeOldest();
+                case 13 -> System.out.println("13"); //Top Three Best
+                case 14 -> displayAverageMileage();
+                case 15 -> displayAveragePrice();
+                case 16 -> compare();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -632,6 +627,8 @@ public class Menu {
 
 
     /*
+List top 3 Vehicles for a specific Vehicle (by mileage)
+List top 3 Vehicles for a specific Vehicle (by horsepower)
 List top 3 Vehicles in general (by mileage)
 List top 3 Vehicles in general (by horsepower)
 List top 3 most expensive Vehicles
@@ -645,15 +642,13 @@ Compare statistics of two Vehicles
 
      */
 
-    private static void topThreeMileageGeneral(){
+    public static void topThreeMileageGeneral(){
         displayHeader();
         ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
-
+        //Need to wrok on this, not working really.
         for(Integer id : Data.getAllVehicleIDs()){
-            if(topThreeMileage.contains(Data.getMileagesMap().get(id))) {
-                    displayFormattedInfo(id);
-                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
-                //Maybe do a new header for that.
+            if(topThreeMileage.contains(Data.getMileagesMap().get(id))) { //compares a single mileage to the top there mileage. If it is included in the list it will print.
+                displayFormattedInfo(id);
             }
         }
     }
@@ -727,6 +722,13 @@ Compare statistics of two Vehicles
             }
         }
     }
+    private static final String VEHICLE_FORMAT_CUSTOM = "%-20s %-2s %-12s %-2s %-12s %n";
+    private static final String VEHICLE_HEADER_CUSTOM = String.format(VEHICLE_FORMAT_CUSTOM, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
+    static{
+        for (int i = 0; i < VEHICLE_HEADER_CUSTOM.length(); i++){
+            VEHICLE_SEP += "-";
+        }
+    }
 
     public static void topThreeBest(String[] args){
         // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
@@ -795,7 +797,6 @@ Compare statistics of two Vehicles
         System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], "|", vehicleTwoInfo[INDEX_HORSEPOWER]);
         System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], "|", vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
         System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], "|", vehicleTwoInfo[INDEX_PRICE]);
-
 
     }
 }
