@@ -656,17 +656,7 @@ Compare statistics of two Vehicles
 
 
     public static void topThreeMileageGeneral(){
-        displayHeader();
-        List<Integer> top3=Data.getTopThree(Data.getMileagesMap());
-
-
-        for (Integer id : Data.getAllVehicleIDs()) {
-            String[] info = Data.getVehiclesInfo(id);
-            assert info != null;
-            if (top3.contains(Integer.parseInt(info[INDEX_MILEAGE]))) {
-                displayFormattedInfo(id);
-            }
-        }
+        Something(INDEX_MILEAGE);
 
     }
 
@@ -675,21 +665,17 @@ Compare statistics of two Vehicles
      * Won't order how it is printed
      */
     public static void topThreeHorsepowerGeneral() {
-        displayHeader();
+        Something(INDEX_HORSEPOWER);
+    }
 
-        ArrayList<Integer> allHorsepower = new ArrayList<>();
-        for (Integer value : Data.getHorsepowersMap().values()) {
-            if (!allHorsepower.contains(value)) {
-                allHorsepower.add(value);
-            }
-        }
-        allHorsepower.sort(Collections.reverseOrder());
-        List<Integer> firstThree = allHorsepower.subList(0, 3);
+    private static void Something(int index) {
+        displayHeader();
+        List<Integer> firstThree=Data.getTopThree(Data.getMileagesMap()); ///NOT FINISHED
 
         for (Integer id : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(id);
             assert info != null;
-            if (firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
+            if (firstThree.contains(Integer.parseInt(info[index]))) {
                 displayFormattedInfo(id);
             }
         }
