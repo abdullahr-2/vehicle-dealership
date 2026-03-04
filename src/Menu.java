@@ -768,12 +768,14 @@ Compare statistics of two Vehicles
 
     }
     public static void compare(){
-        System.out.println(VEHICLE_HEADER_CUSTOM);
-        System.out.println(VEHICLE_SEP);
         int vehicleOneId=getID(1);
         int vehicleTwoId=getID(2);
-        String[] vehicleOneInfo=Data.getVehiclesInfo(getID(1));
-        String[] vehicleTwoInfo=Data.getVehiclesInfo(getID(2));
+        String[] vehicleOneInfo=Data.getVehiclesInfo(vehicleOneId);
+        String[] vehicleTwoInfo=Data.getVehiclesInfo(vehicleTwoId);
+        System.out.println();
+        System.out.println();
+        System.out.println(VEHICLE_HEADER_CUSTOM);
+//        System.out.println(VEHICLE_SEP);
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "ID", "|", vehicleOneId, "|", vehicleTwoId); //ID
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "Name", "|", vehicleOneInfo[INDEX_NAME], "|", vehicleTwoInfo[INDEX_NAME]);
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "Type", "|", vehicleOneInfo[INDEX_TYPE], "|", vehicleTwoInfo[INDEX_TYPE]);
@@ -782,6 +784,10 @@ Compare statistics of two Vehicles
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], "|", vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
         System.out.printf(VEHICLE_FORMAT_CUSTOM, "Price", "|", vehicleOneInfo[INDEX_PRICE], "|", vehicleTwoInfo[INDEX_PRICE]);
 
+
+    }
+
+    public static void displayCompare(){
 
     }
 }

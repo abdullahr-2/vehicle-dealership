@@ -233,4 +233,20 @@ class ProjectTest {
         double expectedAverageMileage = 42;
         assertEquals(expectedAverageMileage, calculatedAverageMileage, "Calculated average mileage not equal to expected");
     }
+
+    @Test
+    void testCompareTwoVehicles(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+//        compare():
+    }
+
+
+
+
+
+
+
+
 }
