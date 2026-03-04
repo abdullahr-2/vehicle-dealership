@@ -1,20 +1,18 @@
 import java.util.*;
 
 /**
- * March 4, 2025
- *
- * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
- *
- * Kian Natividad kian.natividad@ucalgary.ca TUT 03
- *
- * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
- */
-
-/**
  * CPSC 233 Project Menu file.
- *
+ * <p>
  * This file displays the menu to the terminal, allows user input to store data and retrieve data.
  * This data is stored and retrieved from Data.java, Menu.java simply does the display.
+ * <p>
+ * March 4, 2025
+ * <p>
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ * <p>
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ * <p>
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
 public class Menu {
@@ -280,7 +278,7 @@ public class Menu {
     /**
      * This is a sub-menu for adding new vehicles
      * This is merely a copy of the runMenu() functions but with different text and switch cases
-     *
+     * <p>
      * When you choose a valid option that is not 0, it will run the registerNewVehicle(vehicleType) function where the vehicleType is a String corresponding the chosen option
      */
     private static void addNewVehicleMenu() {
@@ -697,10 +695,9 @@ public class Menu {
         System.out.printf("The count of planes is: %d %n", Data.getVehicleCountByType("Plane"));
     }
 
-    /**
-     *All topThree functions work the similiarly. They get the top three given info in a list and
-     *output all vehicles that the given info in the list
-     */
+
+//     All topThree functions work the similiarly. They get the top three given info in a list and
+//     output all vehicles that the given info in the list
 
     /**
      * Displays the top or bottom N of a specified vehicle info type
