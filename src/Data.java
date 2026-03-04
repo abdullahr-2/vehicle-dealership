@@ -320,6 +320,44 @@ public class Data {
         return resultIDs;
     }
 
+    public static ArrayList<Double> getTopOrBottomFromDoubleList(int listSize, boolean getTop, ArrayList<Double> infoValuesList){
+        ArrayList<Double> copiedList = new ArrayList<>(infoValuesList);
+
+        // Sort on whether top or bottom is requested
+        if (getTop) { copiedList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(copiedList); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Double> sortedSublist = new ArrayList<>();
+        for (int i = 0; i < listSize; i++ ) {
+            sortedSublist.add(copiedList.get(i));
+        }
+
+        return sortedSublist;
+    }
+
+    public static ArrayList<Integer> getTopOrBottomIDsFromDoubleMap(int listSize, boolean getTop, Map<Integer, Double> infoMap) {
+        ArrayList<Double> valuesList = new ArrayList<>(infoMap.values());
+
+        ArrayList<Double> sortedSublist = new ArrayList<>();
+        sortedSublist = getTopOrBottomFromDoubleList(listSize, getTop, valuesList);
+
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        for (Double value : sortedSublist) {
+            for (Integer id : infoMap.keySet()) {
+
+                if (!usedIDs.contains(id) && infoMap.get(id).equals(value)) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
+    }
+
     /**
      * Returns the count of registered vehicles
      * @return the size of the vehicleIDs HashSet
