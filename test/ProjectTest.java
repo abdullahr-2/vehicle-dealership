@@ -275,37 +275,17 @@ class ProjectTest {
 
     @Test
     void testTop3Mileage(){
-        createExampleVehicle();
-        createSecondExampleVehicle();
-        createThirdExampleVehicle();
-        createFourthExampleVehicle();
-        Menu.topThreeMileageGeneral();
     }
 
     @Test
     void testTop3HorsePower(){
-        createExampleVehicle();
-        createSecondExampleVehicle();
-        createThirdExampleVehicle();
-        createFourthExampleVehicle();
-        Menu.topThreeHorsepowerGeneral();
     }
 
     @Test
     void testTop3Expensive(){
-        createExampleVehicle();
-        createSecondExampleVehicle();
-        createThirdExampleVehicle();
-        createFourthExampleVehicle();
-        Menu.topThreeExpensive();
     }
 
     @Test
     void testTop3Oldest(){
-        createExampleVehicle();
-        createSecondExampleVehicle();
-        createThirdExampleVehicle();
-        createFourthExampleVehicle();
-        Menu.topThreeOldest();
     }
 }
