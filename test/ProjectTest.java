@@ -335,11 +335,11 @@ class ProjectTest {
         }
 
         // Get the expected top 3 cheapest
-        ArrayList<Double> expectedTop3Expensive = new ArrayList<>();
-        expectedTop3Expensive.add(999.99); expectedTop3Expensive.add(1999.99);; expectedTop3Expensive.add(11999.99);
+        ArrayList<Double> expectedTop3Cheapest = new ArrayList<>();
+        expectedTop3Cheapest.add(999.99); expectedTop3Cheapest.add(1999.99);; expectedTop3Cheapest.add(11999.99);
 
         // Compare expected with actual
-        assertEquals(expectedTop3Expensive, actualTop3Cheapest);
+        assertEquals(expectedTop3Cheapest, actualTop3Cheapest);
 
     }
     @Test
@@ -349,6 +349,25 @@ class ProjectTest {
         createThirdExampleVehicle();
         createFourthExampleVehicle();
 
+        // Add all vehicle IDs & manufacturing years to manufacturingYearsMap
+        Map<Integer, Integer> manufacturingYearsMap = new HashMap<>();
+        for (int ID : Data.getAllVehicleIDs()) {
+            manufacturingYearsMap.put(ID, Data.getManufacturingYearsMap().get(ID));
+        }
+
+        // Get the top 3 newest vehicles
+        ArrayList<Integer> actualTop3NewestIDs = Data.getTopOrBottomIDsFromIntMap(3, true, manufacturingYearsMap);
+        ArrayList<Integer> actualTop3Newest = new ArrayList<>();
+        for (int ID : actualTop3NewestIDs) {
+            actualTop3Newest.add(Data.getVehicleManufacturingYearFromID(ID));
+        }
+
+        // Get the expected top 3 newest vehicles
+        ArrayList<Integer> expectedTop3Newest = new ArrayList<>();
+        expectedTop3Newest.add(2010); expectedTop3Newest.add(2005);; expectedTop3Newest.add(2001);
+
+        // Compare expected with actual
+        assertEquals(expectedTop3Newest, actualTop3Newest);
     }
 
     @Test
@@ -357,5 +376,25 @@ class ProjectTest {
         createSecondExampleVehicle();
         createThirdExampleVehicle();
         createFourthExampleVehicle();
+
+        // Add all vehicle IDs & manufacturing years to manufacturingYearsMap
+        Map<Integer, Integer> manufacturingYearsMap = new HashMap<>();
+        for (int ID : Data.getAllVehicleIDs()) {
+            manufacturingYearsMap.put(ID, Data.getManufacturingYearsMap().get(ID));
+        }
+
+        // Get the top 3 oldest vehicles
+        ArrayList<Integer> actualTop3OldestIDs = Data.getTopOrBottomIDsFromIntMap(3, false, manufacturingYearsMap);
+        ArrayList<Integer> actualTop3Oldest = new ArrayList<>();
+        for (int ID : actualTop3OldestIDs) {
+            actualTop3Oldest.add(Data.getVehicleManufacturingYearFromID(ID));
+        }
+
+        // Get the expected top 3 oldest vehicles
+        ArrayList<Integer> expectedTop3Oldest = new ArrayList<>();
+        expectedTop3Oldest.add(1999); expectedTop3Oldest.add(2001); expectedTop3Oldest.add(2005);
+
+        // Compare expected with actual
+        assertEquals(expectedTop3Oldest, actualTop3Oldest);
     }
 }
