@@ -282,6 +282,11 @@ public class Data {
         }
     }
 
+    /**
+     *
+     * @param specificInfo
+     * @return
+     */
     public static List<Integer> getTopThree(Map<Integer,Integer> specificInfo){
 
         return specificInfo.values().stream()
@@ -290,6 +295,11 @@ public class Data {
                 .toList();
     }
 
+    /**
+     *
+     * @param specificInfo
+     * @return
+     */
     public static List<Integer> getBottomThree(Map<Integer,Integer> specificInfo){
         return specificInfo.values().stream()
                 .sorted()
@@ -297,15 +307,22 @@ public class Data {
                 .toList();
     }
 
-    public static List<Integer> getThree(int index, boolean top, Map<Integer,Integer> existingMap){
+    /**
+     *
+     * @param index
+     * @param top
+     * @param fullMap
+     * @return
+     */
+    public static List<Integer> getThree(int index, boolean top, Map<Integer,Integer> fullMap){
         switch(index){
-            case Menu.INDEX_MILEAGE -> existingMap.putAll(Data.getMileagesMap());
-            case Menu.INDEX_HORSEPOWER-> existingMap.putAll(Data.getHorsepowersMap());
-            case Menu.INDEX_MANUFACTURING_YEAR -> existingMap.putAll(Data.getManufacturingYearsMap());
+            case Menu.INDEX_MILEAGE -> fullMap.putAll(Data.getMileagesMap());
+            case Menu.INDEX_HORSEPOWER-> fullMap.putAll(Data.getHorsepowersMap());
+            case Menu.INDEX_MANUFACTURING_YEAR -> fullMap.putAll(Data.getManufacturingYearsMap());
         }
         List<Integer> firstThree;
-        if(top){firstThree=Data.getTopThree(existingMap);}
-        else{firstThree=Data.getBottomThree(existingMap);}
+        if(top){firstThree=Data.getTopThree(fullMap);}
+        else{firstThree=Data.getBottomThree(fullMap);}
         return firstThree;
     }
     /**

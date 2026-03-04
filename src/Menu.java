@@ -668,6 +668,11 @@ Compare statistics of two Vehicles
         displayThree(INDEX_HORSEPOWER, true);
     }
 
+    /**
+     *
+     * @param index What function is used for. Ex. Horsepower, Mileage, Manufacturing Year. Use the INDEX numbers
+     * @param top boolean, should function give the top three or bottom three. If looking for top three then true. If false then bottom
+     */
     private static void displayThree(int index, boolean top) {
         displayHeader();
         Map<Integer, Integer> existingMap = new HashMap<>();
