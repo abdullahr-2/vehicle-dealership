@@ -435,14 +435,17 @@ public class Data {
      * @return The calculated average of the given ArrayList
      */
     public static double getAverage(ArrayList<Double> numList) {
-        double sum = 0;
-        int count = 0;
+        if (!numList.isEmpty()) {
+            double sum = 0;
+            int count = 0;
 
-        for (double quantity : numList ) {
-            sum += quantity;
-            count++;
+            for (double quantity : numList ) {
+                sum += quantity;
+                count++;
+            }
+
+            return sum / count;
         }
-
-        return sum / count;
+        return 0;
     }
 }

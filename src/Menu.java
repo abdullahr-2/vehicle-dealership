@@ -103,6 +103,7 @@ public class Menu {
      * Creates and returns a formatted menu message
      * Note: This function's design is based off the one given in the example video by Dr. Hudson,
      *       however we have turned that design into a function for better flexibility and reusability
+     *       Source: https://d2l.ucalgary.ca/d2l/le/content/719643/viewContent/7310043/View
      *
      * @param options An ArrayList of Strings containing the menu options (cannot be null)
      * @param header A String that gives context to the user, printed before the menu options
@@ -239,6 +240,7 @@ public class Menu {
     /**
      * This function runs the menu display
      * Note: This function's design is based off the one given in the example video by Dr. Hudson
+     *       Source: https://d2l.ucalgary.ca/d2l/le/content/719643/viewContent/7310043/View
      *
      * @param optionsList An ArrayList of Strings containing the menu options (cannot be null)
      * @param header A String that gives context to the user, printed before the menu options
@@ -871,29 +873,34 @@ public class Menu {
      * Displays/Compares the statistics of two vehicles chosen by the user
      */
     private static void compareTwoVehicles(){
-        int vehicleOneId = getVehicleIDForCompare(1);
-        int vehicleTwoId = getVehicleIDForCompare(2);
+        if (Data.getAllVehicleIDs().size() <= 1) {
+            int vehicleOneId = getVehicleIDForCompare(1);
+            int vehicleTwoId = getVehicleIDForCompare(2);
 
-        String[] vehicleOneInfo = Data.getVehiclesInfo(vehicleOneId);
-        String[] vehicleTwoInfo = Data.getVehiclesInfo(vehicleTwoId);
-        System.out.println();
-        System.out.println();
-        System.out.println(VEHICLE_HEADER_COMPARE);
-        System.out.println(VEHICLE_SEP_COMPARE);
+            String[] vehicleOneInfo = Data.getVehiclesInfo(vehicleOneId);
+            String[] vehicleTwoInfo = Data.getVehiclesInfo(vehicleTwoId);
+            System.out.println();
+            System.out.println();
+            System.out.println(VEHICLE_HEADER_COMPARE);
+            System.out.println(VEHICLE_SEP_COMPARE);
 
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, " ", vehicleTwoId); //ID
-        System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], " ", vehicleTwoInfo[INDEX_TYPE]);
-        System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], " ", vehicleTwoInfo[INDEX_NAME]);
-        System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], printEqualitySymbol(Data.getVehicleMileageFromID(vehicleOneId), Data.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
-        System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], printEqualitySymbol(Data.getVehicleHorsepowerFromID(vehicleOneId), Data.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
-        System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], printEqualitySymbol(Data.getVehicleManufacturingYearFromID(vehicleOneId), Data.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
-        System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], printEqualitySymbol(Data.getVehiclePriceFromID(vehicleOneId), Data.getVehiclePriceFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_PRICE]);
-        System.out.println(VEHICLE_SEP_COMPARE);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, " ", vehicleTwoId); //ID
+            System.out.println(VEHICLE_SEP_COMPARE);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], " ", vehicleTwoInfo[INDEX_TYPE]);
+            System.out.println(VEHICLE_SEP_COMPARE);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], " ", vehicleTwoInfo[INDEX_NAME]);
+            System.out.println(VEHICLE_SEP_COMPARE);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], printEqualitySymbol(Data.getVehicleMileageFromID(vehicleOneId), Data.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
+            System.out.println(VEHICLE_SEP_COMPARE);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], printEqualitySymbol(Data.getVehicleHorsepowerFromID(vehicleOneId), Data.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
+            System.out.println(VEHICLE_SEP_COMPARE);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], printEqualitySymbol(Data.getVehicleManufacturingYearFromID(vehicleOneId), Data.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+            System.out.println(VEHICLE_SEP_COMPARE);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], printEqualitySymbol(Data.getVehiclePriceFromID(vehicleOneId), Data.getVehiclePriceFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_PRICE]);
+            System.out.println(VEHICLE_SEP_COMPARE);
+        }
+        else {
+            System.out.printf("%nNot enough vehicles registered to compare! Only %d vehicles registered currently %n", Data.getAllVehicleIDs().size());
+        }
     }
 }
