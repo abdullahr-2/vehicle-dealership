@@ -651,8 +651,9 @@ Compare statistics of two Vehicles
 
     /**
      *
-     * @param index What function is used for. Ex. Horsepower, Mileage, Manufacturing Year. Use the INDEX numbers
-     * @param top boolean, should function give the top three or bottom three. If looking for top three then true. If false then bottom
+     * @param infoMap What function is used for, which map it should use. Ex. Horsepower, Mileage, Manufacturing Year. Use the INDEX numbers
+     * @param getTop boolean, should function give the top three or bottom three. If looking for top three then true. If false then bottom
+     * @param topNSize number of top should be returned. For example, 5 would return the top 5
      */
     private static void displayTopOrBottomN(int topNSize, boolean getTop, Map<Integer, Integer> infoMap) {
         displayHeader();
