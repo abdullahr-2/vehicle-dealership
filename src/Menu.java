@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.Scanner;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
@@ -660,13 +657,17 @@ Compare statistics of two Vehicles
 
     public static void topThreeMileageGeneral(){
         displayHeader();
-        ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
-        //Need to wrok on this, not working really.
-        for(Integer id : Data.getAllVehicleIDs()){
-            if(topThreeMileage.contains(Data.getMileagesMap().get(id))) { //compares a single mileage to the top there mileage. If it is included in the list it will print.
+        List<Integer> top3=Data.getTopThree(Data.getMileagesMap());
+
+
+        for (Integer id : Data.getAllVehicleIDs()) {
+            String[] info = Data.getVehiclesInfo(id);
+            assert info != null;
+            if (top3.contains(Integer.parseInt(info[INDEX_MILEAGE]))) {
                 displayFormattedInfo(id);
             }
         }
+
     }
 
     /**
@@ -736,14 +737,14 @@ Compare statistics of two Vehicles
     }
     public static void topThreeOldest() {
         displayHeader();
-        ArrayList<Integer> threeMileage = (ArrayList<Integer>) Data.getBottomThree((ArrayList<Integer>) Data.getManufacturingYearsMap().values());
+        List<Integer> top3=Data.getBottomThree(Data.getManufacturingYearsMap());
+
 
         for (Integer id : Data.getAllVehicleIDs()) {
-            if (threeMileage.contains(Data.getVehicleManufacturingYearFromID(id))) {
+            String[] info = Data.getVehiclesInfo(id);
+            assert info != null;
+            if (top3.contains(Integer.parseInt(info[INDEX_MANUFACTURING_YEAR]))) {
                 displayFormattedInfo(id);
-                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
-                //Maybe do a new header for that.
-
             }
         }
     }

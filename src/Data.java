@@ -282,25 +282,19 @@ public class Data {
         }
     }
 
-    public static ArrayList<Integer> getAllSpecificInfo(ArrayList<Integer> theList){
-        ArrayList<Integer> allSpecificInfo = new ArrayList<>();
-        for(Integer value: theList) {
-            if(!allSpecificInfo.contains(value)){
-                allSpecificInfo.add(value);
-            }
-        }
+    public static List<Integer> getTopThree(Map<Integer,Integer> specificInfo){
 
-        return allSpecificInfo;
+        return specificInfo.values().stream()
+                .sorted(Comparator.reverseOrder())
+                .limit(3)
+                .toList();
     }
 
-    public static List<Integer> getTopThree(ArrayList<Integer> specificInfo){
-        getAllSpecificInfo(specificInfo).sort(Collections.reverseOrder());
-        return specificInfo.subList(0, 3);
-    }
-
-    public static List<Integer> getBottomThree(ArrayList<Integer> specificInfo){
-        Collections.sort(getAllSpecificInfo(specificInfo));
-        return specificInfo.subList(0, 3);
+    public static List<Integer> getBottomThree(Map<Integer,Integer> specificInfo){
+        return specificInfo.values().stream()
+                .sorted()
+                .limit(3)
+                .toList();
     }
 
     /**
