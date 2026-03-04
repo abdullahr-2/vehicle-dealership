@@ -203,10 +203,10 @@ class ProjectTest {
     @Test
     void testGeneralVehicleCountForEmpty() {
         // In this case, an example vehicle is not created
-        int unexpectedCount = 1;
+        int expectedCount = 0;
         int vehicleCount = Data.getGeneralVehicleCount();
 
-        assertNotEquals(unexpectedCount, vehicleCount, "There should be no vehicles counted");
+        assertEquals(expectedCount, vehicleCount, "There should be no vehicles counted");
         assertTrue(Data.getAllVehicleIDs().isEmpty(), "The set of vehicle ID's should be empty");
     }
 
@@ -223,10 +223,10 @@ class ProjectTest {
 
     @Test
     void testVehicleCountByTypeForEmpty() {
-        int unexpectedCount = 1;
+        int expectedCount = 0;
         int carCount = Data.getVehicleCountByType("Car");
 
-        assertNotEquals(unexpectedCount, carCount, "There should be no cars counted");
+        assertEquals(expectedCount, carCount, "There should be no cars counted");
         assertTrue(Data.getTypesMap().isEmpty(), "Types map should be empty");
     }
 
