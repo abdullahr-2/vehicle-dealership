@@ -667,7 +667,7 @@ Compare statistics of two Vehicles
 
             Map<Integer, Integer> horsepowersMap = Data.getHorsepowersMap();
             ArrayList<Integer> topThreeIDs = Data.getTopOrBottomIDsFromIntMap(3, true, horsepowersMap);
-            
+
             for (int id : topThreeIDs) {
                 displayFormattedInfo(id);
             }
