@@ -605,14 +605,33 @@ public class Menu {
 
     /**
      * Displays the information of a requested vehicleID in the proper format
-     * @param vehicleID: the ID of the vehicle whose information will be displayed
      *
+     * @param vehicleID: the ID of the vehicle whose information will be displayed
      */
     private static void displayFormattedInfo(int vehicleID) {
         String[] info = Data.getVehiclesInfo(vehicleID);
         System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_TYPE], info[INDEX_NAME], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
     }
 
+    /**
+     * Given values of the same type from vehicle 1 and vehicle 2, returns an appropriate equality symbol depending on which value is greater
+     *
+     * @param vehicleOneValue: The value of a specific type for vehicle 1
+     * @param vehicleTwoValue: The value of a specific type for vehicle 2
+     * @return The appropriate equality symbol depending on the values given
+     */
+
+    private static String printEqualitySymbol(int vehicleOneValue, int vehicleTwoValue){
+        if( vehicleOneValue > vehicleTwoValue) {
+            return ">";
+        }
+        else if (vehicleOneValue < vehicleTwoValue) {
+            return "<";
+        }
+        else {
+            return "=";
+        }
+    }
 
     /**
      * Combines the header and vehicle information output
@@ -862,31 +881,17 @@ public class Menu {
 
         System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, " ", vehicleTwoId); //ID
         System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], " ", vehicleTwoInfo[INDEX_NAME]);
-        System.out.println(VEHICLE_SEP_COMPARE);
         System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], " ", vehicleTwoInfo[INDEX_TYPE]);
         System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], compareNumbers(Data.getVehicleMileageFromID(vehicleOneId),Data.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], " ", vehicleTwoInfo[INDEX_NAME]);
         System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], compareNumbers(Data.getVehicleHorsepowerFromID(vehicleOneId),Data.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], printEqualitySymbol(Data.getVehicleMileageFromID(vehicleOneId), Data.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
         System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], compareNumbers(Data.getVehicleManufacturingYearFromID(vehicleOneId),Data.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], printEqualitySymbol(Data.getVehicleHorsepowerFromID(vehicleOneId), Data.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
+        System.out.println(VEHICLE_SEP_COMPARE);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], printEqualitySymbol(Data.getVehicleManufacturingYearFromID(vehicleOneId), Data.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
         System.out.println(VEHICLE_SEP_COMPARE);
         System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], " ", vehicleTwoInfo[INDEX_PRICE]);
         System.out.println(VEHICLE_SEP_COMPARE);
-    }
-
-    private static String compareNumbers(int one, int two){
-        if(one>two){
-            return ">";
-        }
-        if(one<two){
-            return "<";
-        }
-        else{
-            return "=";
-        }
-
-
     }
 }
