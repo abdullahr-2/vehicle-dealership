@@ -150,7 +150,7 @@ public class Menu {
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Not a valid choice!");
+                System.out.printf("%nNot a valid choice! %n");
             }
         }
 
@@ -181,7 +181,7 @@ public class Menu {
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Not a valid integer!");
+                System.out.printf("%nNot a valid integer! %n");
             }
         }
 
@@ -212,7 +212,7 @@ public class Menu {
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Not a valid number!");
+                System.out.printf("%nNot a valid number! %n");
             }
         }
 
@@ -366,6 +366,11 @@ public class Menu {
 
             // Get user input
             option = getChoice();
+
+            if (option > 0 && option < outputDataOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, outputDataOptions.get(option));
+            }
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
@@ -621,7 +626,7 @@ public class Menu {
      * @return The appropriate equality symbol depending on the values given
      */
 
-    private static String printEqualitySymbol(int vehicleOneValue, int vehicleTwoValue){
+    private static String printEqualitySymbol(double vehicleOneValue, double vehicleTwoValue){
         if( vehicleOneValue > vehicleTwoValue) {
             return ">";
         }
@@ -859,7 +864,7 @@ public class Menu {
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Not a valid integer!");
+                System.out.printf("%nNot a valid integer! %n");
             }
         }
         return value;
@@ -891,7 +896,7 @@ public class Menu {
         System.out.println(VEHICLE_SEP_COMPARE);
         System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], printEqualitySymbol(Data.getVehicleManufacturingYearFromID(vehicleOneId), Data.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
         System.out.println(VEHICLE_SEP_COMPARE);
-        System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], " ", vehicleTwoInfo[INDEX_PRICE]);
+        System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], printEqualitySymbol(Data.getVehiclePriceFromID(vehicleOneId), Data.getVehiclePriceFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_PRICE]);
         System.out.println(VEHICLE_SEP_COMPARE);
     }
 }
