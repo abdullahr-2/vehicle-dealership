@@ -109,21 +109,23 @@ class ProjectTest {
     }
 
     @Test
-    void testAddTwoVehiclesTypesSameName() {
+    void testGetIDsFromNameSingleVehicle() {
         createExampleVehicle();
+        Data.addVehicle("Plane", "Yamaha", 42.67, 2000, 5000, 2041);
 
-        int expectedCount = 2;
-        Data.addVehicle("Plane", "Honda Accord", 42.67, 2000, 5000, 2041);
-        assertEquals(expectedCount, Data.getIDsFromName("Honda Accord").size(), "There should be two vehicles registered even if they have the same name");
+        int expectedID = 1;
+        assertEquals(expectedID, Data.getIDsFromName("Honda Accord").getFirst(), "There should be two vehicles registered even if they have the same name");
     }
 
     @Test
-    void testAddTwoCarsSameName() {
+    void testGetIDsFromMultipleSameNamed() {
         createExampleVehicle();
-
-        int expectedCount = 2;
         Data.addVehicle("Car", "Honda Accord", 42.67, 2000, 5000, 2041);
-        assertEquals(expectedCount, Data.getIDsFromName("Honda Accord").size(), "There should be two cars registered even if they have the same name");
+
+        ArrayList<Integer> expectedIDs = new ArrayList<>(2);
+        expectedIDs.add(1); expectedIDs.add(2);
+
+        assertEquals(expectedIDs, Data.getIDsFromName("Honda Accord"), "There should be two cars registered even if they have the same name");
     }
 
     @Test
@@ -201,10 +203,10 @@ class ProjectTest {
     @Test
     void testGeneralVehicleCountForEmpty() {
         // In this case, an example vehicle is not created
-        int unexpectedCount = 1;
+        int expectedCount = 0;
         int vehicleCount = Data.getGeneralVehicleCount();
 
-        assertNotEquals(unexpectedCount, vehicleCount, "There should be no vehicles counted");
+        assertEquals(expectedCount, vehicleCount, "There should be no vehicles counted");
         assertTrue(Data.getAllVehicleIDs().isEmpty(), "The set of vehicle ID's should be empty");
     }
 
@@ -221,10 +223,10 @@ class ProjectTest {
 
     @Test
     void testVehicleCountByTypeForEmpty() {
-        int unexpectedCount = 1;
+        int expectedCount = 0;
         int carCount = Data.getVehicleCountByType("Car");
 
-        assertNotEquals(unexpectedCount, carCount, "There should be no cars counted");
+        assertEquals(expectedCount, carCount, "There should be no cars counted");
         assertTrue(Data.getTypesMap().isEmpty(), "Types map should be empty");
     }
 
@@ -285,19 +287,114 @@ class ProjectTest {
 
     @Test
     void testTop3Expensive(){
+        // Create vehicles
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+
+        // Add all vehicle IDs & Prices to pricesMap
+        Map<Integer, Double> pricesMap = new HashMap<>();
+        for (int ID : Data.getAllVehicleIDs()) {
+            pricesMap.put(ID, Data.getPricesMap().get(ID));
+        }
+
+        // Get the top 3 most expensive
+        ArrayList<Integer> actualTop3ExpensiveIDs = Data.getTopOrBottomIDsFromDoubleMap(3, true, pricesMap);
+        ArrayList<Double> actualTop3Expensive = new ArrayList<>();
+        for (int ID : actualTop3ExpensiveIDs) {
+            actualTop3Expensive.add(Data.getVehiclePriceFromID(ID));
+        }
+
+        // Get the expected top 3 most expensive
+        ArrayList<Double> expectedTop3Expensive = new ArrayList<>();
+        expectedTop3Expensive.add(199999.99); expectedTop3Expensive.add(11999.99); expectedTop3Expensive.add(1999.99);
+
+        // Compare expected with actual
+        assertEquals(expectedTop3Expensive, actualTop3Expensive);
     }
 
     @Test
     void testTop3Cheapest(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+
+        // Add all vehicle IDs & Prices to pricesMap
+        Map<Integer, Double> pricesMap = new HashMap<>();
+        for (int ID : Data.getAllVehicleIDs()) {
+            pricesMap.put(ID, Data.getPricesMap().get(ID));
+        }
+
+        // Get the top 3 cheapest
+        ArrayList<Integer> actualTop3CheapestIDs = Data.getTopOrBottomIDsFromDoubleMap(3, false, pricesMap);
+        ArrayList<Double> actualTop3Cheapest = new ArrayList<>();
+        for (int ID : actualTop3CheapestIDs) {
+            actualTop3Cheapest.add(Data.getVehiclePriceFromID(ID));
+        }
+
+        // Get the expected top 3 cheapest
+        ArrayList<Double> expectedTop3Cheapest = new ArrayList<>();
+        expectedTop3Cheapest.add(999.99); expectedTop3Cheapest.add(1999.99);; expectedTop3Cheapest.add(11999.99);
+
+        // Compare expected with actual
+        assertEquals(expectedTop3Cheapest, actualTop3Cheapest);
 
     }
-
     @Test
     void testTop3Newest(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
 
+        // Add all vehicle IDs & manufacturing years to manufacturingYearsMap
+        Map<Integer, Integer> manufacturingYearsMap = new HashMap<>();
+        for (int ID : Data.getAllVehicleIDs()) {
+            manufacturingYearsMap.put(ID, Data.getManufacturingYearsMap().get(ID));
+        }
+
+        // Get the top 3 newest vehicles
+        ArrayList<Integer> actualTop3NewestIDs = Data.getTopOrBottomIDsFromIntMap(3, true, manufacturingYearsMap);
+        ArrayList<Integer> actualTop3Newest = new ArrayList<>();
+        for (int ID : actualTop3NewestIDs) {
+            actualTop3Newest.add(Data.getVehicleManufacturingYearFromID(ID));
+        }
+
+        // Get the expected top 3 newest vehicles
+        ArrayList<Integer> expectedTop3Newest = new ArrayList<>();
+        expectedTop3Newest.add(2010); expectedTop3Newest.add(2005);; expectedTop3Newest.add(2001);
+
+        // Compare expected with actual
+        assertEquals(expectedTop3Newest, actualTop3Newest);
     }
 
     @Test
     void testTop3Oldest(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+
+        // Add all vehicle IDs & manufacturing years to manufacturingYearsMap
+        Map<Integer, Integer> manufacturingYearsMap = new HashMap<>();
+        for (int ID : Data.getAllVehicleIDs()) {
+            manufacturingYearsMap.put(ID, Data.getManufacturingYearsMap().get(ID));
+        }
+
+        // Get the top 3 oldest vehicles
+        ArrayList<Integer> actualTop3OldestIDs = Data.getTopOrBottomIDsFromIntMap(3, false, manufacturingYearsMap);
+        ArrayList<Integer> actualTop3Oldest = new ArrayList<>();
+        for (int ID : actualTop3OldestIDs) {
+            actualTop3Oldest.add(Data.getVehicleManufacturingYearFromID(ID));
+        }
+
+        // Get the expected top 3 oldest vehicles
+        ArrayList<Integer> expectedTop3Oldest = new ArrayList<>();
+        expectedTop3Oldest.add(1999); expectedTop3Oldest.add(2001); expectedTop3Oldest.add(2005);
+
+        // Compare expected with actual
+        assertEquals(expectedTop3Oldest, actualTop3Oldest);
     }
 }
