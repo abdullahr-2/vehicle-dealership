@@ -2,20 +2,18 @@ import java.util.*;
 import java.util.ArrayList;
 
 /**
- * March 4, 2025
- *
- * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
- *
- * Kian Natividad kian.natividad@ucalgary.ca TUT 03
- *
- * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
- */
-
-/**
  * CPSC 233 Project Data file.
- *
+ * <p>
  * This file includes a helper class of static functions and storage structures named Data.
  * Collects input from Menu.java, interprets it, then sends an output back to Menu.java
+ * <p>
+ * March 4, 2025
+ * <p>
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ * <p>
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ * <p>
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
 public class Data {
@@ -23,15 +21,15 @@ public class Data {
     public static int newVehicleID = 0;
 
     // Hashset for storing vehicle ID's
-    private static final HashSet<Integer> vehicleIDs = new HashSet<Integer>();
+    private static final HashSet<Integer> vehicleIDs = new HashSet<>();
 
     // Hashmap to store all vehicle details (K=newVehicleID, V={detail})
-    private static final HashMap<Integer, String> vehicleTypes = new HashMap<Integer, String>();
-    private static final HashMap<Integer, String> vehicleNames = new HashMap<Integer, String>();
-    private static final HashMap<Integer, Double> vehiclePrices = new HashMap<Integer, Double>();
-    private static final HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<Integer, Integer>();
-    private static final HashMap<Integer, Integer> vehicleMileages = new HashMap<Integer, Integer>();
-    private static final HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<Integer, Integer>();
+    private static final HashMap<Integer, String> vehicleTypes = new HashMap<>();
+    private static final HashMap<Integer, String> vehicleNames = new HashMap<>();
+    private static final HashMap<Integer, Double> vehiclePrices = new HashMap<>();
+    private static final HashMap<Integer, Integer> vehicleHorsepowers = new HashMap<>();
+    private static final HashMap<Integer, Integer> vehicleMileages = new HashMap<>();
+    private static final HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<>();
 
     /**
      * Increments the newVehicleID int (starts at 0) for each function call
@@ -327,7 +325,7 @@ public class Data {
     public static ArrayList<Integer> getTopOrBottomIDsFromIntMap(int listSize, boolean getTop, Map<Integer, Integer> infoMap) {
         ArrayList<Integer> valuesList = new ArrayList<>(infoMap.values());
 
-        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        ArrayList<Integer> sortedSublist;
         sortedSublist = getTopOrBottomFromIntList(listSize, getTop, valuesList);
 
         ArrayList<Integer> resultIDs = new ArrayList<>();
@@ -381,7 +379,7 @@ public class Data {
     public static ArrayList<Integer> getTopOrBottomIDsFromDoubleMap(int listSize, boolean getTop, Map<Integer, Double> infoMap) {
         ArrayList<Double> valuesList = new ArrayList<>(infoMap.values());
 
-        ArrayList<Double> sortedSublist = new ArrayList<>();
+        ArrayList<Double> sortedSublist;
         sortedSublist = getTopOrBottomFromDoubleList(listSize, getTop, valuesList);
 
         ArrayList<Integer> resultIDs = new ArrayList<>();
