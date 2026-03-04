@@ -677,15 +677,18 @@ Compare statistics of two Vehicles
             case INDEX_MANUFACTURING_YEAR -> existingMap.putAll(Data.getManufacturingYearsMap());
 
         }
-        List<Integer> firstThree=Data.getTopThree(existingMap);
-        if(top){
+        List<Integer> firstThree;
+        if(top){firstThree=Data.getTopThree(existingMap);}
+        else{firstThree=Data.getBottomThree(existingMap);}
+
         for (Integer id : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(id);
-            if(info==null){break;}
+            if(info==null){
+                System.out.println("There are no Vehicles added");
+                break;}
             if (firstThree.contains(Integer.parseInt(info[index]))) {
                 displayFormattedInfo(id);
             }
-        }
         }
     }
 
