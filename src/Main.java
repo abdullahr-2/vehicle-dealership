@@ -15,7 +15,8 @@
 public class Main {
 
     /**
-     * Begins the program when run
+     * Main program starts the menu loop
+     * @param args No program arguments yet
      */
     public static void main(String[] args) {
         Menu.runMenu();

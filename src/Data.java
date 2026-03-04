@@ -58,7 +58,7 @@ public class Data {
     /**
      * A function which allows us to retrieve a vehicle ID given a vehicle name
      *
-     * @param vehicleName: A String corresponding to the name of the vehicle which we want to find the vehicle ID of
+     * @param vehicleName A String corresponding to the name of the vehicle which we want to find the vehicle ID of
      * @return An int which is the vehicle ID of the requested vehicle
      */
     public static ArrayList<Integer> getIDsFromName(String vehicleName) {
@@ -130,7 +130,7 @@ public class Data {
 
     /**
      * Getter for the vehicle type mapped to a requested vehicle ID
-     * @param vehicleID: The int of the vehicleID of which we want the vehicle type for
+     * @param vehicleID The int of the vehicleID of which we want the vehicle type for
      * @return The vehicle type String mapped to the vehicleID parameter
      */
     public static String getVehicleTypeFromID(int vehicleID) {
@@ -139,7 +139,7 @@ public class Data {
 
     /**
      * Getter for the vehicle name mapped to a requested vehicle ID
-     * @param vehicleID: The int of the vehicleID of which we want the vehicle name for
+     * @param vehicleID The int of the vehicleID of which we want the vehicle name for
      * @return The vehicle name mapped String to the vehicleID parameter
      */
     public static String getVehicleNameFromID(int vehicleID) {
@@ -148,7 +148,7 @@ public class Data {
 
     /**
      * Getter for the vehicle price mapped to a requested vehicle ID
-     * @param vehicleID: The int of the vehicleID of which we want the vehicle price for
+     * @param vehicleID The int of the vehicleID of which we want the vehicle price for
      * @return The vehicle price Double mapped to the vehicleID parameter
      */
     public static double getVehiclePriceFromID(int vehicleID) {
@@ -157,7 +157,7 @@ public class Data {
 
     /**
      * Getter for the vehicle horsepower mapped to a requested vehicle ID
-     * @param vehicleID: The int of the vehicleID of which we want the vehicle horsepower for
+     * @param vehicleID The int of the vehicleID of which we want the vehicle horsepower for
      * @return The vehicle horsepower Integer mapped to the vehicleID parameter
      */
     public static int getVehicleHorsepowerFromID(int vehicleID) {
@@ -166,7 +166,7 @@ public class Data {
 
     /**
      * Getter for the vehicle mileage mapped to a requested vehicle ID
-     * @param vehicleID: The int of the vehicleID of which we want the vehicle mileage for
+     * @param vehicleID The int of the vehicleID of which we want the vehicle mileage for
      * @return The vehicle mileage Integer mapped to the vehicleID parameter
      */
     public static int getVehicleMileageFromID(int vehicleID) {
@@ -175,7 +175,7 @@ public class Data {
 
     /**
      * Getter for the vehicle manufacturing year mapped to a requested vehicle ID
-     * @param vehicleID: The int of the vehicleID of which we want the vehicle manufacturing year for
+     * @param vehicleID The int of the vehicleID of which we want the vehicle manufacturing year for
      * @return The vehicle manufacturing year Integer mapped to the vehicleID parameter
      */
     public static int getVehicleManufacturingYearFromID(int vehicleID) {
@@ -185,12 +185,12 @@ public class Data {
     /**
      * Function to add info of a newly created vehicle to their respective data structures
      *
-     * @param type: A String representing the vehicle's type
-     * @param name: A String representing the vehicle's name
-     * @param price: A double representing the vehicle's double
-     * @param horsepower: An int representing the vehicle's horsepower
-     * @param mileage: An int representing the vehicle's mileage
-     * @param manufacturingYear: An int representing the vehicle's manufacturing year
+     * @param type A String representing the vehicle's type
+     * @param name A String representing the vehicle's name
+     * @param price A double representing the vehicle's double
+     * @param horsepower An int representing the vehicle's horsepower
+     * @param mileage An int representing the vehicle's mileage
+     * @param manufacturingYear An int representing the vehicle's manufacturing year
      */
     public static void addVehicle(String type, String name, double price, int horsepower, int mileage, int manufacturingYear) {
         // Add details of new vehicle into vehicle set/hashmaps w/ keys being new vehicle's ID
@@ -207,8 +207,8 @@ public class Data {
     /**
      * Function to edit the vehicle name mapped to a vehicle ID
      *
-     * @param vehicleID: The vehicleID int of the vehicle being edited
-     * @param replacedName: The name String replacing the old name
+     * @param vehicleID The vehicleID int of the vehicle being edited
+     * @param replacedName The name String replacing the old name
      */
     public static void editVehicleName(int vehicleID, String replacedName) {
         vehicleNames.replace(vehicleID, replacedName);
@@ -217,8 +217,8 @@ public class Data {
     /**
      * Function to edit the vehicle price mapped to a vehicle ID
      *
-     * @param vehicleID: The vehicleID int of the vehicle being edited
-     * @param replacedPrice: The price double replacing the old price
+     * @param vehicleID The vehicleID int of the vehicle being edited
+     * @param replacedPrice The price double replacing the old price
      */
     public static void editVehiclePrice(int vehicleID, double replacedPrice) {
         vehiclePrices.replace(vehicleID, replacedPrice);
@@ -227,8 +227,8 @@ public class Data {
     /**
      * Function to edit the vehicle horsepower mapped to a vehicle ID
      *
-     * @param vehicleID: The vehicleID int of the vehicle being edited
-     * @param replacedHorsepower: The horsepower int replacing the old horsepower
+     * @param vehicleID The vehicleID int of the vehicle being edited
+     * @param replacedHorsepower The horsepower int replacing the old horsepower
      */
     public static void editVehicleHorsepower(int vehicleID, int replacedHorsepower) {
         vehicleHorsepowers.replace(vehicleID, replacedHorsepower);
@@ -237,8 +237,8 @@ public class Data {
     /**
      * Function to edit the vehicle mileage mapped to a vehicle ID
      *
-     * @param vehicleID: The vehicleID int of the vehicle being edited
-     * @param replacedMileage: The mileage int replacing the old mileage
+     * @param vehicleID The vehicleID int of the vehicle being edited
+     * @param replacedMileage The mileage int replacing the old mileage
      */
     public static void editVehicleMileage(int vehicleID, int replacedMileage) {
         vehicleMileages.replace(vehicleID, replacedMileage);
@@ -247,8 +247,8 @@ public class Data {
     /**
      * Function to edit the vehicle manufacturing year mapped to a vehicle ID
      *
-     * @param vehicleID: The vehicleID int of the vehicle being edited
-     * @param replacedManufacturingYear: The manufacturing year int replacing the old manufacturing year
+     * @param vehicleID The vehicleID int of the vehicle being edited
+     * @param replacedManufacturingYear The manufacturing year int replacing the old manufacturing year
      */
     public static void editVehicleManufacturingYear(int vehicleID, int replacedManufacturingYear) {
         vehicleManufacturingYears.replace(vehicleID, replacedManufacturingYear);
@@ -257,7 +257,7 @@ public class Data {
     /**
      * Function to remove all the vehicle info associated with an inputted vehicle ID
      *
-     * @param vehicleID: The vehicleID of the vehicle whose info is being removed
+     * @param vehicleID The vehicleID of the vehicle whose info is being removed
      */
     public static void deleteVehicle(int vehicleID) {
         vehicleIDs.remove(vehicleID);
@@ -272,7 +272,7 @@ public class Data {
     /**
      * Getter function to retrieve all vehicle info associated with an inputted vehicle ID
      *
-     * @param vehicleID: The vehicleID of the vehicle whose info is being retrieved
+     * @param vehicleID The vehicleID of the vehicle whose info is being retrieved
      * @return If vehicleID is valid: an Array of Strings containing all the vehicle info associated with the vehicleID parameter,
      *         otherwise returns null
      */
@@ -294,9 +294,9 @@ public class Data {
     /**
      * Given an array list of integers, this will return the top or bottom N from the list, where N is a positive int
      *
-     * @param listSize: The number of highest or lowest values to retrieve
-     * @param getTop: True if retrieving top values, false otherwise
-     * @param infoValuesList: The array list of integers the functions is returning the top or bottom values of
+     * @param listSize The number of highest or lowest values to retrieve
+     * @param getTop True if retrieving top values, false otherwise
+     * @param infoValuesList The array list of integers the functions is returning the top or bottom values of
      * @return The sorted integer array list of top or bottom values
      */
     public static ArrayList<Integer> getTopOrBottomFromIntList(int listSize, boolean getTop, ArrayList<Integer> infoValuesList){
@@ -307,7 +307,9 @@ public class Data {
         else { Collections.sort(copiedList); } // Sorts into ascending order (lowest values first)
 
         ArrayList<Integer> sortedSublist = new ArrayList<>();
-        for (int i = 0; i < listSize; i++ ) {
+        int returnSize = Math.min(listSize, copiedList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
             sortedSublist.add(copiedList.get(i));
         }
 
@@ -317,9 +319,9 @@ public class Data {
     /**
      * Given a vehicleID(Integer), infoValue(Integer) Map. This function will return the sorted vehicleIDs of the top or bottom values of the sorted infoValues
      *
-     * @param listSize: The number of highest or lowest values the function is retrieving the ID of
-     * @param getTop: True if retrieving ID of top values, false if retrieving ID of bottom values
-     * @param infoMap: The vehicleID (key) and info (value) map the functions is returning the ID of top or bottom values for
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop True if retrieving ID of top values, false if retrieving ID of bottom values
+     * @param infoMap The vehicleID (key) and info (value) map the functions is returning the ID of top or bottom values for
      * @return The sorted vehicleIDs the top or bottom info values are mapped to
      */
     public static ArrayList<Integer> getTopOrBottomIDsFromIntMap(int listSize, boolean getTop, Map<Integer, Integer> infoMap) {
@@ -348,9 +350,9 @@ public class Data {
     /**
      * Given an array list of integers, this will return the top or bottom N from the list, where N is a positive int
      *
-     * @param listSize: The number of highest or lowest values to retrieve
-     * @param getTop: True if retrieving top values, false otherwise
-     * @param infoValuesList: The array list of doubles the functions is returning the top or bottom values of
+     * @param listSize The number of highest or lowest values to retrieve
+     * @param getTop True if retrieving top values, false otherwise
+     * @param infoValuesList The array list of doubles the functions is returning the top or bottom values of
      * @return The sorted double array list of top or bottom values
      */
     public static ArrayList<Double> getTopOrBottomFromDoubleList(int listSize, boolean getTop, ArrayList<Double> infoValuesList){
@@ -361,7 +363,9 @@ public class Data {
         else { Collections.sort(copiedList); } // Sorts into ascending order (lowest values first)
 
         ArrayList<Double> sortedSublist = new ArrayList<>();
-        for (int i = 0; i < listSize; i++ ) {
+        int returnSize = Math.min(listSize, copiedList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
             sortedSublist.add(copiedList.get(i));
         }
 
@@ -371,9 +375,9 @@ public class Data {
     /**
      * Given a vehicleID(Integer), infoValue(Double) Map. This function will return the sorted vehicleIDs of the top or bottom values of the sorted infoValues
      *
-     * @param listSize: The number of highest or lowest values the function is retrieving the ID of
-     * @param getTop: True if retrieving ID of top values, false if retrieving ID of bottom values
-     * @param infoMap: The vehicleID (key) and info (value) map the functions is returning the ID of top or bottom values for
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop True if retrieving ID of top values, false if retrieving ID of bottom values
+     * @param infoMap The vehicleID (key) and info (value) map the functions is returning the ID of top or bottom values for
      * @return The sorted vehicleIDs the top or bottom info values are mapped to
      */
     public static ArrayList<Integer> getTopOrBottomIDsFromDoubleMap(int listSize, boolean getTop, Map<Integer, Double> infoMap) {
@@ -411,7 +415,7 @@ public class Data {
     /**
      * Returns the count of a specified vehicle type
      *
-     * @param targetType: The vehicle type which we are getting the count of
+     * @param targetType The vehicle type which we are getting the count of
      * @return The count of the specified type
      */
     public static int getVehicleCountByType(String targetType) {
@@ -427,7 +431,7 @@ public class Data {
     /**
      * Returns the average of a given ArrayList of Doubles
      *
-     * @param numList: An ArrayList of Doubles which we are finding the average of
+     * @param numList An ArrayList of Doubles which we are finding the average of
      * @return The calculated average of the given ArrayList
      */
     public static double getAverage(ArrayList<Double> numList) {
