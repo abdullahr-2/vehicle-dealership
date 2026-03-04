@@ -1,4 +1,15 @@
+import java.sql.Array;
 import java.util.*;
+
+/**
+ * March 4, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
@@ -39,20 +50,17 @@ public class Menu {
         outputDataOptions.add("Display count of Vehicles");
         outputDataOptions.add("List Top 3 Vehicles by mileage");
         outputDataOptions.add("List Top 3 Vehicles by horsepower");
-        outputDataOptions.add("List Top 3 Vehicles of a specific type (by mileage)");
-        outputDataOptions.add("List Top 3 Vehicles of a specific type (by horsepower)");
         outputDataOptions.add("List Top 3 most expensive Vehicles");
         outputDataOptions.add("List Top 3 cheapest Vehicles");
         outputDataOptions.add("List Top 3 newest Vehicles");
         outputDataOptions.add("List Top 3 oldest Vehicles");
-        outputDataOptions.add("List Top 3 best Vehicles all around");
         outputDataOptions.add("Get average mileage of all Vehicles");
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
     }
 
     // Constants for displaying output
-    private static final String VEHICLE_FORMAT = "%-2s %-15s %-12s %-12s %-10s %-14s %-20s %n";
+    private static final String VEHICLE_FORMAT = "%-10s %-8s %-12s %-12s %-10s %-14s %-20s %n";
     private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "NAME", "TYPE", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
     private static String VEHICLE_SEP = "";
     static{
@@ -279,6 +287,11 @@ public class Menu {
             // Get user input
             option = getChoice();
 
+            if (option > 0 && option < addVehicleOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, addVehicleOptions.get(option));
+            }
+
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
                 case 1 -> registerNewVehicle("Car");
@@ -310,6 +323,11 @@ public class Menu {
             // Get user input
             option = getChoice();
 
+            if (option > 0 && option < editVehicleDataOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, editVehicleDataOptions.get(option));
+            }
+
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
                 case 1 -> menuEditVehicleName();
@@ -340,8 +358,7 @@ public class Menu {
             System.out.println(menu);
 
             // Get user input
-            String choice = scanner.nextLine();
-            option = Integer.parseInt(choice);
+            option = getChoice();
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
@@ -353,12 +370,11 @@ public class Menu {
                 case 6 -> topThreeHorsepowerGeneral();
                 case 7 -> topThreeExpensive();
                 case 8 -> topThreeCheapest();
-                case 9 -> System.out.println("11"); //Top Three Newest
+                case 9 -> topThreeNewest();
                 case 10 -> topThreeOldest();
-                case 11 -> System.out.println("13"); //Top Three Best
-                case 12 -> displayAverageMileage();
-                case 13 -> displayAveragePrice();
-                case 14 -> compareTwoVehicles();
+                case 11 -> displayAverageMileage();
+                case 12 -> displayAveragePrice();
+                case 13 -> compareTwoVehicles();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -631,109 +647,113 @@ public class Menu {
         System.out.printf("The count of planes is: %d %n", Data.getVehicleCountByType("Plane"));
     }
 
-
-    /*
-List top 3 Vehicles for a specific Vehicle (by mileage)
-List top 3 Vehicles for a specific Vehicle (by horsepower)
-List top 3 Vehicles in general (by mileage)
-List top 3 Vehicles in general (by horsepower)
-List top 3 most expensive Vehicles
-List top 3 cheapest Vehicles
-List top 3 newest Vehicles
-List top 3 oldest Vehicles
-List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
-Get average mileage of all Vehicles
-Get average price of all Vehicles
-Compare statistics of two Vehicles
-
-     */
-
     /**
      *All topThree functions work the similiarly. They get the top three given info in a list and
      *output all vehicles that the given info in the list
      */
 
-
-
-    public static void topThreeMileageGeneral(){
-        displayThree(INDEX_MILEAGE, true);
-
-    }
-
-    /**
-     * Gets the top three Horsepowers and outputs all necessary info on all of vehicles with those amounts.
-     * Won't order how it is printed
-     */
-    public static void topThreeHorsepowerGeneral() {
-        displayThree(INDEX_HORSEPOWER, true);
-    }
-
     /**
      *
-     * @param index What function is used for. Ex. Horsepower, Mileage, Manufacturing Year. Use the INDEX numbers
-     * @param top boolean, should function give the top three or bottom three. If looking for top three then true. If false then bottom
+     * @param topNSize: an int representing the top N you want from the data
+     * @param getTop: true if we want the top three from the sorted data, false if we want the bottom three
+     * @param infoMap: the map of the info type we are assessing
      */
-    private static void displayThree(int index, boolean top) {
+    private static void displayTopOrBottomN(int topNSize, boolean getTop, Map<Integer, Integer> infoMap) {
         displayHeader();
-        Map<Integer, Integer> existingMap = new HashMap<>();
-        List<Integer> firstThree=Data.getThree(index,top, existingMap);
 
-        for (Integer id : Data.getAllVehicleIDs()) {
-            String[] info = Data.getVehiclesInfo(id);
-            if(info==null){
-                System.out.println("There are no Vehicles added");
-                break;
-            }
-            if (firstThree.contains(Integer.parseInt(info[index]))) {
+        ArrayList<Integer> firstThreeIDs = Data.getTopOrBottomIDsFromIntMap(topNSize, getTop, infoMap);
+
+        for (int id : firstThreeIDs) {
+            displayFormattedInfo(id);
+        }
+    }
+
+    public static void topThreeMileageGeneral(){
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> mileagesMap = Data.getMileagesMap();
+
+            displayTopOrBottomN(3, true, mileagesMap);
+        }
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
+        }
+    }
+
+    /**
+     * Gets the top three horsepowers and outputs all necessary info on all the vehicles with those amounts.
+     */
+    public static void topThreeHorsepowerGeneral() {
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> horsepowersMap = Data.getHorsepowersMap();
+
+            displayTopOrBottomN(3, true, horsepowersMap);
+        }
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
+        }
+    }
+
+    /**
+     * Gets the top three prices and outputs all necessary info on all the vehicles with those amounts.
+     */
+    public static void topThreeExpensive(){
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Double> pricesMap = Data.getPricesMap();
+            displayHeader();
+
+            ArrayList<Integer> firstThreeIDs = Data.getTopOrBottomIDsFromDoubleMap(3, true, pricesMap);
+
+            for (int id : firstThreeIDs) {
                 displayFormattedInfo(id);
             }
         }
-    }
-
-    /**
-     * Same idea as the other topThree.
-     */
-    public static void topThreeExpensive(){
-        displayHeader();
-        ArrayList<Double> allPrices = new ArrayList<>();
-        for (Double value : Data.getPricesMap().values()) {
-            if (!allPrices.contains(value)) {
-                allPrices.add(value);
-            }
-        }
-        allPrices.sort(Collections.reverseOrder());
-        List<Double> firstThree = allPrices.subList(0, 3);
-
-        for (Integer ID : Data.getAllVehicleIDs()) {
-            String[] info = Data.getVehiclesInfo(ID);
-            if (firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
-                displayFormattedInfo(ID);
-            }
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
         }
     }
 
     public static void topThreeCheapest(){
-        displayHeader();
-        ArrayList<Double> allPrices = new ArrayList<>();
-        for (Double value : Data.getPricesMap().values()) {
-            if (!allPrices.contains(value)) {
-                allPrices.add(value);
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Double> pricesMap = Data.getPricesMap();
+            displayHeader();
+
+            ArrayList<Integer> firstThreeIDs = Data.getTopOrBottomIDsFromDoubleMap(3, false, pricesMap);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
             }
         }
-        Collections.sort(allPrices);
-        List<Double> firstThree = allPrices.subList(0, 3);
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
+        }
+    }
 
-        for (Integer ID : Data.getAllVehicleIDs()) {
-            String[] info = Data.getVehiclesInfo(ID);
-            if (!firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
-                displayFormattedInfo(ID);
-            }
+    public static void topThreeNewest() {
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> manufacturingYearsMap = Data.getManufacturingYearsMap();
+
+            displayTopOrBottomN(3, true, manufacturingYearsMap);
+        }
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
         }
     }
     public static void topThreeOldest() {
-        displayThree(INDEX_MANUFACTURING_YEAR, false);
-    }
+        // There must at least be three vehicles registered to use this function
+        if (Data.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> manufacturingYearsMap = Data.getManufacturingYearsMap();
 
+            displayTopOrBottomN(3, false, manufacturingYearsMap);
+        }
+        else {
+            System.out.println("Not enough vehicles registered to determine top 3!");
+        }
+    }
 
     /**
      * Displays the mean average mileage of all registered vehicles
