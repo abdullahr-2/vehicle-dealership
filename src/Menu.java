@@ -34,7 +34,7 @@ public class Menu {
         initialOptions.add("Add a new Vehicle");
         initialOptions.add("Edit Vehicle data");
         initialOptions.add("Delete a Vehicle");
-        initialOptions.add("Get vehicle information from currently registered vehicles");
+        initialOptions.add("Output vehicle information from currently registered vehicles");
 
         addVehicleOptions.add("Return to main menu");
         addVehicleOptions.add("Add a new Car");
