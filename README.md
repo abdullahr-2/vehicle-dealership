@@ -30,7 +30,9 @@ Future releases may include an interface that can include better user experience
 
 ## Authors and acknowledgment
 Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+
 Kian Natividad kian.natividad@ucalgary.ca TUT 03
+
 Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
 
 

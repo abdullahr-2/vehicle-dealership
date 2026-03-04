@@ -369,7 +369,7 @@ public class Menu {
             }
 
             if (option != 0) {
-                System.out.printf("%nPress Enter to continue... %n");
+                System.out.println("Press Enter to continue...");
                 scanner.nextLine();
             }
         }
@@ -637,21 +637,9 @@ public class Menu {
         System.out.printf("The count of planes is: %d %n", Data.getVehicleCountByType("Plane"));
     }
 
-
-    /*
-List top 3 Vehicles for a specific Vehicle (by mileage)
-List top 3 Vehicles for a specific Vehicle (by horsepower)
-List top 3 Vehicles in general (by mileage)
-List top 3 Vehicles in general (by horsepower)
-List top 3 most expensive Vehicles
-List top 3 cheapest Vehicles
-List top 3 newest Vehicles
-List top 3 oldest Vehicles
-List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
-Get average mileage of all Vehicles
-Get average price of all Vehicles
-Compare statistics of two Vehicles
-
+    /**
+     *All topThree functions work the similiarly. They get the top three given info in a list and
+     *output all vehicles that the given info in the list
      */
 
     /**
