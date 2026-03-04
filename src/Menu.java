@@ -873,6 +873,7 @@ public class Menu {
      * Displays/Compares the statistics of two vehicles chosen by the user
      */
     private static void compareTwoVehicles(){
+
         int vehicleOneId = getVehicleIDForCompare(1);
         int vehicleTwoId = getVehicleIDForCompare(2);
 

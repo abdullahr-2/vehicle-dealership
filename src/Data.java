@@ -442,7 +442,6 @@ public class Data {
             sum += quantity;
             count++;
         }
-
         return sum / count;
     }
 }
