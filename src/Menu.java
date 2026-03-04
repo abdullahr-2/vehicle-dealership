@@ -875,7 +875,7 @@ public class Menu {
      * Displays/Compares the statistics of two vehicles chosen by the user
      */
     private static void compareTwoVehicles(){
-        if (Data.getAllVehicleIDs().size() <= 1) {
+        if (Data.getAllVehicleIDs().size() > 1) {
             int vehicleOneId = getVehicleIDForCompare(1);
             int vehicleTwoId = getVehicleIDForCompare(2);
 
