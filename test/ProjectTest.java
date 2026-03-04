@@ -109,21 +109,23 @@ class ProjectTest {
     }
 
     @Test
-    void testAddTwoVehiclesTypesSameName() {
+    void testGetIDsFromNameSingleVehicle() {
         createExampleVehicle();
+        Data.addVehicle("Plane", "Yamaha", 42.67, 2000, 5000, 2041);
 
-        int expectedCount = 2;
-        Data.addVehicle("Plane", "Honda Accord", 42.67, 2000, 5000, 2041);
-        assertEquals(expectedCount, Data.getIDsFromName("Honda Accord").size(), "There should be two vehicles registered even if they have the same name");
+        int expectedID = 1;
+        assertEquals(expectedID, Data.getIDsFromName("Honda Accord").getFirst(), "There should be two vehicles registered even if they have the same name");
     }
 
     @Test
-    void testAddTwoCarsSameName() {
+    void testGetIDsFromMultipleSameNamed() {
         createExampleVehicle();
-
-        int expectedCount = 2;
         Data.addVehicle("Car", "Honda Accord", 42.67, 2000, 5000, 2041);
-        assertEquals(expectedCount, Data.getIDsFromName("Honda Accord").size(), "There should be two cars registered even if they have the same name");
+
+        ArrayList<Integer> expectedIDs = new ArrayList<>(2);
+        expectedIDs.add(1); expectedIDs.add(2);
+
+        assertEquals(expectedIDs, Data.getIDsFromName("Honda Accord"), "There should be two cars registered even if they have the same name");
     }
 
     @Test
