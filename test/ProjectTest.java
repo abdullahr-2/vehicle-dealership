@@ -20,7 +20,6 @@ class ProjectTest {
         Data.addVehicle("Car", "Jeep", 999.99, 5000, 2000, 1999);
     }
 
-
     // Reset data before each unit test
     @BeforeEach
     void reset() {
@@ -220,7 +219,7 @@ class ProjectTest {
     }
 
     @Test
-    void testGetAverageForOne() {
+    void testGetAverageWithOneVehicle() {
         // Price: 11999.99, Horsepower: 1200, Mileage: 42, Year: 2001
         createExampleVehicle();
 
@@ -237,13 +236,42 @@ class ProjectTest {
         assertEquals(expectedAverageMileage, calculatedAverageMileage, "Calculated average mileage not equal to expected");
     }
 
-//    @Test
-//    void testCompareTwoVehicles(){
-//        createExampleVehicle();
-//        createSecondExampleVehicle();
-//        createThirdExampleVehicle();
-//        Menu.compare();
-//    }
+    @Test
+    void testGetAverageWithMultipleVehicles() {
+        // Price: 11999.99, Horsepower: 1200, Mileage: 42, Year: 2001
+        createExampleVehicle();
+        Data.addVehicle("Motorcycle", "Dullahan", 1.99, 500, 2000, 1266);
+
+        double calculatedAveragePrice = Data.getAverage(new ArrayList<>(Data.getPricesMap().values()));
+        double expectedAveragePrice = (11999.99 + 1.99) / 2;
+
+        assertEquals(expectedAveragePrice, calculatedAveragePrice, "Calculated average price not equal to expected");
+
+        ArrayList<Double> mileagesList = new ArrayList<>();
+        for (int num : new ArrayList<>(Data.getMileagesMap().values())) {
+            mileagesList.add((double) num);
+        }
+        double calculatedAverageMileage = Data.getAverage(mileagesList);
+        double expectedAverageMileage = (double) (42 + 2000) / 2;
+
+        assertEquals(expectedAverageMileage, calculatedAverageMileage, "Calculated average mileage not equal to expected");
+    }
+
+    @Test
+    void testAverageAfterEditingVehicle() {
+        // Price: 11999.99, Horsepower: 1200, Mileage: 42, Year: 2001
+        createExampleVehicle();
+        Data.addVehicle("Motorcycle", "Dullahan", 1.99, 500, 2000, 1266);
+
+        // Example vehicle's vehicleID is the first added
+        int exampleVehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
+        Data.editVehiclePrice(exampleVehicleID, 1899.99);
+
+        double calculatedAveragePrice = Data.getAverage(new ArrayList<>(Data.getPricesMap().values()));
+        double expectedAveragePrice = (1899.99 + 1.99) / 2;
+
+        assertEquals(expectedAveragePrice, calculatedAveragePrice, "Calculated average price did not update after editing price");
+    }
 
     @Test
     void testTop3Mileage(){
@@ -280,14 +308,4 @@ class ProjectTest {
         createFourthExampleVehicle();
         Menu.topThreeOldest();
     }
-
-
-
-
-
-
-
-
-
-
 }
