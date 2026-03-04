@@ -237,13 +237,13 @@ class ProjectTest {
         assertEquals(expectedAverageMileage, calculatedAverageMileage, "Calculated average mileage not equal to expected");
     }
 
-    @Test
-    void testCompareTwoVehicles(){
-        createExampleVehicle();
-        createSecondExampleVehicle();
-        createThirdExampleVehicle();
-//        compare():
-    }
+//    @Test
+//    void testCompareTwoVehicles(){
+//        createExampleVehicle();
+//        createSecondExampleVehicle();
+//        createThirdExampleVehicle();
+//        Menu.compare();
+//    }
 
     @Test
     void testTop3Mileage(){
@@ -261,6 +261,24 @@ class ProjectTest {
         createThirdExampleVehicle();
         createFourthExampleVehicle();
         Menu.topThreeHorsepowerGeneral();
+    }
+
+    @Test
+    void testTop3Expensive(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+        Menu.topThreeExpensive();
+    }
+
+    @Test
+    void testTop3Oldest(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+        Menu.topThreeOldest();
     }
 
 

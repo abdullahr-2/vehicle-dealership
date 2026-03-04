@@ -663,7 +663,7 @@ public class Menu {
         for (Integer id : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(id);
             assert info != null;
-            if (!firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
+            if (firstThree.contains(Integer.parseInt(info[INDEX_HORSEPOWER]))) {
                 displayFormattedInfo(id);
             }
         }
@@ -672,7 +672,7 @@ public class Menu {
     /**
      * Same idea as the other topThree.
      */
-    private static void topThreeExpensive(){
+    public static void topThreeExpensive(){
         displayHeader();
         ArrayList<Double> allPrices = new ArrayList<>();
         for (Double value : Data.getPricesMap().values()) {
@@ -685,7 +685,7 @@ public class Menu {
 
         for (Integer ID : Data.getAllVehicleIDs()) {
             String[] info = Data.getVehiclesInfo(ID);
-            if (!firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
+            if (firstThree.contains(Double.parseDouble(info[INDEX_PRICE]))) {
                 displayFormattedInfo(ID);
             }
         }
