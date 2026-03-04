@@ -626,34 +626,28 @@ public class Menu {
     }
 
 
-    /*
-List top 3 Vehicles for a specific Vehicle (by mileage)
-List top 3 Vehicles for a specific Vehicle (by horsepower)
-List top 3 Vehicles in general (by mileage)
-List top 3 Vehicles in general (by horsepower)
-List top 3 most expensive Vehicles
-List top 3 cheapest Vehicles
-List top 3 newest Vehicles
-List top 3 oldest Vehicles
-List top 3 best Vehicles (based on Cost, mileage, type, and horsepower, manufacturing year)
-Get average mileage of all Vehicles
-Get average price of all Vehicles
-Compare statistics of two Vehicles
-
+    /**
+     *All topThree functions work the similiarly. They get the top three given info in a list and
+     *output all vehicles that the given info in the list
      */
+
+
 
     private static void topThreeMileageGeneral(){
         displayHeader();
         ArrayList <Integer> topThreeMileage = (ArrayList<Integer>) Data.getTopThree((ArrayList<Integer>) Data.getMileagesMap().values());
-
+        //Need to wrok on this, not working really.
         for(Integer id : Data.getAllVehicleIDs()){
-            if(topThreeMileage.contains(Data.getMileagesMap().get(id))) {
+            if(topThreeMileage.contains(Data.getMileagesMap().get(id))) { //compares a single mileage to the top there mileage. If it is included in the list it will print.
                     displayFormattedInfo(id);
-                //iterate through keys, and get milage. Maybe create a function for this. sort, and print highest three.
-                //Maybe do a new header for that.
             }
         }
     }
+
+    /**
+     * Gets the top three Horsepowers and outputs all necessary info on all of vehicles with those amounts.
+     * Won't order how it is printed
+     */
     private static void topThreeHorsepowerGeneral() {
         displayHeader();
 
@@ -674,8 +668,11 @@ Compare statistics of two Vehicles
             }
         }
     }
+
+    /**
+     * Same idea as the other topThree.
+     */
     private static void topThreeExpensive(){
-        //Same Idea but with costs included
         displayHeader();
         ArrayList<Double> allPrices = new ArrayList<>();
         for (Double value : Data.getPricesMap().values()) {
@@ -693,6 +690,7 @@ Compare statistics of two Vehicles
             }
         }
     }
+
     public static void topThreeCheapest(){
         displayHeader();
         ArrayList<Double> allPrices = new ArrayList<>();
@@ -724,17 +722,13 @@ Compare statistics of two Vehicles
             }
         }
     }
+    //A custom format to compare 2 vehicles in column format
     private static final String VEHICLE_FORMAT_CUSTOM = "%-20s %-2s %-12s %-2s %-12s %n";
     private static final String VEHICLE_HEADER_CUSTOM = String.format(VEHICLE_FORMAT_CUSTOM, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
-    static{
-        for (int i = 0; i < VEHICLE_HEADER_CUSTOM.length(); i++){
-            VEHICLE_SEP += "-";
-        }
-    }
 
-    public static void topThreeBest(String[] args){
-        // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
-    }
+//    public static void topThreeBest(String[] args){
+//        // A bit more complicated. Gonna have to create a Scale for each. get the cheapes, best, horse power, best milage, and newest.
+//    }
 
     /**
      * Displays the mean average mileage of all registered vehicles
@@ -767,6 +761,11 @@ Compare statistics of two Vehicles
         return Integer.parseInt(tempString);
 
     }
+
+    /**
+     * Compares two vehicles. First ask for an ID vehicle and then gets info of vehicles. Lastly it prints
+     * Info using VEHICLE_FORMAT_CUSTOM to output in a column format
+     */
     public static void compare(){
         int vehicleOneId=getID(1);
         int vehicleTwoId=getID(2);
@@ -786,7 +785,7 @@ Compare statistics of two Vehicles
 
 
     }
-
+//use later
     public static void displayCompare(){
 
     }
