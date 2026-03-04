@@ -274,15 +274,17 @@ class ProjectTest {
     }
 
     @Test
-    void testTop3Mileage(){
-    }
-
-    @Test
-    void testTop3HorsePower(){
-    }
-
-    @Test
     void testTop3Expensive(){
+    }
+
+    @Test
+    void testTop3Cheapest(){
+
+    }
+
+    @Test
+    void testTop3Newest(){
+
     }
 
     @Test
