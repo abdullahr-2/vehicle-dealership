@@ -5,11 +5,11 @@ import java.util.*;
 
 /**
  * March 4, 2025
- *
+ * <p>
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
- *
+ * <p>
  * Kian Natividad kian.natividad@ucalgary.ca TUT 03
- *
+ * <p>
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
@@ -51,7 +51,7 @@ class ProjectTest {
         createExampleVehicle();
 
         int expectedID = 1;
-        assertEquals(expectedID, new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst(), "Can't properly add a vehicle ID to the vehicleID's hashset");
+        assertEquals(expectedID, new ArrayList<>(Data.getAllVehicleIDs()).getFirst(), "Can't properly add a vehicle ID to the vehicleID's hashset");
     }
 
     @Test
@@ -59,7 +59,7 @@ class ProjectTest {
         createExampleVehicle();
 
         String expectedType = "Car";
-        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(expectedType, Data.getVehicleTypeFromID(vehicleID), "Can't properly add a vehicle type to the vehicleTypes's hashmap");
     }
 
@@ -68,7 +68,7 @@ class ProjectTest {
         createExampleVehicle();
 
         String expectedName = "Honda Accord";
-        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(expectedName, Data.getVehicleNameFromID(vehicleID), "Can't properly add a vehicle name to the vehicleName's hashmap");
     }
 
@@ -77,7 +77,7 @@ class ProjectTest {
         createExampleVehicle();
 
         double expectedPrice = 11999.99;
-        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(expectedPrice, Data.getVehiclePriceFromID(vehicleID), "Can't properly add a vehicle price to the vehiclePrice's hashmap");
     }
 
@@ -86,7 +86,7 @@ class ProjectTest {
         createExampleVehicle();
 
         int expectedHorsepower = 1200;
-        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(expectedHorsepower, Data.getVehicleHorsepowerFromID(vehicleID), "Can't properly add a vehicle horsepower to the vehicleHorsepower's hashmap");
     }
 
@@ -95,7 +95,7 @@ class ProjectTest {
         createExampleVehicle();
 
         int expectedMileage = 42;
-        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(expectedMileage, Data.getVehicleMileageFromID(vehicleID), "Can't properly add a vehicle mileage to the vehicleMileages's hashmap");
     }
 
@@ -104,7 +104,7 @@ class ProjectTest {
         createExampleVehicle();
 
         int expectedManufacturingYear = 2001;
-        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
         assertEquals(expectedManufacturingYear, Data.getVehicleManufacturingYearFromID(vehicleID), "Can't properly add a vehicle manufacturing year to the vehicleManufacturingYear's hashmap");
     }
 
@@ -131,7 +131,7 @@ class ProjectTest {
     @Test
     void testEditVehicleSingleInfo() {
         createExampleVehicle();
-        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
 
         Data.editVehicleName(vehicleID, "Honda Civic");
 
@@ -143,7 +143,7 @@ class ProjectTest {
     @Test
     void testEditVehicleMultipleInfo() {
         createExampleVehicle();
-        int vehicleID = new ArrayList<Integer>(Data.getAllVehicleIDs()).getFirst();
+        int vehicleID = new ArrayList<>(Data.getAllVehicleIDs()).getFirst();
 
         Data.editVehicleName(vehicleID, "Honda Odyssey");
         Data.editVehicleManufacturingYear(vehicleID, 1994);
@@ -170,7 +170,7 @@ class ProjectTest {
         createExampleVehicle();
 
         Data.addVehicle("Plane", "Belta Air T276", 72906.5863, 5000, 50000, 2192);
-        ArrayList<Integer> vehicleIDs = new ArrayList<Integer>(Data.getAllVehicleIDs());
+        ArrayList<Integer> vehicleIDs = new ArrayList<>(Data.getAllVehicleIDs());
 
         int hondaVehicleID = vehicleIDs.getFirst();
         int beltaVehicleID = vehicleIDs.get(1);
@@ -336,7 +336,7 @@ class ProjectTest {
 
         // Get the expected top 3 cheapest
         ArrayList<Double> expectedTop3Cheapest = new ArrayList<>();
-        expectedTop3Cheapest.add(999.99); expectedTop3Cheapest.add(1999.99);; expectedTop3Cheapest.add(11999.99);
+        expectedTop3Cheapest.add(999.99); expectedTop3Cheapest.add(1999.99); expectedTop3Cheapest.add(11999.99);
 
         // Compare expected with actual
         assertEquals(expectedTop3Cheapest, actualTop3Cheapest);
@@ -364,7 +364,7 @@ class ProjectTest {
 
         // Get the expected top 3 newest vehicles
         ArrayList<Integer> expectedTop3Newest = new ArrayList<>();
-        expectedTop3Newest.add(2010); expectedTop3Newest.add(2005);; expectedTop3Newest.add(2001);
+        expectedTop3Newest.add(2010); expectedTop3Newest.add(2005); expectedTop3Newest.add(2001);
 
         // Compare expected with actual
         assertEquals(expectedTop3Newest, actualTop3Newest);
