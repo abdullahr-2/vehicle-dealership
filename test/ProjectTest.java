@@ -287,19 +287,54 @@ class ProjectTest {
 
     @Test
     void testTop3Expensive(){
+        // Create vehicles
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
+
+        // Add all vehicle IDs & Prices to pricesMap
+        Map<Integer, Double> pricesMap = new HashMap<>();
+        for (int ID : Data.getAllVehicleIDs()) {
+            pricesMap.put(ID, Data.getPricesMap().get(ID));
+        }
+
+        // Get the top 3 most expensive
+        ArrayList<Integer> actualTop3ExpensiveIDs = Data.getTopOrBottomIDsFromDoubleMap(3, true, pricesMap);
+        ArrayList<Double> actualTop3Expensive = new ArrayList<>();
+        for (int ID : actualTop3ExpensiveIDs) {
+            actualTop3Expensive.add(Data.getVehiclePriceFromID(ID));
+        }
+
+        // Get the expected top 3 most expensive
+        ArrayList<Double> expectedTop3Expensive = new ArrayList<>();
+        expectedTop3Expensive.add(199999.99); expectedTop3Expensive.add(11999.99); expectedTop3Expensive.add(1999.99);
+
+        // Compare expected with actual
+        assertEquals(expectedTop3Expensive, actualTop3Expensive);
     }
 
     @Test
     void testTop3Cheapest(){
-
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
     }
-
     @Test
     void testTop3Newest(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
 
     }
 
     @Test
     void testTop3Oldest(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        createFourthExampleVehicle();
     }
 }

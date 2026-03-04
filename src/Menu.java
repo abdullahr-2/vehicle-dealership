@@ -743,6 +743,7 @@ public class Menu {
             System.out.println("Not enough vehicles registered to determine top 3!");
         }
     }
+
     public static void topThreeOldest() {
         // There must at least be three vehicles registered to use this function
         if (Data.getAllVehicleIDs().size() >= 3) {
