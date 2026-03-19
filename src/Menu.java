@@ -4,7 +4,7 @@ import java.util.*;
  * CPSC 233 Project Menu file.
  * <p>
  * This file displays the menu to the terminal, allows user input to store data and retrieve data.
- * This data is stored and retrieved from Data.java, Menu.java simply does the display.
+ * This data is stored and retrieved from Vehicle.java, Menu.java simply does the display.
  * <p>
  * March 4, 2025
  * <p>
@@ -219,14 +219,14 @@ public class Menu {
     }
 
     /**
-     * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Data.java
+     * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Vehicle.java
      *
      * @param id An inputted int representing a vehicle's registered ID
      * @param name An inputted String which is the vehicle's registered name
-     * @return True if there exists a vehicle with the inputted name and ID in Data.java, false otherwise
+     * @return True if there exists a vehicle with the inputted name and ID in Vehicle.java, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
-        ArrayList<Integer> registeredIDs = Data.getIDsFromName(name);
+        ArrayList<Integer> registeredIDs = Vehicle.getIDsFromName(name);
         for (Integer registeredID : registeredIDs) {
             if (registeredID == id) {
                 return true;
@@ -398,7 +398,7 @@ public class Menu {
     }
 
     /**
-     * Allows a user to register a new vehicle (add its info to Data.java) from the menu
+     * Allows a user to register a new vehicle (add its info to Vehicle.java) from the menu
      *
      * @param vehicleType A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
@@ -408,10 +408,10 @@ public class Menu {
         int mileage = getMileageInput(false);
         int manufacturingYear = getManufacturingYearInput(false);
         double price = getPriceInput(false);
-        Data.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
+        Vehicle.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
 
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
-        int vehicleID = Data.getIDsFromName(name).getLast();
+        int vehicleID = Vehicle.getIDsFromName(name).getLast();
 
         System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
     }
@@ -424,7 +424,7 @@ public class Menu {
         String name = getNameInput(false);
         int id = getVehicleIDInput();
         if (checkRegisteredVehicle(id, name)) {
-            Data.deleteVehicle(id);
+            Vehicle.deleteVehicle(id);
             System.out.printf("%nDeleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
         }
         else {
@@ -439,9 +439,9 @@ public class Menu {
     private static void menuEditVehicleName() {
         System.out.println("Editing vehicle name");
         int id = getVehicleIDInput();
-        if (Data.getAllVehicleIDs().contains(id)) {
+        if (Vehicle.getAllVehicleIDs().contains(id)) {
             String newName = getNameInput(true);
-            Data.editVehicleName(id, newName);
+            Vehicle.editVehicleName(id, newName);
             System.out.printf("%nThe vehicle's new name is now %s! %n", newName);
         }
         else {
@@ -456,9 +456,9 @@ public class Menu {
     private static void menuEditVehiclePrice() {
         System.out.println("Editing vehicle price");
         int id = getVehicleIDInput();
-        if (Data.getAllVehicleIDs().contains(id)) {
+        if (Vehicle.getAllVehicleIDs().contains(id)) {
             double newPrice = getPriceInput(true);
-            Data.editVehiclePrice(id, newPrice);
+            Vehicle.editVehiclePrice(id, newPrice);
             System.out.printf("%nThe vehicle's new price is now %.2f! %n", newPrice);
         }
         else {
@@ -473,9 +473,9 @@ public class Menu {
     private static void menuEditVehicleHorsepower() {
         System.out.println("Editing vehicle horsepower");
         int id = getVehicleIDInput();
-        if (Data.getAllVehicleIDs().contains(id)) {
+        if (Vehicle.getAllVehicleIDs().contains(id)) {
             int newHorsepower = getHorsepowerInput(true);
-            Data.editVehicleHorsepower(id, newHorsepower);
+            Vehicle.editVehicleHorsepower(id, newHorsepower);
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newHorsepower);
         }
         else {
@@ -490,9 +490,9 @@ public class Menu {
     private static void menuEditVehicleMileage() {
         System.out.println("Editing vehicle mileage");
         int id = getVehicleIDInput();
-        if (Data.getAllVehicleIDs().contains(id)) {
+        if (Vehicle.getAllVehicleIDs().contains(id)) {
             int newMileage = getMileageInput(true);
-            Data.editVehicleMileage(id, newMileage);
+            Vehicle.editVehicleMileage(id, newMileage);
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newMileage);
         }
         else {
@@ -507,9 +507,9 @@ public class Menu {
     private static void menuEditVehicleManufacturingYear() {
         System.out.println("Editing vehicle manufacturing year");
         int id = getVehicleIDInput();
-        if (Data.getAllVehicleIDs().contains(id)) {
+        if (Vehicle.getAllVehicleIDs().contains(id)) {
             int newManufacturingYear = getManufacturingYearInput(true);
-            Data.editVehicleManufacturingYear(id, newManufacturingYear);
+            Vehicle.editVehicleManufacturingYear(id, newManufacturingYear);
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newManufacturingYear);
         }
         else {
@@ -616,7 +616,7 @@ public class Menu {
      * @param vehicleID the ID of the vehicle whose information will be displayed
      */
     private static void displayFormattedInfo(int vehicleID) {
-        String[] info = Data.getVehiclesInfo(vehicleID);
+        String[] info = Vehicle.getVehiclesInfo(vehicleID);
         System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_TYPE], info[INDEX_NAME], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
     }
 
@@ -661,7 +661,7 @@ public class Menu {
     private static void displayAllVehicleInfo(){
         displayHeader();
 
-        for(Integer id: Data.getAllVehicleIDs()){
+        for(Integer id: Vehicle.getAllVehicleIDs()){
             displayFormattedInfo(id);
         }
     }
@@ -674,11 +674,11 @@ public class Menu {
         String neededType = getTypeInput();
 
         // First check if the vehicle type is even registered
-        if (Data.getTypesMap().containsValue(neededType)) {
+        if (Vehicle.getTypesMap().containsValue(neededType)) {
             displayHeader();
 
-            for (Integer id : Data.getTypesMap().keySet()) {
-                if (Data.getTypesMap().get(id).equals(neededType)) {
+            for (Integer id : Vehicle.getTypesMap().keySet()) {
+                if (Vehicle.getTypesMap().get(id).equals(neededType)) {
                     displayFormattedInfo(id);
                 }
             }
@@ -692,11 +692,11 @@ public class Menu {
      * Displays the count of all registered vehicles and the count for each type of vehicle
      */
     private static void displayVehicleCount() {
-        System.out.printf("The count of all vehicles is: %d %n", Data.getGeneralVehicleCount());
-        System.out.printf("The count of cars is: %d %n", Data.getVehicleCountByType("Car"));
-        System.out.printf("The count of motorcycles is: %d %n", Data.getVehicleCountByType("Motorcycle"));
-        System.out.printf("The count of trucks is: %d %n", Data.getVehicleCountByType("Truck"));
-        System.out.printf("The count of planes is: %d %n", Data.getVehicleCountByType("Plane"));
+        System.out.printf("The count of all vehicles is: %d %n", Vehicle.getGeneralVehicleCount());
+        System.out.printf("The count of cars is: %d %n", Vehicle.getVehicleCountByType("Car"));
+        System.out.printf("The count of motorcycles is: %d %n", Vehicle.getVehicleCountByType("Motorcycle"));
+        System.out.printf("The count of trucks is: %d %n", Vehicle.getVehicleCountByType("Truck"));
+        System.out.printf("The count of planes is: %d %n", Vehicle.getVehicleCountByType("Plane"));
     }
 
 
@@ -713,7 +713,7 @@ public class Menu {
     private static void displayTopOrBottomN(int topNSize, boolean getTop, Map<Integer, Integer> infoMap) {
         displayHeader();
 
-        ArrayList<Integer> firstThreeIDs = Data.getTopOrBottomIDsFromIntMap(topNSize, getTop, infoMap);
+        ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromIntMap(topNSize, getTop, infoMap);
 
         for (int id : firstThreeIDs) {
             displayFormattedInfo(id);
@@ -725,8 +725,8 @@ public class Menu {
      */
     private static void topThreeMileageGeneral(){
         // There must at least be three vehicles registered to use this function
-        if (Data.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> mileagesMap = Data.getMileagesMap();
+        if (Vehicle.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> mileagesMap = Vehicle.getMileagesMap();
 
             displayTopOrBottomN(3, true, mileagesMap);
         }
@@ -740,8 +740,8 @@ public class Menu {
      */
     private static void topThreeHorsepowerGeneral() {
         // There must at least be three vehicles registered to use this function
-        if (Data.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> horsepowersMap = Data.getHorsepowersMap();
+        if (Vehicle.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> horsepowersMap = Vehicle.getHorsepowersMap();
 
             displayTopOrBottomN(3, true, horsepowersMap);
         }
@@ -755,11 +755,11 @@ public class Menu {
      */
     private static void topThreeExpensive(){
         // There must at least be three vehicles registered to use this function
-        if (Data.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Double> pricesMap = Data.getPricesMap();
+        if (Vehicle.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Double> pricesMap = Vehicle.getPricesMap();
             displayHeader();
 
-            ArrayList<Integer> firstThreeIDs = Data.getTopOrBottomIDsFromDoubleMap(3, true, pricesMap);
+            ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromDoubleMap(3, true, pricesMap);
 
             for (int id : firstThreeIDs) {
                 displayFormattedInfo(id);
@@ -775,11 +775,11 @@ public class Menu {
      */
     private static void topThreeCheapest(){
         // There must at least be three vehicles registered to use this function
-        if (Data.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Double> pricesMap = Data.getPricesMap();
+        if (Vehicle.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Double> pricesMap = Vehicle.getPricesMap();
             displayHeader();
 
-            ArrayList<Integer> firstThreeIDs = Data.getTopOrBottomIDsFromDoubleMap(3, false, pricesMap);
+            ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromDoubleMap(3, false, pricesMap);
 
             for (int id : firstThreeIDs) {
                 displayFormattedInfo(id);
@@ -795,8 +795,8 @@ public class Menu {
      */
     private static void topThreeNewest() {
         // There must at least be three vehicles registered to use this function
-        if (Data.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> manufacturingYearsMap = Data.getManufacturingYearsMap();
+        if (Vehicle.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> manufacturingYearsMap = Vehicle.getManufacturingYearsMap();
 
             displayTopOrBottomN(3, true, manufacturingYearsMap);
         }
@@ -810,8 +810,8 @@ public class Menu {
      */
     private static void topThreeOldest() {
         // There must at least be three vehicles registered to use this function
-        if (Data.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> manufacturingYearsMap = Data.getManufacturingYearsMap();
+        if (Vehicle.getAllVehicleIDs().size() >= 3) {
+            Map<Integer, Integer> manufacturingYearsMap = Vehicle.getManufacturingYearsMap();
 
             displayTopOrBottomN(3, false, manufacturingYearsMap);
         }
@@ -824,13 +824,13 @@ public class Menu {
      * Displays the mean average mileage of all registered vehicles
      */
     private static void displayAverageMileage(){
-        ArrayList<Integer> intMileagesList = new ArrayList<>(Data.getMileagesMap().values());
+        ArrayList<Integer> intMileagesList = new ArrayList<>(Vehicle.getMileagesMap().values());
         ArrayList<Double> doubleMileagesList = new ArrayList<>();
         for (int num : intMileagesList) {
             doubleMileagesList.add((double) num);
         }
 
-        double averageMileage = Data.getAverage(doubleMileagesList);
+        double averageMileage = Vehicle.getAverage(doubleMileagesList);
         System.out.printf("%nThe average mileage is: %f %n", averageMileage);
     }
 
@@ -838,8 +838,8 @@ public class Menu {
      * Displays the mean average price of all registered vehicles
      */
     private static void displayAveragePrice(){
-        ArrayList<Double> pricesList = new ArrayList<>(Data.getPricesMap().values());
-        double averagePrice = Data.getAverage(pricesList);
+        ArrayList<Double> pricesList = new ArrayList<>(Vehicle.getPricesMap().values());
+        double averagePrice = Vehicle.getAverage(pricesList);
 
         String formattedPrice = String.format("%.2f", averagePrice);
         System.out.printf("%nThe average price is: %s %n", formattedPrice);
@@ -875,12 +875,12 @@ public class Menu {
      * Displays/Compares the statistics of two vehicles chosen by the user
      */
     private static void compareTwoVehicles(){
-        if (Data.getAllVehicleIDs().size() > 1) {
+        if (Vehicle.getAllVehicleIDs().size() > 1) {
             int vehicleOneId = getVehicleIDForCompare(1);
             int vehicleTwoId = getVehicleIDForCompare(2);
 
-            String[] vehicleOneInfo = Data.getVehiclesInfo(vehicleOneId);
-            String[] vehicleTwoInfo = Data.getVehiclesInfo(vehicleTwoId);
+            String[] vehicleOneInfo = Vehicle.getVehiclesInfo(vehicleOneId);
+            String[] vehicleTwoInfo = Vehicle.getVehiclesInfo(vehicleTwoId);
             System.out.println();
             System.out.println();
             System.out.println(VEHICLE_HEADER_COMPARE);
@@ -892,17 +892,17 @@ public class Menu {
             System.out.println(VEHICLE_SEP_COMPARE);
             System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], " ", vehicleTwoInfo[INDEX_NAME]);
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], printEqualitySymbol(Data.getVehicleMileageFromID(vehicleOneId), Data.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], printEqualitySymbol(Vehicle.getVehicleMileageFromID(vehicleOneId), Vehicle.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], printEqualitySymbol(Data.getVehicleHorsepowerFromID(vehicleOneId), Data.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], printEqualitySymbol(Vehicle.getVehicleHorsepowerFromID(vehicleOneId), Vehicle.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], printEqualitySymbol(Data.getVehicleManufacturingYearFromID(vehicleOneId), Data.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], printEqualitySymbol(Vehicle.getVehicleManufacturingYearFromID(vehicleOneId), Vehicle.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], printEqualitySymbol(Data.getVehiclePriceFromID(vehicleOneId), Data.getVehiclePriceFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_PRICE]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], printEqualitySymbol(Vehicle.getVehiclePriceFromID(vehicleOneId), Vehicle.getVehiclePriceFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_PRICE]);
             System.out.println(VEHICLE_SEP_COMPARE);
         }
         else {
-            System.out.printf("%nNot enough vehicles registered to compare! Only %d vehicles registered currently %n", Data.getAllVehicleIDs().size());
+            System.out.printf("%nNot enough vehicles registered to compare! Only %d vehicles registered currently %n", Vehicle.getAllVehicleIDs().size());
         }
     }
 }
