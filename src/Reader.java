@@ -1,10 +1,7 @@
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 
 public class Reader {
-    public Vehicle readFile(File file) {
+    public static void readFile(File file) {
         String line="";
         String delimiter =",";
         try (BufferedReader br = new BufferedReader(new FileReader(file))){
@@ -19,25 +16,43 @@ public class Reader {
                     int id=Integer.parseInt(values[0]);
                     String type=values[1];
                     String name=values[2];
-                    String price=values[3];
-                    String horsePower=values[4];
-                    String mileage=values[5];
-                    String year=values[6];
-                    String info=values[7];
-                    
+                    double price= Double.parseDouble(values[3]);
+                    int horsePower= Integer.parseInt(values[4]);
+                    int mileage= Integer.parseInt(values[5]);
+                    int year= Integer.parseInt(values[6]);
+//                    String info=values[7];
+                    Vehicle.addVehicle(type, name, price, horsePower, mileage, year);
                     // Switch case for what the entity could be. it is the third value which determines what the entity is
-                    switch (values[1]) {
-                        case "CAR"-> System.out.println("Car");
-                        case "TRUCK"-> System.out.println("Truck");
-                        case "VEHICLE" -> System.out.println("Vehicle");
+//                    switch (type) {
+//                        case "CAR"-> System.out.println("Car");
+//                        case "TRUCK"-> System.out.println("Truck");
+//                        case "VEHICLE" -> System.out.println("Vehicle");
                 }
-            }
-            return new Vehicle();
-        } catch (IOException e) {
-            e.printStackTrace();
+            } catch (IOException ex) {
+            throw new RuntimeException(ex);
         }
-        return null;
+
+
+
     }
+
+    public static void saveFile(File file) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
+            for(Integer id: Vehicle.getAllVehicleIDs()){
+                String delimiter =",";
+                bw.write(id+delimiter);
+                String[] allInfo = Vehicle.getVehiclesInfo(id);
+                for(String info: allInfo){
+                    bw.write(info+delimiter);
+                }
+                bw.newLine();
+            }
+        }
+        catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
 
 
 }

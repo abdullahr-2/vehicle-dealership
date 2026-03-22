@@ -1,6 +1,8 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.File;
 import java.util.*;
 
 /**
@@ -387,4 +389,26 @@ class ProjectTest {
         // Compare expected with actual
         assertEquals(expectedTop3Oldest, actualTop3Oldest);
     }
+
+    @Test
+    void testSaveFile(){
+        createExampleVehicle();
+        createSecondExampleVehicle();
+        createThirdExampleVehicle();
+        File myFile = new File("save.txt");
+        Reader.saveFile(myFile);
+    }
+
+    @Test
+    void testReadFile(){
+        File myFile = new File("save.txt");
+        Reader.readFile(myFile);
+        Set<Integer> IDS=Vehicle.getAllVehicleIDs();
+        for (int ID : IDS) {
+            String[] all = Vehicle.getVehiclesInfo(ID);
+            System.out.println(Arrays.toString(all));
+
+        }
+    }
+
 }
