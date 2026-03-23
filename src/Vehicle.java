@@ -33,10 +33,10 @@ public final class Vehicle {
 
     private final String type;
     private String name;
-    private final double price;
-    private final int horsepower;
-    private final int mileage;
-    private final int manufacturingYear;
+    private double price;
+    private int horsepower;
+    private int mileage;
+    private int manufacturingYear;
 
     public Vehicle(String type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
         this.type = type;
@@ -237,8 +237,8 @@ public final class Vehicle {
      * @param vehicleID The vehicleID int of the vehicle being edited
      * @param replacedPrice The price double replacing the old price
      */
-    public static void editVehiclePrice(int vehicleID, double replacedPrice) {
-        vehiclePrices.replace(vehicleID, replacedPrice);
+    public void editVehiclePrice(int vehicleID, double replacedPrice) {
+        price=replacedPrice;
     }
 
     /**
@@ -247,8 +247,8 @@ public final class Vehicle {
      * @param vehicleID The vehicleID int of the vehicle being edited
      * @param replacedHorsepower The horsepower int replacing the old horsepower
      */
-    public static void editVehicleHorsepower(int vehicleID, int replacedHorsepower) {
-        vehicleHorsepowers.replace(vehicleID, replacedHorsepower);
+    public void editVehicleHorsepower(int vehicleID, int replacedHorsepower) {
+        horsepower=replacedHorsepower;
     }
 
     /**
@@ -257,8 +257,8 @@ public final class Vehicle {
      * @param vehicleID The vehicleID int of the vehicle being edited
      * @param replacedMileage The mileage int replacing the old mileage
      */
-    public static void editVehicleMileage(int vehicleID, int replacedMileage) {
-        vehicleMileages.replace(vehicleID, replacedMileage);
+    public void editVehicleMileage(int vehicleID, int replacedMileage) {
+        mileage=replacedMileage;
     }
 
     /**
@@ -267,8 +267,8 @@ public final class Vehicle {
      * @param vehicleID The vehicleID int of the vehicle being edited
      * @param replacedManufacturingYear The manufacturing year int replacing the old manufacturing year
      */
-    public static void editVehicleManufacturingYear(int vehicleID, int replacedManufacturingYear) {
-        vehicleManufacturingYears.replace(vehicleID, replacedManufacturingYear);
+    public void editVehicleManufacturingYear(int vehicleID, int replacedManufacturingYear) {
+        manufacturingYear=replacedManufacturingYear;
     }
 
     /**
