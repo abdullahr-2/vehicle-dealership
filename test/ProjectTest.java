@@ -154,7 +154,7 @@ class ProjectTest {
 
         int vehicleID = new ArrayList<>(Vehicle.getAllVehicleIDs()).getFirst();
         Vehicle.deleteVehicle(vehicleID);
-        assertTrue(Vehicle.getNamesMap().isEmpty(), "Can't properly remove a vehicle");
+        assertTrue(Vehicle.getName().isEmpty(), "Can't properly remove a vehicle");
     }
 
     @Test
