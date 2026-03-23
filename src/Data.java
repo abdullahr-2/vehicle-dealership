@@ -1,7 +1,7 @@
 import java.util.*;
 
-public class Data<E> extends AbstractSet<E> {
-    private static final List<E> list = new ArrayList<>();
+public class Data<E> extends HashSet<E> {
+    private final List<E> list = new ArrayList<>();
 
     @Override
     public Iterator<E> iterator() {
@@ -30,17 +30,17 @@ public class Data<E> extends AbstractSet<E> {
      * @param infoValuesList The array list of integers the functions is returning the top or bottom values of
      * @return The sorted integer array list of top or bottom values
      */
-    public static ArrayList<Integer> getTopOrBottomFromIntList(int listSize, boolean getTop, ArrayList<Integer> infoValuesList){
+    public ArrayList<Integer> getTopOrBottomFromIntList(int listSize, boolean getTop, ArrayList<Integer> infoValuesList){
 
         // Sort on whether top or bottom is requested
-        if (getTop) { list.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
-        else { Collections.sort(list); } // Sorts into ascending order (lowest values first)
+        if (getTop) { infoValuesList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(infoValuesList); } // Sorts into ascending order (lowest values first)
 
         ArrayList<Integer> sortedSublist = new ArrayList<>();
-        int returnSize = Math.min(listSize, list.size()); // In case the number of values in the copied list is less than the listSize parameter
+        int returnSize = Math.min(listSize, infoValuesList.size()); // In case the number of values in the copied list is less than the listSize parameter
 
         for (int i = 0; i < returnSize; i++ ) {
-            sortedSublist.add(list.get(i));
+            sortedSublist.add(infoValuesList.get(i));
         }
 
         return sortedSublist;

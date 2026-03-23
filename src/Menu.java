@@ -408,6 +408,7 @@ public class Menu {
         int mileage = getMileageInput(false);
         int manufacturingYear = getManufacturingYearInput(false);
         double price = getPriceInput(false);
+        Class<?> vehicleTypeClass= vehicleType.getClass();
         Vehicle.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
 
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
