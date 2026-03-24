@@ -454,7 +454,7 @@ public class Menu {
         String name = getNameInput(false);
         int id = getVehicleIDInput();
         if (checkRegisteredVehicle(id, name)) {
-            Vehicle.deleteVehicle(id);
+            manager.deleteVehicle(id);
             System.out.printf("%nDeleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
         }
         else {
