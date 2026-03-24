@@ -42,6 +42,14 @@ public class VehicleManager {
     }
 
     /**
+     * Getter for the list of all registered vehicles
+     * @return the ArrayList of registered vehicles
+     */
+    public ArrayList<Vehicle> getVehiclesList() {
+        return registeredVehicles;
+    }
+
+    /**
      * Returns the count of vehicles registered
      *
      * @return The size of the Vehicle ArrayList

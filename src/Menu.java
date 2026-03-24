@@ -276,7 +276,7 @@ public class Menu {
      * @return True if there exists a vehicle with the inputted name and ID in Vehicle.java, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
-        for (Vehicle registeredVehicle : manager) {
+        for (Vehicle registeredVehicle : manager.getVehiclesList()) {
             if (registeredVehicle.getVehicleID() == id && registeredVehicle.getName().equals(name)) { return true; }
         }
 
@@ -757,7 +757,7 @@ public class Menu {
     private static void displayAllVehicleInfo(){
         displayHeader();
 
-        for(Vehicle vehicle : manager){
+        for(Vehicle vehicle : manager.getVehiclesList()){
             int id = vehicle.getVehicleID();
             displayFormattedInfo(id);
         }
@@ -774,7 +774,7 @@ public class Menu {
 
             boolean found = false;
 
-            for (Vehicle vehicle : manager) {
+            for (Vehicle vehicle : manager.getVehiclesList()) {
                 if (vehicle.getType() == neededType) {
                     displayFormattedInfo(vehicle.getVehicleID());
                     found = true;
@@ -845,6 +845,10 @@ public class Menu {
             displayHeader();
 
             ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomHorsepower(3, true);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
+            }
         }
         else {
             System.out.println("Not enough vehicles registered to determine top 3 horsepowers!");
