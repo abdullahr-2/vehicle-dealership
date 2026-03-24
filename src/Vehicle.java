@@ -58,6 +58,16 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     public void setManufacturingYear(int year) { this.manufacturingYear = year; }
 
     /**
+     * Resets the vehicle ID counter back to its initial value.
+     * <p>
+     * This ensures that newly created vehicles will start agaim from ID 1.
+     * Intended for testing or full system resets.
+     */
+    public static void resetCounter() {
+        counter = 0;
+    }
+
+    /**
      * Compare the vehicleID of the current to a different vehicleID
      * <p>
      * Overrides the compareTo method of the Comparable class

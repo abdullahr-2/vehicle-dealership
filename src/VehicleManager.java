@@ -73,6 +73,15 @@ public class VehicleManager {
         return count;
     }
 
+    /**
+     * Clears all stored vehicle and data related to them.
+     * Resets the whole system.
+     */
+    public void resetData() {
+        registeredVehicles.clear();
+        Vehicle.resetCounter();
+    }
+
     // EDIT METHODS
 
     public void editVehicleName(Vehicle vehicle, String newName) {

@@ -36,7 +36,7 @@ class ProjectTest {
     // Reset data before each unit test
     @BeforeEach
     void reset() {
-        Vehicle.resetData();
+        manager.resetData();
     }
 
     //----------Testing Vehicle.java----------
