@@ -1,3 +1,5 @@
+import enums.VehicleType;
+
 import java.util.ArrayList;
 
 public class VehicleManager extends ArrayList<Vehicle> {
@@ -52,10 +54,10 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @param targetType The vehicle type which we are getting the count of
      * @return The count of the specified type
      */
-    public int getVehicleCountByType(String targetType) {
+    public int getVehicleCountByType(VehicleType targetType) {
         int count = 0;
         for (Vehicle vehicle : this) {
-            if (vehicle.getType().equals(targetType)) { count++; }
+            if (vehicle.getType() == targetType) { count++; }
         }
 
         return count;

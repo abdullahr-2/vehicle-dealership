@@ -730,11 +730,11 @@ public class Menu {
      * Displays the count of all registered vehicles and the count for each type of vehicle
      */
     private static void displayVehicleCount() {
-        System.out.printf("The count of all vehicles is: %d %n", Vehicle.getGeneralVehicleCount());
-        System.out.printf("The count of cars is: %d %n", Vehicle.getVehicleCountByType("Car"));
-        System.out.printf("The count of motorcycles is: %d %n", Vehicle.getVehicleCountByType("Motorcycle"));
-        System.out.printf("The count of trucks is: %d %n", Vehicle.getVehicleCountByType("Truck"));
-        System.out.printf("The count of planes is: %d %n", Vehicle.getVehicleCountByType("Plane"));
+        System.out.printf("The count of all vehicles is: %d %n", manager.getVehicleCount());
+        System.out.printf("The count of cars is: %d %n", manager.getVehicleCountByType(VehicleType.CAR));
+        System.out.printf("The count of motorcycles is: %d %n", manager.getVehicleCountByType(VehicleType.MOTORCYCLE));
+        System.out.printf("The count of trucks is: %d %n", manager.getVehicleCountByType(VehicleType.TRUCK));
+        System.out.printf("The count of planes is: %d %n", manager.getVehicleCountByType(VehicleType.PLANE));
     }
 
 
