@@ -55,7 +55,7 @@ public class Menu {
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
         outputDataOptions.add("Display count of Vehicles");
-        outputDataOptions.add("List Top 3 Vehicles by mileage");
+        outputDataOptions.add("List Bottom 3 Vehicles by mileage");
         outputDataOptions.add("List Top 3 Vehicles by horsepower");
         outputDataOptions.add("List Top 3 most expensive Vehicles");
         outputDataOptions.add("List Top 3 cheapest Vehicles");
@@ -425,7 +425,7 @@ public class Menu {
                 case 2 -> displayAllVehicleInfo();
                 case 3 -> displayAllVehicleInfoSpecificType();
                 case 4 -> displayVehicleCount();
-                case 5 -> topThreeMileageGeneral();
+                case 5 -> bottomThreeMileage();
                 case 6 -> topThreeHorsepower();
                 case 7 -> topThreeExpensive();
                 case 8 -> topThreeCheapest();
@@ -824,15 +824,19 @@ public class Menu {
     /**
      * Gets the top three highest mileages registered and outputs all necessary info on all the vehicles with those amounts.
      */
-    private static void topThreeMileageGeneral(){
+    private static void bottomThreeMileage(){
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> mileagesMap = Vehicle.getMileagesMap();
+        if (manager.getVehicleCount() >= 3) {
+            displayHeader();
 
-            displayTopOrBottomN(3, true, mileagesMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomMileage(3, true);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
+            }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 mileages!");
         }
     }
 
