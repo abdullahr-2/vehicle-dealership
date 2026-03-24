@@ -867,13 +867,7 @@ public class Menu {
      * Displays the mean average mileage of all registered vehicles
      */
     private static void displayAverageMileage(){
-        ArrayList<Integer> intMileagesList = new ArrayList<>(Vehicle.getMileagesMap().values());
-        ArrayList<Double> doubleMileagesList = new ArrayList<>();
-        for (int num : intMileagesList) {
-            doubleMileagesList.add((double) num);
-        }
-
-        double averageMileage = Vehicle.getAverage(doubleMileagesList);
+        double averageMileage = manager.getAverageMileage();
         System.out.printf("%nThe average mileage is: %f %n", averageMileage);
     }
 
@@ -881,8 +875,7 @@ public class Menu {
      * Displays the mean average price of all registered vehicles
      */
     private static void displayAveragePrice(){
-        ArrayList<Double> pricesList = new ArrayList<>(Vehicle.getPricesMap().values());
-        double averagePrice = Vehicle.getAverage(pricesList);
+        double averagePrice = manager.getAveragePrice();
 
         String formattedPrice = String.format("%.2f", averagePrice);
         System.out.printf("%nThe average price is: %s %n", formattedPrice);
