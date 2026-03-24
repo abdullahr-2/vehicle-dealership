@@ -39,7 +39,7 @@ public class Plane extends Vehicle{
      * @param wingspan The new wingspan of the plane being edited
      */
     public void setWingspan(int wingspan) {
-        Plane.wingspan = wingspan;
+        this.wingspan = wingspan;
     }
 
     /**
@@ -57,7 +57,7 @@ public class Plane extends Vehicle{
      * @param cruisingAltitude The new cruising altitude of the plane being edited
      */
     public void setCruisingAltitude(int cruisingAltitude) {
-        Plane.cruisingAltitude = cruisingAltitude;
+        this.cruisingAltitude = cruisingAltitude;
     }
 
     /**
@@ -75,7 +75,7 @@ public class Plane extends Vehicle{
      * @param numberOfEngines The new number of engines of the plane being edited
      */
     public void setNumberOfEngines(int numberOfEngines) {
-        Plane.numberOfEngines = numberOfEngines;
+        this.numberOfEngines = numberOfEngines;
     }
 
     /**
@@ -93,7 +93,7 @@ public class Plane extends Vehicle{
      * @param passengerCapacity The new passenger capacity of the plane being edited
      */
     public void setPassengerCapacity(int passengerCapacity) {
-        Plane.passengerCapacity = passengerCapacity;
+        this.passengerCapacity = passengerCapacity;
     }
 
     /**
@@ -111,6 +111,6 @@ public class Plane extends Vehicle{
      * @param landingGearConfiguration The new landing gear configuration of the plane being edited
      */
     public void setLandingGearConfiguration(String landingGearConfiguration) {
-        Plane.landingGearConfiguration = landingGearConfiguration;
+        this.landingGearConfiguration = landingGearConfiguration;
     }
 }

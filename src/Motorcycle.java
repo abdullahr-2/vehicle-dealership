@@ -4,22 +4,26 @@ public class Motorcycle extends Vehicle{
     /**
      * Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
      */
-    private static String handleBarStyle = null;
+    private String handleBarStyle = null;
     /**
      * Motorcycle's seat height (in inches)
      */
-    private static int seatHeight = 0;
+    private int seatHeight = 0;
     /**
      * Motorcycle's wheelbase (distance between front and rear wheel)
      */
-    private static int wheelbase = 0;
+    private int wheelbase = 0;
     /**
      * Motorcycle's fairing type (full, half, batwing, etc.)
      */
-    private static String fairingType = null;
+    private String fairingType = null;
 
-    public Motorcycle(VehicleType type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
+    public Motorcycle(VehicleType type, String name, Double price, int horsepower, int mileage, int manufacturingYear, String handleBarStyle, int seatHeight, int wheelbase, String fairingType) {
         super(type, name, price, horsepower, mileage, manufacturingYear);
+        this.handleBarStyle=handleBarStyle;
+        this.seatHeight=seatHeight;
+        this.wheelbase=wheelbase;
+        this.fairingType=fairingType;
     }
 
     /**

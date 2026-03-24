@@ -456,7 +456,7 @@ public class Menu {
         int seatHeight=getUserInputInt("Seat Height",false);
         int wheelbase=getUserInputInt("Wheelbase", false);
         String fairingType=getUserInputString("Fairing Type",false);
-        return new Motorcycle();
+        return new Motorcycle(VehicleType.MOTORCYCLE, name, price, horsepower,mileage,manufacturingYear,handleBarStyle,seatHeight,wheelbase,fairingType);
     }
 
     private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
@@ -464,6 +464,7 @@ public class Menu {
         int towingCapacity=getUserInputInt("Towing Capacity",false);
         int payloadCapacity=getUserInputInt("Payload Capacity",false);
         int[] axleConfiguration;
+        return null;
     }
 
     /**
