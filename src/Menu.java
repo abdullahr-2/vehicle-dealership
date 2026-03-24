@@ -89,6 +89,8 @@ public class Menu {
     private static final int INDEX_HORSEPOWER = 4;
     private static final int INDEX_MANUFACTURING_YEAR = 5;
 
+    private static VehicleManager manager = new VehicleManager();
+
     /**
      * This function is what runs the menuLoop() function and is called from Main.java
      */
@@ -226,11 +228,8 @@ public class Menu {
      * @return True if there exists a vehicle with the inputted name and ID in Vehicle.java, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
-        ArrayList<Integer> registeredIDs = Vehicle.getIDsFromName(name);
-        for (Integer registeredID : registeredIDs) {
-            if (registeredID == id) {
-                return true;
-            }
+        for (Vehicle registeredVehicle : manager) {
+            if (registeredVehicle.getVehicleID() == id && registeredVehicle.getName().equals(name)) { return true; }
         }
 
         System.out.printf("%nThere is no vehicle under the name %s and vehicle ID of %d registered at this dealership! %n", name, id);
