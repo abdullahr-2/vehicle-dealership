@@ -692,8 +692,8 @@ public class Menu {
      * @param vehicleID the ID of the vehicle whose information will be displayed
      */
     private static void displayFormattedInfo(int vehicleID) {
-        String[] info = Vehicle.getVehiclesInfo(vehicleID);
-        System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_TYPE], info[INDEX_NAME], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+        String infoString = manager.getVehicle(vehicleID).toString();
+        System.out.print(infoString);
     }
 
     /**
@@ -737,7 +737,8 @@ public class Menu {
     private static void displayAllVehicleInfo(){
         displayHeader();
 
-        for(Integer id: Vehicle.getAllVehicleIDs()){
+        for(Vehicle vehicle : manager){
+            int id = vehicle.getVehicleID();
             displayFormattedInfo(id);
         }
     }
@@ -747,20 +748,24 @@ public class Menu {
      * This displays the info for all registered vehicles of a single type (the one requested by the user)
      */
     private static void displayAllVehicleInfoSpecificType() {
-        String neededType = getTypeInput();
+        String typeInput = getTypeInput();
+        try {
+            VehicleType neededType = VehicleType.valueOf(typeInput.toUpperCase());
 
-        // First check if the vehicle type is even registered
-        if (Vehicle.getTypesMap().containsValue(neededType)) {
-            displayHeader();
+            boolean found = false;
 
-            for (Integer id : Vehicle.getTypesMap().keySet()) {
-                if (Vehicle.getTypesMap().get(id).equals(neededType)) {
-                    displayFormattedInfo(id);
+            for (Vehicle vehicle : manager) {
+                if (vehicle.getType() == neededType) {
+                    displayFormattedInfo(vehicle.getVehicleID());
+                    found = true;
                 }
             }
-        }
-        else {
-            System.out.printf("There is no vehicle in this dealership with type %s %n", neededType);
+
+            if (!found) {
+                System.out.printf("There is currently no vehicle in this dealership with type %s %n", neededType);
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid vehicle type: " + typeInput);
         }
     }
 
@@ -768,11 +773,11 @@ public class Menu {
      * Displays the count of all registered vehicles and the count for each type of vehicle
      */
     private static void displayVehicleCount() {
-        System.out.printf("The count of all vehicles is: %d %n", Vehicle.getGeneralVehicleCount());
-        System.out.printf("The count of cars is: %d %n", Vehicle.getVehicleCountByType("Car"));
-        System.out.printf("The count of motorcycles is: %d %n", Vehicle.getVehicleCountByType("Motorcycle"));
-        System.out.printf("The count of trucks is: %d %n", Vehicle.getVehicleCountByType("Truck"));
-        System.out.printf("The count of planes is: %d %n", Vehicle.getVehicleCountByType("Plane"));
+        System.out.printf("The count of all vehicles is: %d %n", manager.getVehicleCount());
+        System.out.printf("The count of cars is: %d %n", manager.getVehicleCountByType(VehicleType.CAR));
+        System.out.printf("The count of motorcycles is: %d %n", manager.getVehicleCountByType(VehicleType.MOTORCYCLE));
+        System.out.printf("The count of trucks is: %d %n", manager.getVehicleCountByType(VehicleType.TRUCK));
+        System.out.printf("The count of planes is: %d %n", manager.getVehicleCountByType(VehicleType.PLANE));
     }
 
 
@@ -786,10 +791,10 @@ public class Menu {
      * @param getTop True if we want the top three from the sorted data, false if we want the bottom three
      * @param infoMap The map of the info type we are assessing
      */
-    private static void displayTopOrBottomN(int topNSize, boolean getTop, Map<Integer, Integer> infoMap) {
+    private static void displayTopOrBottomN(int topNSize, boolean getTop) {
         displayHeader();
 
-        ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromIntMap(topNSize, getTop, infoMap);
+        ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromIntMap(topNSize, getTop);
 
         for (int id : firstThreeIDs) {
             displayFormattedInfo(id);
@@ -831,11 +836,10 @@ public class Menu {
      */
     private static void topThreeExpensive(){
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Double> pricesMap = Vehicle.getPricesMap();
+        if (manager.getVehicleCount() >= 3) {
             displayHeader();
 
-            ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromDoubleMap(3, true, pricesMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomPrice(3, true);
 
             for (int id : firstThreeIDs) {
                 displayFormattedInfo(id);
@@ -851,18 +855,17 @@ public class Menu {
      */
     private static void topThreeCheapest(){
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Double> pricesMap = Vehicle.getPricesMap();
+        if (manager.getVehicleCount() >= 3) {
             displayHeader();
 
-            ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromDoubleMap(3, false, pricesMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomPrice(3, false);
 
             for (int id : firstThreeIDs) {
                 displayFormattedInfo(id);
             }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine bottom 3!");
         }
     }
 
@@ -900,13 +903,7 @@ public class Menu {
      * Displays the mean average mileage of all registered vehicles
      */
     private static void displayAverageMileage(){
-        ArrayList<Integer> intMileagesList = new ArrayList<>(Vehicle.getMileagesMap().values());
-        ArrayList<Double> doubleMileagesList = new ArrayList<>();
-        for (int num : intMileagesList) {
-            doubleMileagesList.add((double) num);
-        }
-
-        double averageMileage = Vehicle.getAverage(doubleMileagesList);
+        double averageMileage = manager.getAverageMileage();
         System.out.printf("%nThe average mileage is: %f %n", averageMileage);
     }
 
@@ -914,8 +911,7 @@ public class Menu {
      * Displays the mean average price of all registered vehicles
      */
     private static void displayAveragePrice(){
-        ArrayList<Double> pricesList = new ArrayList<>(Vehicle.getPricesMap().values());
-        double averagePrice = Vehicle.getAverage(pricesList);
+        double averagePrice = manager.getAveragePrice();
 
         String formattedPrice = String.format("%.2f", averagePrice);
         System.out.printf("%nThe average price is: %s %n", formattedPrice);

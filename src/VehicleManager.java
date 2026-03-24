@@ -1,4 +1,8 @@
+import enums.VehicleType;
+
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 
 public class VehicleManager extends ArrayList<Vehicle> {
 
@@ -52,10 +56,10 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @param targetType The vehicle type which we are getting the count of
      * @return The count of the specified type
      */
-    public int getVehicleCountByType(String targetType) {
+    public int getVehicleCountByType(VehicleType targetType) {
         int count = 0;
         for (Vehicle vehicle : this) {
-            if (vehicle.getType().equals(targetType)) { count++; }
+            if (vehicle.getType() == targetType) { count++; }
         }
 
         return count;
@@ -81,6 +85,43 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
     public void editVehicleManufacturingYear(Vehicle vehicle, int newManufacturingYear) {
         vehicle.setManufacturingYear(newManufacturingYear);
+    }
+
+    // TOP / BOTTOM METHODS
+
+    public ArrayList<Integer> getIDTopOrBottomPrice(int topNSize, boolean getTop) {
+        ArrayList<Double> pricesList = new ArrayList<>();
+        for (Vehicle vehicle: this) {
+            pricesList.add(vehicle.getPrice());
+        }
+
+        // Sort on whether top or bottom is requested
+        if (getTop) { pricesList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(pricesList); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Double> sortedSublist = new ArrayList<>();
+        int returnSize = Math.min(topNSize, pricesList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
+            sortedSublist.add(pricesList.get(i));
+        }
+
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        // Look through prices and find the vehicleIDs linked to them
+        for (Double price : sortedSublist) {
+            for (Vehicle vehicle: this) {
+                int id = vehicle.getVehicleID();
+                if (!usedIDs.contains(id) && vehicle.getPrice() == price) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
     }
 
     // AVERAGE METHODS
