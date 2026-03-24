@@ -1,3 +1,5 @@
+import enums.VehicleType;
+
 public class Truck extends Vehicle{
     // Initialize truck's cargoBedSize (int[] {length, width})
     private static int[] cargoBedSize = new int[]{};
@@ -11,8 +13,8 @@ public class Truck extends Vehicle{
     // Initialize truck's axle configuration
     private static int[] axleConfiguration = new int[]{};
 
-    public Truck(String type, String name, Double price, int horsepower, int mileage, int manufacturingYear, int[] cargoBedSize, int towingCapacity, int payloadCapacity, int[] axleConfiguration) {
-        super(type, name, price, horsepower, mileage, manufacturingYear);
+    public Truck(String name, Double price, int horsepower, int mileage, int manufacturingYear, int[] cargoBedSize, int towingCapacity, int payloadCapacity, int[] axleConfiguration) {
+        super(VehicleType.TRUCK, name, price, horsepower, mileage, manufacturingYear);
         this.cargoBedSize = cargoBedSize;
         this.towingCapacity = towingCapacity;
         this.payloadCapacity = payloadCapacity;
