@@ -97,7 +97,15 @@ public class VehicleManager {
 
     // TOP / BOTTOM METHODS
 
-    public ArrayList<Integer> getIDTopOrBottomPrice(int topNSize, boolean getTop) {
+    /**
+     * This function will return the sorted vehicleIDs of the top or bottom N values of the prices of all registered vehicles.
+     * Where N is the number of IDs being retrieved.
+     *
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop true if retrieving ID of top values, false if retrieving ID of bottom values
+     * @return The sorted vehicleIDs of the top or bottom N prices
+     */
+    public ArrayList<Integer> getIDTopOrBottomPrice(int listSize, boolean getTop) {
         ArrayList<Double> pricesList = new ArrayList<>();
         for (Vehicle vehicle: registeredVehicles) {
             pricesList.add(vehicle.getPrice());
@@ -108,7 +116,7 @@ public class VehicleManager {
         else { Collections.sort(pricesList); } // Sorts into ascending order (lowest values first)
 
         ArrayList<Double> sortedSublist = new ArrayList<>();
-        int returnSize = Math.min(topNSize, pricesList.size()); // In case the number of values in the copied list is less than the listSize parameter
+        int returnSize = Math.min(listSize, pricesList.size()); // In case the number of values in the copied list is less than the listSize parameter
 
         for (int i = 0; i < returnSize; i++ ) {
             sortedSublist.add(pricesList.get(i));
@@ -132,7 +140,15 @@ public class VehicleManager {
         return resultIDs;
     }
 
-    public ArrayList<Integer> getIDTopOrBottomHorsepower(int topNSize, boolean getTop) {
+    /**
+     * This function will return the sorted vehicleIDs of the top or bottom N values of the horsepowers of all registered vehicles.
+     * Where N is the number of IDs being retrieved.
+     *
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop true if retrieving ID of top values, false if retrieving ID of bottom values
+     * @return The sorted vehicleIDs of the top or bottom N horsepowers
+     */
+    public ArrayList<Integer> getIDTopOrBottomHorsepower(int listSize, boolean getTop) {
         ArrayList<Integer> horsepowersList = new ArrayList<>();
         for (Vehicle vehicle: registeredVehicles) {
             horsepowersList.add(vehicle.getHorsepower());
@@ -143,7 +159,7 @@ public class VehicleManager {
         else { Collections.sort(horsepowersList); } // Sorts into ascending order (lowest values first)
 
         ArrayList<Integer> sortedSublist = new ArrayList<>();
-        int returnSize = Math.min(topNSize, horsepowersList.size()); // In case the number of values in the copied list is less than the listSize parameter
+        int returnSize = Math.min(listSize, horsepowersList.size()); // In case the number of values in the copied list is less than the listSize parameter
 
         for (int i = 0; i < returnSize; i++ ) {
             sortedSublist.add(horsepowersList.get(i));
