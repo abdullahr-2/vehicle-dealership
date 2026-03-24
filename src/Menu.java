@@ -1,4 +1,5 @@
 import java.util.*;
+import enums.VehicleType;
 
 /**
  * CPSC 233 Project Menu file.
@@ -159,7 +160,7 @@ public class Menu {
     }
 
     /**
-     * Gets input string from user and parses it into an integer
+     * Gets input string from user and parses it into an integer.
      * Also handles errors in input
      *
      * @param quantityName A String representing the quantity name of which we are asking an integer for
@@ -187,6 +188,25 @@ public class Menu {
         }
 
         return value;
+    }
+
+    /**
+     * Gets input string from user.
+     * Also handles errors in input
+     *
+     * @param quantityName A String representing the quantity name of which we are asking an integer for
+     * @param editingString A boolean for if the quantity is being assigned to an already registered vehicle
+     * @return The input string
+     */
+    private static String getUserInputString(String quantityName, boolean editingString) {
+        if (editingString) { System.out.printf("Enter the vehicle's new %s: ", quantityName); }
+        else { System.out.printf("Enter the vehicle's %s: ", quantityName); }
+        String input;
+        do {
+            input = scanner.nextLine().trim();
+        } while(input.isEmpty());
+
+        return input;
     }
 
     /**
@@ -300,10 +320,10 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> registerNewVehicle("Car");
-                case 2 -> registerNewVehicle("Motorcycle");
-                case 3 -> registerNewVehicle("Truck");
-                case 4 -> registerNewVehicle("Plane");
+                case 1 -> registerNewVehicle(VehicleType.CAR);
+                case 2 -> registerNewVehicle(VehicleType.CAR); // Will change into actual types later
+                case 3 -> registerNewVehicle(VehicleType.CAR);
+                case 4 -> registerNewVehicle(VehicleType.CAR);
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -401,19 +421,29 @@ public class Menu {
      *
      * @param vehicleType A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
-    private static void registerNewVehicle(String vehicleType) {
+    private static void registerNewVehicle(VehicleType vehicleType) {
         String name = getNameInput(false);
+        double price = getPriceInput(false);
         int horsepower = getHorsepowerInput(false);
         int mileage = getMileageInput(false);
         int manufacturingYear = getManufacturingYearInput(false);
-        double price = getPriceInput(false);
-        Class<?> vehicleTypeClass= vehicleType.getClass();
-        Vehicle.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
 
-        // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
-        int vehicleID = Vehicle.getIDsFromName(name).getLast();
+        Vehicle vehicle = null;
 
-        System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
+        switch (vehicleType) {
+            case CAR -> {
+                String bodyStyle = getUserInputString("Body Style", false);
+                int numberOfDoors = getUserInputInt("Number of Doors", false);
+                int seatingCapacity = getUserInputInt("Seating Capacity", false);
+                int trunkCapacity = getUserInputInt("Trunk Capacity", false);
+                String transmissionType = getUserInputString("Transmission Type", false);
+                vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
+            }
+        }
+
+        if (vehicle != null) { manager.addVehicle(vehicle); }
+
+        System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType.name(), name);
     }
 
     /**
@@ -534,14 +564,7 @@ public class Menu {
      * @return The inputted name String
      */
     private static String getNameInput(boolean editingName) {
-        if (editingName) { System.out.print("Enter the vehicle's new name: "); }
-        else { System.out.print("Enter the vehicle's name: "); }
-        String name;
-        do {
-            name = scanner.nextLine().trim();
-        } while(name.isEmpty());
-
-        return name;
+        return getUserInputString("Name", editingName);
     }
 
     /**
