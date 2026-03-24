@@ -187,6 +187,22 @@ public class Menu {
         return value;
     }
 
+//
+//    private static String getUserInputString(String quantityName, boolean editingInt) {
+//        boolean repeat=true;
+//        String input;
+//        while (repeat) {
+//            if (editingInt) { System.out.printf("Enter the vehicle's new %s: ", quantityName); }
+//            else { System.out.printf("Enter the vehicle's %s: ", quantityName); }
+//
+//            input = scanner.nextLine().trim();
+//            if(!input.isEmpty()){
+//                repeat=false;
+//            }
+//        }
+//        return input;
+//    }
+
     /**
      * Gets input string from user and parses it into a double
      * Also handles errors in input
@@ -410,11 +426,23 @@ public class Menu {
         double price = getPriceInput(false);
         Class<?> vehicleTypeClass= vehicleType.getClass();
         Vehicle.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
-
+        switch (vehicleType) {
+            case "Car"-> System.out.println();
+            case "Motorcycle"-> System.out.println();
+            case "Truck"-> System.out.println();
+        }
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
         int vehicleID = Vehicle.getIDsFromName(name).getLast();
 
         System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
+    }
+
+    private static void registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+        String bodyStyle;
+        int numberOfDoors=getUserInputInt("Number of Doors", false);
+        int seatingCapacity=getUserInputInt("Seating Capacity",false);
+        int trunkCapacity=getUserInputInt("Trunk Capacity",false);
+        String transmissionType;
     }
 
     /**
