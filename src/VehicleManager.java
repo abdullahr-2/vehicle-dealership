@@ -226,6 +226,49 @@ public class VehicleManager {
         return resultIDs;
     }
 
+    /**
+     * This function will return the sorted vehicleIDs of the top or bottom N values of the manufacturingYears of all registered vehicles.
+     * Where N is the number of IDs being retrieved.
+     *
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop true if retrieving ID of top values, false if retrieving ID of bottom values
+     * @return The sorted vehicleIDs of the top or bottom N manufacturing years
+     */
+    public ArrayList<Integer> getIDTopOrBottomManufacturingYear(int listSize, boolean getTop) {
+        ArrayList<Integer> yearsList = new ArrayList<>();
+        for (Vehicle vehicle: registeredVehicles) {
+            yearsList.add(vehicle.getManufacturingYear());
+        }
+
+        // Sort on whether top or bottom is requested
+        if (getTop) { yearsList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(yearsList); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        int returnSize = Math.min(listSize, yearsList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
+            sortedSublist.add(yearsList.get(i));
+        }
+
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        // Look through horsepowers and find the vehicleIDs linked to them
+        for (Integer year : sortedSublist) {
+            for (Vehicle vehicle: registeredVehicles) {
+                int id = vehicle.getVehicleID();
+                if (!usedIDs.contains(id) && vehicle.getManufacturingYear() == year) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
+    }
+
     // AVERAGE METHODS
 
     /**

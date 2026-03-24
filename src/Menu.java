@@ -902,13 +902,17 @@ public class Menu {
      */
     private static void topThreeNewest() {
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> manufacturingYearsMap = Vehicle.getManufacturingYearsMap();
+        if (manager.getVehicleCount() >= 3) {
+            displayHeader();
 
-            displayTopOrBottomN(3, true, manufacturingYearsMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomManufacturingYear(3, true);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
+            }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 newest!");
         }
     }
 
@@ -917,13 +921,17 @@ public class Menu {
      */
     private static void topThreeOldest() {
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> manufacturingYearsMap = Vehicle.getManufacturingYearsMap();
+        if (manager.getVehicleCount() >= 3) {
+            displayHeader();
 
-            displayTopOrBottomN(3, false, manufacturingYearsMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomManufacturingYear(3, false);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
+            }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 oldest!");
         }
     }
 
