@@ -1,3 +1,5 @@
+import enums.VehicleType;
+
 public class Plane extends Vehicle{
     /**
      * Plane's wingspan
@@ -20,7 +22,7 @@ public class Plane extends Vehicle{
      */
     private String landingGearConfiguration = null;
 
-    public Plane(String type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
+    public Plane(VehicleType type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
         super(type, name, price, horsepower, mileage, manufacturingYear);
     }
 

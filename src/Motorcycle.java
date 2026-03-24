@@ -31,7 +31,7 @@ public class Motorcycle extends Vehicle{
      *
      * @return the motorcycle's handle bar style
      */
-    public static String getHandleBarStyle() {
+    public String getHandleBarStyle() {
         return handleBarStyle;
     }
 
@@ -40,8 +40,8 @@ public class Motorcycle extends Vehicle{
      *
      * @param handleBarStyle The new handle bar style of the motorcycle being edited
      */
-    public static void setHandleBarStyle(String handleBarStyle) {
-        Motorcycle.handleBarStyle = handleBarStyle;
+    public void setHandleBarStyle(String handleBarStyle) {
+        this.handleBarStyle = handleBarStyle;
     }
 
     /**
@@ -49,7 +49,7 @@ public class Motorcycle extends Vehicle{
      *
      * @return the motorcycle's seat height
      */
-    public static int getSeatHeight() {
+    public int getSeatHeight() {
         return seatHeight;
     }
 
@@ -58,8 +58,8 @@ public class Motorcycle extends Vehicle{
      *
      * @param seatHeight The new seat height of the motorcycle being edited
      */
-    public static void setSeatHeight(int seatHeight) {
-        Motorcycle.seatHeight = seatHeight;
+    public void setSeatHeight(int seatHeight) {
+        this.seatHeight = seatHeight;
     }
 
     /**
@@ -67,7 +67,7 @@ public class Motorcycle extends Vehicle{
      *
      * @return the motorcycle's wheelbase
      */
-    public static int getWheelbase() {
+    public int getWheelbase() {
         return wheelbase;
     }
 
@@ -76,8 +76,8 @@ public class Motorcycle extends Vehicle{
      *
      * @param wheelbase The new wheelbase of the motorcycle being edited
      */
-    public static void setWheelbase(int wheelbase) {
-        Motorcycle.wheelbase = wheelbase;
+    public void setWheelbase(int wheelbase) {
+        this.wheelbase = wheelbase;
     }
 
     /**
@@ -85,7 +85,7 @@ public class Motorcycle extends Vehicle{
      *
      * @return the motorcycle's fairing type
      */
-    public static String getFairingType() {
+    public String getFairingType() {
         return fairingType;
     }
 
@@ -94,7 +94,7 @@ public class Motorcycle extends Vehicle{
      *
      * @param fairingType The new fairing type of the motorcycle being edited
      */
-    public static void setFairingType(String fairingType) {
-        Motorcycle.fairingType = fairingType;
+    public void setFairingType(String fairingType) {
+        this.fairingType = fairingType;
     }
 }
