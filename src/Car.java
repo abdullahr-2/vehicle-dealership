@@ -1,3 +1,4 @@
+import enums.Transmission;
 import enums.VehicleType;
 
 public class Car extends Vehicle {
@@ -14,15 +15,15 @@ public class Car extends Vehicle {
     private static int trunkCapacity = 0;
 
     // Initialize car's transmission type (Automatic, Manual, Sequential)
-    private static String transmissionType = null;
+    private static Transmission transmissionType;
 
-    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, String transmissionType) {
+    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, Transmission transmissionType) {
         super(VehicleType.CAR, name, price, horsepower, mileage, manufacturingYear);
-        this.bodyStyle = bodyStyle;
-        this.numberOfDoors = numberOfDoors;
-        this.seatingCapacity = seatingCapacity;
-        this.trunkCapacity = trunkCapacity;
-        this.transmissionType = transmissionType;
+        Car.bodyStyle = bodyStyle;
+        Car.numberOfDoors = numberOfDoors;
+        Car.seatingCapacity = seatingCapacity;
+        Car.trunkCapacity = trunkCapacity;
+        Car.transmissionType = transmissionType;
     }
 
     /**
@@ -102,7 +103,7 @@ public class Car extends Vehicle {
      *
      * @return The transmission type of the car
      */
-    public static String getTransmissionType() {
+    public static Transmission getTransmissionType() {
         return transmissionType;
     }
 
@@ -111,7 +112,7 @@ public class Car extends Vehicle {
      *
      * @param transmissionType The new transmission type of the car you are editing
      */
-    public static void setTransmissionType(String transmissionType) {
+    public static void setTransmissionType(Transmission transmissionType) {
         Car.transmissionType = transmissionType;
     }
 }
