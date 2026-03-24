@@ -209,16 +209,25 @@ public class Menu {
         return input;
     }
 
-    private static int[] getUserInputIntArray(String quantityName) {
+    /**
+     *
+     * @param quantityName String representing the quantity name of which we are asking an integer for
+     * @param editingInt A boolean for if the quantity is being assigned to an already registered vehicle
+     * @return an integer array
+     */
+    private static int[] getUserInputIntArray(String quantityName, boolean editingInt) {
         String input;
+        //Creates an array with the size of 2
         int[] values=new int[2];
         do {
-            input = getUserInputString(quantityName+" (Enter with an x in the middle of two numbers. Eg, 2x2", false);
-            String[] inputSplit=(input.split("x"));
+            //gets a string
+            input = getUserInputString(quantityName+" (Enter with an x in the middle of two numbers. Eg, 2x2", editingInt);
             try{
+                //Creates a String array from input and
+                String[] inputSplit=(input.split("x"));
                 values[0] = Integer.parseInt(inputSplit[0]);
                 values[1] = Integer.parseInt(inputSplit[1]);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
                 System.out.print("Not correct format");
                 input="";
             }
@@ -987,3 +996,4 @@ public class Menu {
         }
     }
 }
+
