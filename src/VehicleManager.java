@@ -4,6 +4,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
     // Since VehicleManager is a type of ArrayList, this just indicates the ArrayList of registered vehicles
 
+    // BASIC METHODS
     public void addVehicle(Vehicle vehicle) {
         this.add(vehicle);
     }
@@ -34,5 +35,29 @@ public class VehicleManager extends ArrayList<Vehicle> {
             if (vehicle.getVehicleID() == vehicleID) { return vehicle; }
         }
         return null;
+    }
+
+    /**
+     * Returns the count of vehicles registered
+     *
+     * @return The size of the Vehicle ArrayList
+     */
+    public int getVehicleCount() {
+        return this.size();
+    }
+
+    /**
+     * Returns the count of a specified vehicle type
+     *
+     * @param targetType The vehicle type which we are getting the count of
+     * @return The count of the specified type
+     */
+    public int getVehicleCountByType(String targetType) {
+        int count = 0;
+        for (Vehicle vehicle : this) {
+            if (vehicle.getType().equals(targetType)) { count++; }
+        }
+
+        return count;
     }
 }
