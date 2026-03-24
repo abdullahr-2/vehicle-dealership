@@ -187,21 +187,17 @@ public class Menu {
         return value;
     }
 
-//
-//    private static String getUserInputString(String quantityName, boolean editingInt) {
-//        boolean repeat=true;
-//        String input;
-//        while (repeat) {
-//            if (editingInt) { System.out.printf("Enter the vehicle's new %s: ", quantityName); }
-//            else { System.out.printf("Enter the vehicle's %s: ", quantityName); }
-//
-//            input = scanner.nextLine().trim();
-//            if(!input.isEmpty()){
-//                repeat=false;
-//            }
-//        }
-//        return input;
-//    }
+
+    private static String getUserInputString(String quantityName, boolean editingInt) {
+        String input = "";
+        while (input.isEmpty()) {
+            //Maybe change name of quantityName
+            if (editingInt) { System.out.printf("Enter the vehicle's new %s: ", quantityName); }
+            else { System.out.printf("Enter the vehicle's %s: ", quantityName); }
+            input = scanner.nextLine().trim();
+        }
+        return input;
+    }
 
     /**
      * Gets input string from user and parses it into a double
