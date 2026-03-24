@@ -61,6 +61,28 @@ public class VehicleManager extends ArrayList<Vehicle> {
         return count;
     }
 
+    // EDIT METHODS
+
+    public void editVehicleName(Vehicle vehicle, String newName) {
+        vehicle.setName(newName);
+    }
+
+    public void editVehiclePrice(Vehicle vehicle, double newPrice) {
+        vehicle.setPrice(newPrice);
+    }
+
+    public void editVehicleHorsepower(Vehicle vehicle, int newHorsepower) {
+        vehicle.setHorsepower(newHorsepower);
+    }
+
+    public void editVehicleMileage(Vehicle vehicle, int newMileage) {
+        vehicle.setMileage(newMileage);
+    }
+
+    public void editVehicleManufacturingYear(Vehicle vehicle, int newManufacturingYear) {
+        vehicle.setManufacturingYear(newManufacturingYear);
+    }
+
     // AVERAGE METHODS
 
     /**

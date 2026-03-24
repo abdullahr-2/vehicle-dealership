@@ -469,12 +469,15 @@ public class Menu {
     private static void menuEditVehicleName() {
         System.out.println("Editing vehicle name");
         int id = getVehicleIDInput();
-        if (Vehicle.getAllVehicleIDs().contains(id)) {
+
+        if (manager.getVehicle(id) != null) {
+            Vehicle vehicle = manager.getVehicle(id);
             String newName = getNameInput(true);
-            Vehicle.editVehicleName(id, newName);
+
+            manager.editVehicleName(vehicle, newName);
+
             System.out.printf("%nThe vehicle's new name is now %s! %n", newName);
-        }
-        else {
+        } else {
             System.out.printf("There is currently no vehicle here with that vehicle %d! %n", id);
             System.out.println("No vehicles have been edited!");
         }
@@ -486,12 +489,15 @@ public class Menu {
     private static void menuEditVehiclePrice() {
         System.out.println("Editing vehicle price");
         int id = getVehicleIDInput();
-        if (Vehicle.getAllVehicleIDs().contains(id)) {
+
+        if (manager.getVehicle(id) != null) {
+            Vehicle vehicle = manager.getVehicle(id);
             double newPrice = getPriceInput(true);
-            Vehicle.editVehiclePrice(id, newPrice);
+
+            manager.editVehiclePrice(vehicle, newPrice);
+
             System.out.printf("%nThe vehicle's new price is now %.2f! %n", newPrice);
-        }
-        else {
+        } else {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
@@ -503,12 +509,15 @@ public class Menu {
     private static void menuEditVehicleHorsepower() {
         System.out.println("Editing vehicle horsepower");
         int id = getVehicleIDInput();
-        if (Vehicle.getAllVehicleIDs().contains(id)) {
+
+        if (manager.getVehicle(id) != null) {
+            Vehicle vehicle = manager.getVehicle(id);
             int newHorsepower = getHorsepowerInput(true);
-            Vehicle.editVehicleHorsepower(id, newHorsepower);
+
+            manager.editVehicleHorsepower(vehicle, newHorsepower);
+
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newHorsepower);
-        }
-        else {
+        } else {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
@@ -520,12 +529,15 @@ public class Menu {
     private static void menuEditVehicleMileage() {
         System.out.println("Editing vehicle mileage");
         int id = getVehicleIDInput();
-        if (Vehicle.getAllVehicleIDs().contains(id)) {
+
+        if (manager.getVehicle(id) != null) {
+            Vehicle vehicle = manager.getVehicle(id);
             int newMileage = getMileageInput(true);
-            Vehicle.editVehicleMileage(id, newMileage);
+
+            manager.editVehicleMileage(vehicle, newMileage);
+
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newMileage);
-        }
-        else {
+        } else {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
@@ -537,12 +549,15 @@ public class Menu {
     private static void menuEditVehicleManufacturingYear() {
         System.out.println("Editing vehicle manufacturing year");
         int id = getVehicleIDInput();
-        if (Vehicle.getAllVehicleIDs().contains(id)) {
+
+        if (manager.getVehicle(id) != null) {
+            Vehicle vehicle = manager.getVehicle(id);
             int newManufacturingYear = getManufacturingYearInput(true);
-            Vehicle.editVehicleManufacturingYear(id, newManufacturingYear);
+
+            manager.editVehicleManufacturingYear(vehicle, newManufacturingYear);
+
             System.out.printf("%nThe vehicle's new horsepower is now %d! %n", newManufacturingYear);
-        }
-        else {
+        } else {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
