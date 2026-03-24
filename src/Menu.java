@@ -338,9 +338,9 @@ public class Menu {
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
                 case 1 -> registerNewVehicle(VehicleType.CAR);
-                case 2 -> registerNewVehicle(VehicleType.CAR); // Will change into actual types later
-                case 3 -> registerNewVehicle(VehicleType.CAR);
-                case 4 -> registerNewVehicle(VehicleType.CAR);
+                case 2 -> registerNewVehicle(VehicleType.MOTORCYCLE); // Will change into actual types later
+                case 3 -> registerNewVehicle(VehicleType.TRUCK);
+                case 4 -> registerNewVehicle(VehicleType.PLANE);
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -457,6 +457,17 @@ public class Menu {
         System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType.name(), name);
     }
 
+
+    /**
+     * Function to register all vehicle classes Specifically
+     * @param name the given name
+     * @param horsepower the horsepower
+     * @param mileage the mileage
+     * @param manufacturingYear the manufacturing year
+     * @param price the price
+     * @return A new class
+     */
+    // For Car
     private static Car registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         String bodyStyle=getUserInputString("Body Style", false);
         int numberOfDoors=getUserInputInt("Number of Doors", false);
@@ -465,7 +476,7 @@ public class Menu {
         String transmissionType=getUserInputString("Transmission Type",false);
         return new Car(name, price, horsepower,mileage,manufacturingYear,bodyStyle,numberOfDoors,seatingCapacity,trunkCapacity,transmissionType);
     }
-
+    // For Motorcycle
     private static Motorcycle registerNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         String handleBarStyle=getUserInputString("Handle Bar Style", false);
         int seatHeight=getUserInputInt("Seat Height",false);
@@ -473,7 +484,7 @@ public class Menu {
         String fairingType=getUserInputString("Fairing Type",false);
         return new Motorcycle(name, price, horsepower,mileage,manufacturingYear,handleBarStyle,seatHeight,wheelbase,fairingType);
     }
-
+    // For Truck
     private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         int[] cargoBedSize=getUserInputIntArray("Cargo Bed Size");
         int towingCapacity=getUserInputInt("Towing Capacity",false);
