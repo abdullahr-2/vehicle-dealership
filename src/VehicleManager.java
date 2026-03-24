@@ -60,4 +60,36 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
         return count;
     }
+
+    // AVERAGE METHODS
+
+    /**
+     * Returns the average price of all registered vehicles
+     * @return the calculated average price
+     */
+    public double getAveragePrice() {
+        if (this.isEmpty()) { return 0; }
+
+        double sum = 0;
+        for (Vehicle vehicle : this) {
+            sum += vehicle.getPrice();
+        }
+
+        return sum / this.size();
+    }
+
+    /**
+     * Returns the average mileage of all registered vehicles
+     * @return the calculated average mileage
+     */
+    public double getAverageMileage() {
+        if (this.isEmpty()) { return 0; }
+
+        double sum = 0;
+        for (Vehicle vehicle : this) {
+            sum += vehicle.getMileage();
+        }
+
+        return sum / this.size();
+    }
 }
