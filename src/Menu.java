@@ -710,20 +710,24 @@ public class Menu {
      * This displays the info for all registered vehicles of a single type (the one requested by the user)
      */
     private static void displayAllVehicleInfoSpecificType() {
-        String neededType = getTypeInput();
+        String typeInput = getTypeInput();
+        try {
+            VehicleType neededType = VehicleType.valueOf(typeInput.toUpperCase());
 
-        // First check if the vehicle type is even registered
-        if (Vehicle.getTypesMap().containsValue(neededType)) {
-            displayHeader();
+            boolean found = false;
 
-            for (Integer id : Vehicle.getTypesMap().keySet()) {
-                if (Vehicle.getTypesMap().get(id).equals(neededType)) {
-                    displayFormattedInfo(id);
+            for (Vehicle vehicle : manager) {
+                if (vehicle.getType() == neededType) {
+                    displayFormattedInfo(vehicle.getVehicleID());
+                    found = true;
                 }
             }
-        }
-        else {
-            System.out.printf("There is no vehicle in this dealership with type %s %n", neededType);
+
+            if (!found) {
+                System.out.printf("There is currently no vehicle in this dealership with type %s %n", neededType);
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid vehicle type: " + typeInput);
         }
     }
 
