@@ -23,4 +23,16 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
         return false;
     }
+
+    /**
+     * Deletes a vehicle from the list
+     * @param vehicleID vehicleID of the vehicle we are returning
+     * @return the vehicle if it is in the ArrayList, null otherwise
+     */
+    public Vehicle getVehicle(int vehicleID) {
+        for (Vehicle vehicle : this) {
+            if (vehicle.getVehicleID() == vehicleID) { return vehicle; }
+        }
+        return null;
+    }
 }
