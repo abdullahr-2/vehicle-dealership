@@ -449,7 +449,10 @@ public class Menu {
     }
 
     private static void registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-
+        int[] cargoBedSize;
+        int towingCapacity=getUserInputInt("Towing Capacity",false);
+        int payloadCapacity=getUserInputInt("Payload Capacity",false);
+        int[] axleConfiguration;
     }
 
     /**
