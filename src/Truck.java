@@ -1,8 +1,10 @@
+import enums.AxleConfiguration;
+import enums.BedSize;
 import enums.VehicleType;
 
 public class Truck extends Vehicle {
-    // Initialize truck's cargoBedSize (int[] {length, width})
-    private int[] cargoBedSize = new int[]{};
+    // Initialize truck's cargoBedSize (short, standard, or long)
+    private BedSize cargoBedSize;
 
     // Initialize truck's towing capacity
     private int towingCapacity = 0;
@@ -11,9 +13,9 @@ public class Truck extends Vehicle {
     private int payloadCapacity = 0;
 
     // Initialize truck's axle configuration
-    private int[] axleConfiguration = new int[]{};
+    private AxleConfiguration axleConfiguration;
 
-    public Truck(String name, Double price, int horsepower, int mileage, int manufacturingYear, int[] cargoBedSize, int towingCapacity, int payloadCapacity, int[] axleConfiguration) {
+    public Truck(String name, Double price, int horsepower, int mileage, int manufacturingYear, BedSize cargoBedSize, int towingCapacity, int payloadCapacity, AxleConfiguration axleConfiguration) {
         super(VehicleType.TRUCK, name, price, horsepower, mileage, manufacturingYear);
         this.cargoBedSize = cargoBedSize;
         this.towingCapacity = towingCapacity;
@@ -26,7 +28,7 @@ public class Truck extends Vehicle {
      *
      * @return The truck's cargo bed size
      */
-    public int[] getCargoBedSize() {
+    public BedSize getCargoBedSize() {
         return cargoBedSize;
     }
 
@@ -35,7 +37,7 @@ public class Truck extends Vehicle {
      *
      * @param cargoBedSize The new cargo bed size of the truck you are editing
      */
-    public void setCargoBedSize(int[] cargoBedSize) {
+    public void setCargoBedSize(BedSize cargoBedSize) {
         this.cargoBedSize = cargoBedSize;
     }
 
@@ -80,7 +82,7 @@ public class Truck extends Vehicle {
      *
      * @return The truck's axle configuration
      */
-    public int[] getAxleConfiguration() {
+    public AxleConfiguration getAxleConfiguration() {
         return axleConfiguration;
     }
 
@@ -89,7 +91,7 @@ public class Truck extends Vehicle {
      *
      * @param axleConfiguration The new axle configuration of the truck that you are editing
      */
-    public void setAxleConfiguration(int[] axleConfiguration) {
+    public void setAxleConfiguration(AxleConfiguration axleConfiguration) {
         this.axleConfiguration = axleConfiguration;
     }
 
