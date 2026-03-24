@@ -1,19 +1,28 @@
 public class Truck extends Vehicle{
     // Initialize truck's cargoBedSize (int[] {length, width})
-    private static int[] cargoBedSize = new int[]{};
+    private int[] cargoBedSize = new int[]{};
     // Initialize truck's towing capacity
-    private static int towingCapacity = 0;
+    private int towingCapacity = 0;
     // Initialize truck's payload capacity
-    private static int payloadCapacity = 0;
+    private int payloadCapacity = 0;
     // Initialize truck's axle configuration
-    private static int[] axleConfiguration = new int[]{};
+    private int[] axleConfiguration = new int[]{};
+
+    public Truck(String type, String name, Double price, int horsepower, int mileage, int manufacturingYear, int[] cargoBedSize, int towingCapacity, int payloadCapacity, int[] axleConfiguration) {
+        super(type, name, price, horsepower, mileage, manufacturingYear);
+        this.cargoBedSize = cargoBedSize;
+        this.towingCapacity = towingCapacity;
+        this.payloadCapacity = payloadCapacity;
+        this.axleConfiguration = axleConfiguration;
+
+    }
 
     /**
      * Get the truck's cargo bed size
      *
      * @return The truck's cargo bed size
      */
-    public static int[] getCargoBedSize() {
+    public int[] getCargoBedSize() {
         return cargoBedSize;
     }
 
@@ -22,8 +31,8 @@ public class Truck extends Vehicle{
      *
      * @param cargoBedSize The new cargo bed size of the truck you are editing
      */
-    public static void setCargoBedSize(int[] cargoBedSize) {
-        Truck.cargoBedSize = cargoBedSize;
+    public void setCargoBedSize(int[] cargoBedSize) {
+        this.cargoBedSize = cargoBedSize;
     }
 
     /**
@@ -31,7 +40,7 @@ public class Truck extends Vehicle{
      *
      * @return The truck's towing capacity
      */
-    public static int getTowingCapacity() {
+    public int getTowingCapacity() {
         return towingCapacity;
     }
 
@@ -40,8 +49,8 @@ public class Truck extends Vehicle{
      *
      * @param towingCapacity The new towing capacity of the truck you are editing
      */
-    public static void setTowingCapacity(int towingCapacity) {
-        Truck.towingCapacity = towingCapacity;
+    public void setTowingCapacity(int towingCapacity) {
+        this.towingCapacity = towingCapacity;
     }
 
     /**
@@ -49,7 +58,7 @@ public class Truck extends Vehicle{
      *
      * @return The truck's payload capacity
      */
-    public static int getPayloadCapacity() {
+    public int getPayloadCapacity() {
         return payloadCapacity;
     }
 
@@ -58,8 +67,8 @@ public class Truck extends Vehicle{
      *
      * @param payloadCapacity The new payload capacity of the truck you are editing
      */
-    public static void setPayloadCapacity(int payloadCapacity) {
-        Truck.payloadCapacity = payloadCapacity;
+    public void setPayloadCapacity(int payloadCapacity) {
+        this.payloadCapacity = payloadCapacity;
     }
 
     /**
@@ -67,16 +76,16 @@ public class Truck extends Vehicle{
      *
      * @return The truck's axle configuration
      */
-    public static int[] getAxleConfiguation() {
+    public int[] getAxleConfiguration() {
         return axleConfiguration;
     }
 
     /**
      * Set the truck's axle configuration
      *
-     * @param axleConfiguation The new axle configuration of the truck that you are editing
+     * @param axleConfiguration The new axle configuration of the truck that you are editing
      */
-    public static void setAxleConfiguation(int[] axleConfiguation) {
-        Truck.axleConfiguration = axleConfiguation;
+    public void setAxleConfiguration(int[] axleConfiguration) {
+        this.axleConfiguration = axleConfiguration;
     }
 }

@@ -31,20 +31,20 @@ public abstract class Vehicle {
     private static final HashMap<Integer, Integer> vehicleMileages = new HashMap<>();
     private static final HashMap<Integer, Integer> vehicleManufacturingYears = new HashMap<>();
 
-    private final String type;
+//    private final String type;
     private String name;
     private double price;
     private int horsepower;
     private int mileage;
     private int manufacturingYear;
-
     public Vehicle(String type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
-        this.type = type;
+//        this.type = type;
         this.name = name;
         this.price = price;
         this.horsepower = horsepower;
         this.mileage = mileage;
         this.manufacturingYear = manufacturingYear;
+
     }
 
 

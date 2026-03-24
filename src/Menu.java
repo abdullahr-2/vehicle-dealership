@@ -420,7 +420,7 @@ public class Menu {
         int mileage = getMileageInput(false);
         int manufacturingYear = getManufacturingYearInput(false);
         double price = getPriceInput(false);
-        Class<?> vehicleTypeClass= vehicleType.getClass();
+
         Vehicle.addVehicle(vehicleType, name, price, horsepower, mileage, manufacturingYear);
         switch (vehicleType) {
             case "Car"-> System.out.println();

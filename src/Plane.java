@@ -2,23 +2,27 @@ public class Plane extends Vehicle{
     /**
      * Plane's wingspan
      */
-    private static int wingspan = 0;
+    private int wingspan = 0;
     /**
      * Plane's cruisingAltitude
      */
-    private static int cruisingAltitude = 0;
+    private int cruisingAltitude = 0;
     /**
      * Plane's numberOfEngines
      */
-    private static int numberOfEngines = 0;
+    private int numberOfEngines = 0;
     /**
      * Plane's passengerCapacity
      */
-    private static int passengerCapacity = 0;
+    private int passengerCapacity = 0;
     /**
      * Plane's landing gear configuration (tricycle, conventional, etc.)
      */
-    private static String landingGearConfiguration = null;
+    private String landingGearConfiguration = null;
+
+    public Plane(String type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
+        super(type, name, price, horsepower, mileage, manufacturingYear);
+    }
 
     /**
      * Get the plane's wingspan
