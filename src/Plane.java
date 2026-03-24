@@ -1,6 +1,6 @@
 import enums.VehicleType;
 
-public class Plane extends Vehicle{
+public class Plane extends Vehicle {
     /**
      * Plane's wingspan
      */
