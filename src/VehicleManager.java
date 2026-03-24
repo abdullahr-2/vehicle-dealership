@@ -124,6 +124,41 @@ public class VehicleManager extends ArrayList<Vehicle> {
         return resultIDs;
     }
 
+    public ArrayList<Integer> getIDTopOrBottomHorsepower(int topNSize, boolean getTop) {
+        ArrayList<Integer> horsepowersList = new ArrayList<>();
+        for (Vehicle vehicle: this) {
+            horsepowersList.add(vehicle.getHorsepower());
+        }
+
+        // Sort on whether top or bottom is requested
+        if (getTop) { horsepowersList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(horsepowersList); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        int returnSize = Math.min(topNSize, horsepowersList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
+            sortedSublist.add(horsepowersList.get(i));
+        }
+
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        // Look through horsepowers and find the vehicleIDs linked to them
+        for (Integer horsepower : sortedSublist) {
+            for (Vehicle vehicle: this) {
+                int id = vehicle.getVehicleID();
+                if (!usedIDs.contains(id) && vehicle.getHorsepower() == horsepower) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
+    }
+
     // AVERAGE METHODS
 
     /**

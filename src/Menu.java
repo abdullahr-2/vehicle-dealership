@@ -1,4 +1,6 @@
 import java.util.*;
+
+import enums.Transmission;
 import enums.VehicleType;
 
 /**
@@ -424,7 +426,7 @@ public class Menu {
                 case 3 -> displayAllVehicleInfoSpecificType();
                 case 4 -> displayVehicleCount();
                 case 5 -> topThreeMileageGeneral();
-                case 6 -> topThreeHorsepowerGeneral();
+                case 6 -> topThreeHorsepower();
                 case 7 -> topThreeExpensive();
                 case 8 -> topThreeCheapest();
                 case 9 -> topThreeNewest();
@@ -482,7 +484,7 @@ public class Menu {
         int numberOfDoors=getUserInputInt("Number of Doors", false);
         int seatingCapacity=getUserInputInt("Seating Capacity",false);
         int trunkCapacity=getUserInputInt("Trunk Capacity",false);
-        String transmissionType=getUserInputString("Transmission Type",false);
+        Transmission transmissionType=Transmission.valueOf(getUserInputString("Transmission Type",false));
         return new Car(name, price, horsepower,mileage,manufacturingYear,bodyStyle,numberOfDoors,seatingCapacity,trunkCapacity,transmissionType);
     }
     // For Motorcycle
@@ -837,15 +839,15 @@ public class Menu {
     /**
      * Gets the top three highest horsepowers registered and outputs all necessary info on all the vehicles with those amounts.
      */
-    private static void topThreeHorsepowerGeneral() {
+    private static void topThreeHorsepower() {
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> horsepowersMap = Vehicle.getHorsepowersMap();
+        if (manager.getVehicleCount() >= 3) {
+            displayHeader();
 
-            displayTopOrBottomN(3, true, horsepowersMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomHorsepower(3, true);
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 horsepowers!");
         }
     }
 
@@ -864,7 +866,7 @@ public class Menu {
             }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 most expensive!");
         }
     }
 
@@ -883,7 +885,7 @@ public class Menu {
             }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine bottom 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 cheapest!");
         }
     }
 
