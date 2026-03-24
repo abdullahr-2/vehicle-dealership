@@ -1,3 +1,5 @@
+import enums.VehicleType;
+
 import java.util.*;
 import java.util.ArrayList;
 
@@ -23,14 +25,14 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     private static int counter = 0;
 
     private final int vehicleID;
-    private final String type;
+    private final VehicleType type;
     private String name;
     private double price;
     private int horsepower;
     private int mileage;
     private int manufacturingYear;
 
-    public Vehicle(String type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
+    public Vehicle(VehicleType type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
         this.vehicleID = ++counter; // Pre-increment the counter for vehicleID
         this.type = type;
         this.name = name;
@@ -42,7 +44,7 @@ public abstract class Vehicle implements Comparable<Vehicle> {
 
     // Getters
     public int getVehicleID() { return vehicleID; }
-    public String getType() { return type; }
+    public VehicleType getType() { return type; }
     public String getName() { return name; }
     public double getPrice() { return price; }
     public int getHorsepower() { return horsepower; }
