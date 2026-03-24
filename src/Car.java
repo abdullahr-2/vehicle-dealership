@@ -1,14 +1,29 @@
+import enums.VehicleType;
+
 public class Car extends Vehicle {
     // Initialize car's bodystyle (hatchback, etc..)
     private static String bodyStyle = null;
+
     // Initialize car's number of doors
     private static int numberOfDoors = 0;
+
     // Initialize car's seating capacity
     private static int seatingCapacity = 0;
+
     // Initialize car's trunk capacity
     private static int trunkCapacity = 0;
+
     // Initialize car's transmission type (Automatic, Manual, Sequential)
     private static String transmissionType = null;
+
+    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, String transmissionType) {
+        super(VehicleType.CAR, name, price, horsepower, mileage, manufacturingYear);
+        this.bodyStyle = bodyStyle;
+        this.numberOfDoors = numberOfDoors;
+        this.seatingCapacity = seatingCapacity;
+        this.trunkCapacity = trunkCapacity;
+        this.transmissionType = transmissionType;
+    }
 
     /**
      * Get the car's body style

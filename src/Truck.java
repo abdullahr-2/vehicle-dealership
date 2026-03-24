@@ -1,12 +1,25 @@
+import enums.VehicleType;
+
 public class Truck extends Vehicle{
     // Initialize truck's cargoBedSize (int[] {length, width})
     private static int[] cargoBedSize = new int[]{};
+
     // Initialize truck's towing capacity
     private static int towingCapacity = 0;
+
     // Initialize truck's payload capacity
     private static int payloadCapacity = 0;
+
     // Initialize truck's axle configuration
-    private static int[] axleConfiguation = new int[]{};
+    private static int[] axleConfiguration = new int[]{};
+
+    public Truck(String name, Double price, int horsepower, int mileage, int manufacturingYear, int[] cargoBedSize, int towingCapacity, int payloadCapacity, int[] axleConfiguration) {
+        super(VehicleType.TRUCK, name, price, horsepower, mileage, manufacturingYear);
+        this.cargoBedSize = cargoBedSize;
+        this.towingCapacity = towingCapacity;
+        this.payloadCapacity = payloadCapacity;
+        this.axleConfiguration = axleConfiguration;
+    }
 
     /**
      * Get the truck's cargo bed size
@@ -68,7 +81,7 @@ public class Truck extends Vehicle{
      * @return The truck's axle configuration
      */
     public static int[] getAxleConfiguation() {
-        return axleConfiguation;
+        return axleConfiguration;
     }
 
     /**
@@ -77,6 +90,6 @@ public class Truck extends Vehicle{
      * @param axleConfiguation The new axle configuration of the truck that you are editing
      */
     public static void setAxleConfiguation(int[] axleConfiguation) {
-        Truck.axleConfiguation = axleConfiguation;
+        Truck.axleConfiguration = axleConfiguation;
     }
 }
