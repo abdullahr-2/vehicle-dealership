@@ -20,10 +20,10 @@ public class Motorcycle extends Vehicle {
 
     public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, String handleBarStyle, int seatHeight, int wheelbase, String fairingType) {
         super(VehicleType.MOTORCYCLE, name, price, horsepower, mileage, manufacturingYear);
-        this.handleBarStyle=handleBarStyle;
-        this.seatHeight=seatHeight;
-        this.wheelbase=wheelbase;
-        this.fairingType=fairingType;
+        this.handleBarStyle = handleBarStyle;
+        this.seatHeight = seatHeight;
+        this.wheelbase = wheelbase;
+        this.fairingType = fairingType;
     }
 
     /**
