@@ -431,19 +431,18 @@ public class Menu {
         Vehicle vehicle = null;
 
         switch (vehicleType) {
-            case "Car"-> System.out.println();
-            case "Motorcycle"-> System.out.println();
-            case "Truck"-> System.out.println();
+            case CAR-> vehicle = registerNewCar(name, horsepower, mileage, manufacturingYear, price);
+            case MOTORCYCLE-> vehicle = registerNewMotorcycle(name,horsepower,mileage,manufacturingYear,price);
+            case TRUCK-> vehicle = registerNewTruck(name,horsepower,mileage,manufacturingYear,price);
         }
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
-        int vehicleID = Vehicle.getIDsFromName(name).getLast();
         if (vehicle != null) { manager.addVehicle(vehicle); }
 
         System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType.name(), name);
         System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
     }
 
-    private static void registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+    private static Car registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         String bodyStyle=getUserInputString("Body Style", false);
         int numberOfDoors=getUserInputInt("Number of Doors", false);
         int seatingCapacity=getUserInputInt("Seating Capacity",false);
@@ -451,14 +450,14 @@ public class Menu {
         String transmissionType=getUserInputString("Transmission Type",false);
     }
 
-    private static void registerNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+    private static Motorcycle registerNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         String handleBarStyle=getUserInputString("Handle Bar Style", false);
         int seatHeight=getUserInputInt("Seat Height",false);
         int wheelbase=getUserInputInt("Wheelbase", false);
         String fairingType=getUserInputString("Fairing Type",false);
     }
 
-    private static void registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+    private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         int[] cargoBedSize;
         int towingCapacity=getUserInputInt("Towing Capacity",false);
         int payloadCapacity=getUserInputInt("Payload Capacity",false);
