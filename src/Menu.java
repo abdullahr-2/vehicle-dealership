@@ -434,11 +434,22 @@ public class Menu {
     }
 
     private static void registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        String bodyStyle;
+        String bodyStyle=getUserInputString("Body Style", false);
         int numberOfDoors=getUserInputInt("Number of Doors", false);
         int seatingCapacity=getUserInputInt("Seating Capacity",false);
         int trunkCapacity=getUserInputInt("Trunk Capacity",false);
-        String transmissionType;
+        String transmissionType=getUserInputString("Transmission Type",false);
+    }
+
+    private static void registerNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+        String handleBarStyle=getUserInputString("Handle Bar Style", false);
+        int seatHeight=getUserInputInt("Seat Height",false);
+        int wheelbase=getUserInputInt("Wheelbase", false);
+        String fairingType=getUserInputString("Fairing Type",false);
+    }
+
+    private static void registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+
     }
 
     /**
