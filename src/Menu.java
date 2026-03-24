@@ -654,8 +654,8 @@ public class Menu {
      * @param vehicleID the ID of the vehicle whose information will be displayed
      */
     private static void displayFormattedInfo(int vehicleID) {
-        String[] info = Vehicle.getVehiclesInfo(vehicleID);
-        System.out.printf(VEHICLE_FORMAT, vehicleID, info[INDEX_TYPE], info[INDEX_NAME], info[INDEX_PRICE], info[INDEX_MILEAGE], info[INDEX_HORSEPOWER], info[INDEX_MANUFACTURING_YEAR]);
+        String infoString = manager.getVehicle(vehicleID).toString();
+        System.out.print(infoString);
     }
 
     /**
@@ -699,7 +699,8 @@ public class Menu {
     private static void displayAllVehicleInfo(){
         displayHeader();
 
-        for(Integer id: Vehicle.getAllVehicleIDs()){
+        for(Vehicle vehicle : manager){
+            int id = vehicle.getVehicleID();
             displayFormattedInfo(id);
         }
     }
