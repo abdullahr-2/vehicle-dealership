@@ -29,7 +29,7 @@ public class Plane extends Vehicle{
      *
      * @return the plane's wingspan
      */
-    public static int getWingspan() {
+    public int getWingspan() {
         return wingspan;
     }
 
@@ -38,7 +38,7 @@ public class Plane extends Vehicle{
      *
      * @param wingspan The new wingspan of the plane being edited
      */
-    public static void setWingspan(int wingspan) {
+    public void setWingspan(int wingspan) {
         Plane.wingspan = wingspan;
     }
 
@@ -47,7 +47,7 @@ public class Plane extends Vehicle{
      *
      * @return the plane's cruising altitude
      */
-    public static int getCruisingAltitude() {
+    public int getCruisingAltitude() {
         return cruisingAltitude;
     }
 
@@ -56,7 +56,7 @@ public class Plane extends Vehicle{
      *
      * @param cruisingAltitude The new cruising altitude of the plane being edited
      */
-    public static void setCruisingAltitude(int cruisingAltitude) {
+    public void setCruisingAltitude(int cruisingAltitude) {
         Plane.cruisingAltitude = cruisingAltitude;
     }
 
@@ -65,7 +65,7 @@ public class Plane extends Vehicle{
      *
      * @return the plane's number of engines
      */
-    public static int getNumberOfEngines() {
+    public int getNumberOfEngines() {
         return numberOfEngines;
     }
 
@@ -74,7 +74,7 @@ public class Plane extends Vehicle{
      *
      * @param numberOfEngines The new number of engines of the plane being edited
      */
-    public static void setNumberOfEngines(int numberOfEngines) {
+    public void setNumberOfEngines(int numberOfEngines) {
         Plane.numberOfEngines = numberOfEngines;
     }
 
@@ -83,7 +83,7 @@ public class Plane extends Vehicle{
      *
      * @return the plane's passenger capacity
      */
-    public static int getPassengerCapacity() {
+    public int getPassengerCapacity() {
         return passengerCapacity;
     }
 
@@ -92,7 +92,7 @@ public class Plane extends Vehicle{
      *
      * @param passengerCapacity The new passenger capacity of the plane being edited
      */
-    public static void setPassengerCapacity(int passengerCapacity) {
+    public void setPassengerCapacity(int passengerCapacity) {
         Plane.passengerCapacity = passengerCapacity;
     }
 
@@ -101,7 +101,7 @@ public class Plane extends Vehicle{
      *
      * @return the plane's landing gear configuration
      */
-    public static String getLandingGearConfiguration() {
+    public String getLandingGearConfiguration() {
         return landingGearConfiguration;
     }
 
@@ -110,7 +110,7 @@ public class Plane extends Vehicle{
      *
      * @param landingGearConfiguration The new landing gear configuration of the plane being edited
      */
-    public static void setLandingGearConfiguration(String landingGearConfiguration) {
+    public void setLandingGearConfiguration(String landingGearConfiguration) {
         Plane.landingGearConfiguration = landingGearConfiguration;
     }
 }

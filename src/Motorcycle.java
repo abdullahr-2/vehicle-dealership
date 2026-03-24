@@ -1,3 +1,5 @@
+import enums.VehicleType;
+
 public class Motorcycle extends Vehicle{
     /**
      * Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
@@ -15,6 +17,10 @@ public class Motorcycle extends Vehicle{
      * Motorcycle's fairing type (full, half, batwing, etc.)
      */
     private static String fairingType = null;
+
+    public Motorcycle(VehicleType type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
+        super(type, name, price, horsepower, mileage, manufacturingYear);
+    }
 
     /**
      * Get the motorcycle's handle bar style

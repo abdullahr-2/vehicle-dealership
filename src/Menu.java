@@ -448,6 +448,7 @@ public class Menu {
         int seatingCapacity=getUserInputInt("Seating Capacity",false);
         int trunkCapacity=getUserInputInt("Trunk Capacity",false);
         String transmissionType=getUserInputString("Transmission Type",false);
+        return new Car(name, price, horsepower,mileage,manufacturingYear,bodyStyle,numberOfDoors,seatingCapacity,trunkCapacity,transmissionType);
     }
 
     private static Motorcycle registerNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
@@ -455,6 +456,7 @@ public class Menu {
         int seatHeight=getUserInputInt("Seat Height",false);
         int wheelbase=getUserInputInt("Wheelbase", false);
         String fairingType=getUserInputString("Fairing Type",false);
+        return new Motorcycle();
     }
 
     private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
