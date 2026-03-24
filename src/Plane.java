@@ -22,8 +22,8 @@ public class Plane extends Vehicle {
      */
     private String landingGearConfiguration = null;
 
-    public Plane(VehicleType type, String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity) {
-        super(type, name, price, horsepower, mileage, manufacturingYear);
+    public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity) {
+        super(VehicleType.PLANE, name, price, horsepower, mileage, manufacturingYear);
         this.wingspan = wingspan;
         this.cruisingAltitude = cruisingAltitude;
         this.numberOfEngines = numberOfEngines;
@@ -120,5 +120,10 @@ public class Plane extends Vehicle {
      */
     public void setLandingGearConfiguration(String landingGearConfiguration) {
         this.landingGearConfiguration = landingGearConfiguration;
+    }
+
+    @Override
+    public String toString() {
+        return "";
     }
 }

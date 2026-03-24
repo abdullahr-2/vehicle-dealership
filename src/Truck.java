@@ -1,6 +1,6 @@
 import enums.VehicleType;
 
-public class Truck extends Vehicle{
+public class Truck extends Vehicle {
     // Initialize truck's cargoBedSize (int[] {length, width})
     private int[] cargoBedSize = new int[]{};
 
@@ -91,5 +91,10 @@ public class Truck extends Vehicle{
      */
     public void setAxleConfiguration(int[] axleConfiguration) {
         this.axleConfiguration = axleConfiguration;
+    }
+
+    @Override
+    public String toString() {
+        return "";
     }
 }

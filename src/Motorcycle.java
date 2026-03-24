@@ -1,6 +1,6 @@
 import enums.VehicleType;
 
-public class Motorcycle extends Vehicle{
+public class Motorcycle extends Vehicle {
     /**
      * Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
      */
@@ -96,5 +96,10 @@ public class Motorcycle extends Vehicle{
      */
     public void setFairingType(String fairingType) {
         this.fairingType = fairingType;
+    }
+
+    @Override
+    public String toString() {
+        return "";
     }
 }
