@@ -16,7 +16,7 @@ import java.util.ArrayList;
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-public final class Vehicle {
+public abstract class Vehicle {
     // Initialize ID for vehicle's
     public static int newVehicleID = 0;
 
