@@ -753,10 +753,10 @@ public class Menu {
      * @param getTop True if we want the top three from the sorted data, false if we want the bottom three
      * @param infoMap The map of the info type we are assessing
      */
-    private static void displayTopOrBottomN(int topNSize, boolean getTop, Map<Integer, Integer> infoMap) {
+    private static void displayTopOrBottomN(int topNSize, boolean getTop) {
         displayHeader();
 
-        ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromIntMap(topNSize, getTop, infoMap);
+        ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromIntMap(topNSize, getTop);
 
         for (int id : firstThreeIDs) {
             displayFormattedInfo(id);
@@ -798,11 +798,10 @@ public class Menu {
      */
     private static void topThreeExpensive(){
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Double> pricesMap = Vehicle.getPricesMap();
+        if (manager.getVehicleCount() >= 3) {
             displayHeader();
 
-            ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromDoubleMap(3, true, pricesMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomPrice(3, true);
 
             for (int id : firstThreeIDs) {
                 displayFormattedInfo(id);
@@ -818,18 +817,17 @@ public class Menu {
      */
     private static void topThreeCheapest(){
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Double> pricesMap = Vehicle.getPricesMap();
+        if (manager.getVehicleCount() >= 3) {
             displayHeader();
 
-            ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromDoubleMap(3, false, pricesMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomPrice(3, false);
 
             for (int id : firstThreeIDs) {
                 displayFormattedInfo(id);
             }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine bottom 3!");
         }
     }
 
