@@ -16,9 +16,11 @@ import java.util.ArrayList;
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-public abstract class Vehicle {
+public abstract class Vehicle implements Comparable<Vehicle> {
+    private static final String TO_STRING_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s %n";
+
     // Initialize ID for vehicle's
-    public static int counter = 0;
+    private static int counter = 0;
 
     private final int vehicleID;
     private final String type;
@@ -29,25 +31,13 @@ public abstract class Vehicle {
     private int manufacturingYear;
 
     public Vehicle(String type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
-        this.vehicleID = makeNewVehicleID();
+        this.vehicleID = ++counter; // Pre-increment the counter for vehicleID
         this.type = type;
         this.name = name;
         this.price = price;
         this.horsepower = horsepower;
         this.mileage = mileage;
         this.manufacturingYear = manufacturingYear;
-
-        counter++; // Increment so the next vehicle has a different ID
-    }
-
-
-    /**
-     * Increments the newVehicleID int (starts at 0) for each function call
-     * @return the newly incremented newVehicleID int
-     */
-    private static int makeNewVehicleID() {
-        counter += 1;
-        return counter;
     }
 
     // Getters
@@ -65,6 +55,49 @@ public abstract class Vehicle {
     public void setHorsepower(int horsepower) { this.horsepower = horsepower; }
     public void setMileage(int mileage) { this.mileage = mileage; }
     public void setManufacturingYear(int year) { this.manufacturingYear = year; }
+
+    /**
+     * Compare the vehicleID of the current to a different vehicleID
+     * <p>
+     * Overrides the compareTo method of the Comparable class
+     * @return the difference from this vehicle's ID and the other vehicle's ID
+     */
+    @Override
+    public int compareTo(Vehicle other) {
+        return this.vehicleID - other.vehicleID;
+    }
+
+    /**
+     * Check if this vehicle is equal to a different object (Check if their vehicleIDs are equal)
+     * <p>
+     * Overrides the equals method of the Comparable class
+     * @return true if the other object is a vehicle and its vehicleID is equal to the current's, false otherwise
+     */
+    public boolean equals(Object obj) {
+        if (this == obj) { return true; }
+        if (!(obj instanceof Vehicle v)) { return false; }
+        return this.vehicleID == v.vehicleID;
+    }
+
+    /**
+     * Returns the vehicle's hash code
+     * <p>
+     * Overrides the hashCode method of the Comparable class
+     * @return the vehicleID converted into hash code
+     */
+    public int hashCode() {
+        return Integer.hashCode(vehicleID);
+    }
+
+    /**
+     * Returns the vehicle's info in a formatted style
+     * <p>
+     * Overrides the toString method of the Object class
+     * @return the formatted String containing the vehicle's info
+     */
+    public String toString() {
+        return String.format(TO_STRING_FORMAT, vehicleID, type, name, price, mileage, horsepower, manufacturingYear);
+    }
 
     /**
      * Function to add info of a newly created vehicle to their respective data structures
