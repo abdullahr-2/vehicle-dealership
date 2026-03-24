@@ -209,6 +209,23 @@ public class Menu {
         return input;
     }
 
+    private static int[] getUserInputIntArray(String quantityName) {
+        String input;
+        int[] values=new int[2];
+        do {
+            input = getUserInputString(quantityName+" (Enter with an x in the middle of two numbers. Eg, 2x2", false);
+            String[] inputSplit=(input.split("x"));
+            try{
+                values[0] = Integer.parseInt(inputSplit[0]);
+                values[1] = Integer.parseInt(inputSplit[1]);
+        } catch (NumberFormatException e) {
+                System.out.print("Not correct format");
+                input="";
+            }
+        }while (input.length()!=3);
+        return values;
+    }
+
     /**
      * Gets input string from user and parses it into a double
      * Also handles errors in input
