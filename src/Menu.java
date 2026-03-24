@@ -454,9 +454,7 @@ public class Menu {
         }
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
         if (vehicle != null) { manager.addVehicle(vehicle); }
-
         System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType.name(), name);
-        System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
     }
 
     private static Car registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
@@ -473,7 +471,7 @@ public class Menu {
         int seatHeight=getUserInputInt("Seat Height",false);
         int wheelbase=getUserInputInt("Wheelbase", false);
         String fairingType=getUserInputString("Fairing Type",false);
-        return new Motorcycle(VehicleType.MOTORCYCLE, name, price, horsepower,mileage,manufacturingYear,handleBarStyle,seatHeight,wheelbase,fairingType);
+        return new Motorcycle(name, price, horsepower,mileage,manufacturingYear,handleBarStyle,seatHeight,wheelbase,fairingType);
     }
 
     private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
