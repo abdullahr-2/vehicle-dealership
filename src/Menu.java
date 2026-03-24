@@ -800,27 +800,6 @@ public class Menu {
         System.out.printf("The count of planes is: %d %n", manager.getVehicleCountByType(VehicleType.PLANE));
     }
 
-
-//     All topThree functions work the similiarly. They get the top three given info in a list and
-//     output all vehicles that the given info in the list
-
-    /**
-     * Displays the top or bottom N of a specified vehicle info type
-     *
-     * @param topNSize An int representing the top N you want from the data
-     * @param getTop True if we want the top three from the sorted data, false if we want the bottom three
-     * @param infoMap The map of the info type we are assessing
-     */
-    private static void displayTopOrBottomN(int topNSize, boolean getTop) {
-        displayHeader();
-
-        ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromIntMap(topNSize, getTop);
-
-        for (int id : firstThreeIDs) {
-            displayFormattedInfo(id);
-        }
-    }
-
     /**
      * Gets the top three highest mileages registered and outputs all necessary info on all the vehicles with those amounts.
      */
