@@ -477,11 +477,11 @@ public class Menu {
     }
 
     private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        int[] cargoBedSize;
+        int[] cargoBedSize=getUserInputIntArray("Cargo Bed Size");
         int towingCapacity=getUserInputInt("Towing Capacity",false);
         int payloadCapacity=getUserInputInt("Payload Capacity",false);
-        int[] axleConfiguration;
-        return null;
+        int[] axleConfiguration=getUserInputIntArray("Axle Configuration");
+        return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize,towingCapacity,payloadCapacity,axleConfiguration);
     }
 
     /**
