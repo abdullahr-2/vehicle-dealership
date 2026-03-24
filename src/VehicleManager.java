@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 
-public class VehicleManager extends ArrayList<Vehicle> {
+public class VehicleManager {
 
-    // Since VehicleManager is a type of ArrayList, this just indicates the ArrayList of registered vehicles
+    ArrayList<Vehicle> registeredVehicles = new ArrayList<>();
 
     // BASIC METHODS
     public void addVehicle(Vehicle vehicle) {
-        this.add(vehicle);
+        registeredVehicles.add(vehicle);
     }
 
     /**
@@ -19,9 +19,9 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return true if vehicle was successfully deleted, false otherwise
      */
     public boolean deleteVehicle(int vehicleID) {
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles) {
             if (vehicle.getVehicleID() == vehicleID) {
-                this.remove(vehicle);
+                registeredVehicles.remove(vehicle);
                 return true;
             }
         }
@@ -35,7 +35,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return the vehicle if it is in the ArrayList, null otherwise
      */
     public Vehicle getVehicle(int vehicleID) {
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles) {
             if (vehicle.getVehicleID() == vehicleID) { return vehicle; }
         }
         return null;
@@ -47,7 +47,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return The size of the Vehicle ArrayList
      */
     public int getVehicleCount() {
-        return this.size();
+        return registeredVehicles.size();
     }
 
     /**
@@ -58,7 +58,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
      */
     public int getVehicleCountByType(VehicleType targetType) {
         int count = 0;
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles   ) {
             if (vehicle.getType() == targetType) { count++; }
         }
 
@@ -91,7 +91,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
     public ArrayList<Integer> getIDTopOrBottomPrice(int topNSize, boolean getTop) {
         ArrayList<Double> pricesList = new ArrayList<>();
-        for (Vehicle vehicle: this) {
+        for (Vehicle vehicle: registeredVehicles) {
             pricesList.add(vehicle.getPrice());
         }
 
@@ -111,7 +111,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
         // Look through prices and find the vehicleIDs linked to them
         for (Double price : sortedSublist) {
-            for (Vehicle vehicle: this) {
+            for (Vehicle vehicle: registeredVehicles) {
                 int id = vehicle.getVehicleID();
                 if (!usedIDs.contains(id) && vehicle.getPrice() == price) {
                     resultIDs.add(id);
@@ -126,7 +126,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
     public ArrayList<Integer> getIDTopOrBottomHorsepower(int topNSize, boolean getTop) {
         ArrayList<Integer> horsepowersList = new ArrayList<>();
-        for (Vehicle vehicle: this) {
+        for (Vehicle vehicle: registeredVehicles) {
             horsepowersList.add(vehicle.getHorsepower());
         }
 
@@ -146,7 +146,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
         // Look through horsepowers and find the vehicleIDs linked to them
         for (Integer horsepower : sortedSublist) {
-            for (Vehicle vehicle: this) {
+            for (Vehicle vehicle: registeredVehicles) {
                 int id = vehicle.getVehicleID();
                 if (!usedIDs.contains(id) && vehicle.getHorsepower() == horsepower) {
                     resultIDs.add(id);
@@ -166,14 +166,14 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return the calculated average price
      */
     public double getAveragePrice() {
-        if (this.isEmpty()) { return 0; }
+        if (registeredVehicles.isEmpty()) { return 0; }
 
         double sum = 0;
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles) {
             sum += vehicle.getPrice();
         }
 
-        return sum / this.size();
+        return sum / registeredVehicles.size();
     }
 
     /**
@@ -181,13 +181,13 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return the calculated average mileage
      */
     public double getAverageMileage() {
-        if (this.isEmpty()) { return 0; }
+        if (registeredVehicles.isEmpty()) { return 0; }
 
         double sum = 0;
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles) {
             sum += vehicle.getMileage();
         }
 
-        return sum / this.size();
+        return sum / registeredVehicles.size();
     }
 }
