@@ -19,7 +19,6 @@ import java.util.ArrayList;
  */
 
 public abstract class Vehicle implements Comparable<Vehicle> {
-    private static final String TO_STRING_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s %n";
 
     // Initialize ID for vehicle's
     private static int counter = 0;
@@ -59,6 +58,16 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     public void setManufacturingYear(int year) { this.manufacturingYear = year; }
 
     /**
+     * Resets the vehicle ID counter back to its initial value.
+     * <p>
+     * This ensures that newly created vehicles will start agaim from ID 1.
+     * Intended for testing or full system resets.
+     */
+    public static void resetCounter() {
+        counter = 0;
+    }
+
+    /**
      * Compare the vehicleID of the current to a different vehicleID
      * <p>
      * Overrides the compareTo method of the Comparable class
@@ -94,12 +103,13 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     /**
      * Returns the vehicle's info in a formatted style
      * <p>
-     * Overrides the toString method of the Object class
-     * @return the formatted String containing the vehicle's info
+     * Abstract so that each subclass can provide
+     * its own specific formatting and include any additional info
+     * relevant to that vehicle type
+     *
+     * @return a formatted String containing this vehicle's information
      */
-    public String toString() {
-        return String.format(TO_STRING_FORMAT, vehicleID, type, name, price, mileage, horsepower, manufacturingYear);
-    }
+    public abstract String toString();
 
     /**
      * Function to add info of a newly created vehicle to their respective data structures

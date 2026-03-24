@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 
-public class VehicleManager extends ArrayList<Vehicle> {
+public class VehicleManager {
 
-    // Since VehicleManager is a type of ArrayList, this just indicates the ArrayList of registered vehicles
+    ArrayList<Vehicle> registeredVehicles = new ArrayList<>();
 
     // BASIC METHODS
     public void addVehicle(Vehicle vehicle) {
-        this.add(vehicle);
+        registeredVehicles.add(vehicle);
     }
 
     /**
@@ -19,9 +19,9 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return true if vehicle was successfully deleted, false otherwise
      */
     public boolean deleteVehicle(int vehicleID) {
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles) {
             if (vehicle.getVehicleID() == vehicleID) {
-                this.remove(vehicle);
+                registeredVehicles.remove(vehicle);
                 return true;
             }
         }
@@ -35,10 +35,18 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return the vehicle if it is in the ArrayList, null otherwise
      */
     public Vehicle getVehicle(int vehicleID) {
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles) {
             if (vehicle.getVehicleID() == vehicleID) { return vehicle; }
         }
         return null;
+    }
+
+    /**
+     * Getter for the list of all registered vehicles
+     * @return the ArrayList of registered vehicles
+     */
+    public ArrayList<Vehicle> getVehiclesList() {
+        return registeredVehicles;
     }
 
     /**
@@ -47,7 +55,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return The size of the Vehicle ArrayList
      */
     public int getVehicleCount() {
-        return this.size();
+        return registeredVehicles.size();
     }
 
     /**
@@ -58,11 +66,20 @@ public class VehicleManager extends ArrayList<Vehicle> {
      */
     public int getVehicleCountByType(VehicleType targetType) {
         int count = 0;
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles   ) {
             if (vehicle.getType() == targetType) { count++; }
         }
 
         return count;
+    }
+
+    /**
+     * Clears all stored vehicle and data related to them.
+     * Resets the whole system.
+     */
+    public void resetData() {
+        registeredVehicles.clear();
+        Vehicle.resetCounter();
     }
 
     // EDIT METHODS
@@ -89,9 +106,17 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
     // TOP / BOTTOM METHODS
 
-    public ArrayList<Integer> getIDTopOrBottomPrice(int topNSize, boolean getTop) {
+    /**
+     * This function will return the sorted vehicleIDs of the top or bottom N values of the prices of all registered vehicles.
+     * Where N is the number of IDs being retrieved.
+     *
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop true if retrieving ID of top values, false if retrieving ID of bottom values
+     * @return The sorted vehicleIDs of the top or bottom N prices
+     */
+    public ArrayList<Integer> getIDTopOrBottomPrice(int listSize, boolean getTop) {
         ArrayList<Double> pricesList = new ArrayList<>();
-        for (Vehicle vehicle: this) {
+        for (Vehicle vehicle: registeredVehicles) {
             pricesList.add(vehicle.getPrice());
         }
 
@@ -100,7 +125,7 @@ public class VehicleManager extends ArrayList<Vehicle> {
         else { Collections.sort(pricesList); } // Sorts into ascending order (lowest values first)
 
         ArrayList<Double> sortedSublist = new ArrayList<>();
-        int returnSize = Math.min(topNSize, pricesList.size()); // In case the number of values in the copied list is less than the listSize parameter
+        int returnSize = Math.min(listSize, pricesList.size()); // In case the number of values in the copied list is less than the listSize parameter
 
         for (int i = 0; i < returnSize; i++ ) {
             sortedSublist.add(pricesList.get(i));
@@ -111,9 +136,138 @@ public class VehicleManager extends ArrayList<Vehicle> {
 
         // Look through prices and find the vehicleIDs linked to them
         for (Double price : sortedSublist) {
-            for (Vehicle vehicle: this) {
+            for (Vehicle vehicle: registeredVehicles) {
                 int id = vehicle.getVehicleID();
                 if (!usedIDs.contains(id) && vehicle.getPrice() == price) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
+    }
+
+    /**
+     * This function will return the sorted vehicleIDs of the top or bottom N values of the horsepowers of all registered vehicles.
+     * Where N is the number of IDs being retrieved.
+     *
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop true if retrieving ID of top values, false if retrieving ID of bottom values
+     * @return The sorted vehicleIDs of the top or bottom N horsepowers
+     */
+    public ArrayList<Integer> getIDTopOrBottomHorsepower(int listSize, boolean getTop) {
+        ArrayList<Integer> horsepowersList = new ArrayList<>();
+        for (Vehicle vehicle: registeredVehicles) {
+            horsepowersList.add(vehicle.getHorsepower());
+        }
+
+        // Sort on whether top or bottom is requested
+        if (getTop) { horsepowersList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(horsepowersList); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        int returnSize = Math.min(listSize, horsepowersList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
+            sortedSublist.add(horsepowersList.get(i));
+        }
+
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        // Look through horsepowers and find the vehicleIDs linked to them
+        for (Integer horsepower : sortedSublist) {
+            for (Vehicle vehicle: registeredVehicles) {
+                int id = vehicle.getVehicleID();
+                if (!usedIDs.contains(id) && vehicle.getHorsepower() == horsepower) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
+    }
+
+    /**
+     * This function will return the sorted vehicleIDs of the top or bottom N values of the mileages of all registered vehicles.
+     * Where N is the number of IDs being retrieved.
+     *
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop true if retrieving ID of top values, false if retrieving ID of bottom values
+     * @return The sorted vehicleIDs of the top or bottom N mileages
+     */
+    public ArrayList<Integer> getIDTopOrBottomMileage(int listSize, boolean getTop) {
+        ArrayList<Integer> mileagesList = new ArrayList<>();
+        for (Vehicle vehicle: registeredVehicles) {
+            mileagesList.add(vehicle.getMileage());
+        }
+
+        // Sort on whether top or bottom is requested
+        if (getTop) { mileagesList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(mileagesList); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        int returnSize = Math.min(listSize, mileagesList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
+            sortedSublist.add(mileagesList.get(i));
+        }
+
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        // Look through horsepowers and find the vehicleIDs linked to them
+        for (Integer mileage : sortedSublist) {
+            for (Vehicle vehicle: registeredVehicles) {
+                int id = vehicle.getVehicleID();
+                if (!usedIDs.contains(id) && vehicle.getMileage() == mileage) {
+                    resultIDs.add(id);
+                    usedIDs.add(id);
+                    break; // Only get one vehicle per info value
+                }
+            }
+        }
+
+        return resultIDs;
+    }
+
+    /**
+     * This function will return the sorted vehicleIDs of the top or bottom N values of the manufacturingYears of all registered vehicles.
+     * Where N is the number of IDs being retrieved.
+     *
+     * @param listSize The number of highest or lowest values the function is retrieving the ID of
+     * @param getTop true if retrieving ID of top values, false if retrieving ID of bottom values
+     * @return The sorted vehicleIDs of the top or bottom N manufacturing years
+     */
+    public ArrayList<Integer> getIDTopOrBottomManufacturingYear(int listSize, boolean getTop) {
+        ArrayList<Integer> yearsList = new ArrayList<>();
+        for (Vehicle vehicle: registeredVehicles) {
+            yearsList.add(vehicle.getManufacturingYear());
+        }
+
+        // Sort on whether top or bottom is requested
+        if (getTop) { yearsList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(yearsList); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        int returnSize = Math.min(listSize, yearsList.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
+            sortedSublist.add(yearsList.get(i));
+        }
+
+        ArrayList<Integer> resultIDs = new ArrayList<>();
+        HashSet<Integer> usedIDs = new HashSet<>();
+
+        // Look through horsepowers and find the vehicleIDs linked to them
+        for (Integer year : sortedSublist) {
+            for (Vehicle vehicle: registeredVehicles) {
+                int id = vehicle.getVehicleID();
+                if (!usedIDs.contains(id) && vehicle.getManufacturingYear() == year) {
                     resultIDs.add(id);
                     usedIDs.add(id);
                     break; // Only get one vehicle per info value
@@ -131,14 +285,14 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return the calculated average price
      */
     public double getAveragePrice() {
-        if (this.isEmpty()) { return 0; }
+        if (registeredVehicles.isEmpty()) { return 0; }
 
         double sum = 0;
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles) {
             sum += vehicle.getPrice();
         }
 
-        return sum / this.size();
+        return sum / registeredVehicles.size();
     }
 
     /**
@@ -146,13 +300,13 @@ public class VehicleManager extends ArrayList<Vehicle> {
      * @return the calculated average mileage
      */
     public double getAverageMileage() {
-        if (this.isEmpty()) { return 0; }
+        if (registeredVehicles.isEmpty()) { return 0; }
 
         double sum = 0;
-        for (Vehicle vehicle : this) {
+        for (Vehicle vehicle : registeredVehicles) {
             sum += vehicle.getMileage();
         }
 
-        return sum / this.size();
+        return sum / registeredVehicles.size();
     }
 }

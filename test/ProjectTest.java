@@ -1,3 +1,4 @@
+import enums.Transmission;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,15 +18,25 @@ import java.util.*;
 
 class ProjectTest {
 
-    private static void createExampleVehicle() { Vehicle.addVehicle("Car", "Honda Accord", 11999.99, 1200, 42, 2001); }
-    private static void createSecondExampleVehicle() { Vehicle.addVehicle("Motorcycle", "Honda", 1999.99, 1500, 100, 2005); }
-    private static void createThirdExampleVehicle() { Vehicle.addVehicle("Plane", "Cessna", 199999.99, 30000, 1000, 2010); }
+    private static VehicleManager manager = new VehicleManager();
+
+    private static void createExampleVehicle() {
+        Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, Transmission.AUTOMATIC);
+        manager.addVehicle(vehicle);
+    }
+    private static void createSecondExampleVehicle() {
+        Vehicle vehicle = new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, "Apes", 4, 5, "Full");
+        manager.addVehicle(vehicle);
+    }
+    private static void createThirdExampleVehicle() {
+        Vehicle.addVehicle("Plane", "Cessna", 199999.99, 30000, 1000, 2010);
+    }
     private static void createFourthExampleVehicle() { Vehicle.addVehicle("Car", "Jeep", 999.99, 5000, 2000, 1999); }
 
     // Reset data before each unit test
     @BeforeEach
     void reset() {
-        Vehicle.resetData();
+        manager.resetData();
     }
 
     //----------Testing Vehicle.java----------

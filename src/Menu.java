@@ -1,4 +1,6 @@
 import java.util.*;
+
+import enums.Transmission;
 import enums.VehicleType;
 
 /**
@@ -53,7 +55,7 @@ public class Menu {
         outputDataOptions.add("Display all Vehicles");
         outputDataOptions.add("Display all Vehicles of a specific type");
         outputDataOptions.add("Display count of Vehicles");
-        outputDataOptions.add("List Top 3 Vehicles by mileage");
+        outputDataOptions.add("List Bottom 3 Vehicles by mileage");
         outputDataOptions.add("List Top 3 Vehicles by horsepower");
         outputDataOptions.add("List Top 3 most expensive Vehicles");
         outputDataOptions.add("List Top 3 cheapest Vehicles");
@@ -274,7 +276,7 @@ public class Menu {
      * @return True if there exists a vehicle with the inputted name and ID in Vehicle.java, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
-        for (Vehicle registeredVehicle : manager) {
+        for (Vehicle registeredVehicle : manager.getVehiclesList()) {
             if (registeredVehicle.getVehicleID() == id && registeredVehicle.getName().equals(name)) { return true; }
         }
 
@@ -423,8 +425,8 @@ public class Menu {
                 case 2 -> displayAllVehicleInfo();
                 case 3 -> displayAllVehicleInfoSpecificType();
                 case 4 -> displayVehicleCount();
-                case 5 -> topThreeMileageGeneral();
-                case 6 -> topThreeHorsepowerGeneral();
+                case 5 -> bottomThreeMileage();
+                case 6 -> topThreeHorsepower();
                 case 7 -> topThreeExpensive();
                 case 8 -> topThreeCheapest();
                 case 9 -> topThreeNewest();
@@ -482,7 +484,7 @@ public class Menu {
         int numberOfDoors=getUserInputInt("Number of Doors", false);
         int seatingCapacity=getUserInputInt("Seating Capacity",false);
         int trunkCapacity=getUserInputInt("Trunk Capacity",false);
-        String transmissionType=getUserInputString("Transmission Type",false);
+        Transmission transmissionType=Transmission.valueOf(getUserInputString("Transmission Type",false));
         return new Car(name, price, horsepower,mileage,manufacturingYear,bodyStyle,numberOfDoors,seatingCapacity,trunkCapacity,transmissionType);
     }
     // For Motorcycle
@@ -755,7 +757,7 @@ public class Menu {
     private static void displayAllVehicleInfo(){
         displayHeader();
 
-        for(Vehicle vehicle : manager){
+        for(Vehicle vehicle : manager.getVehiclesList()){
             int id = vehicle.getVehicleID();
             displayFormattedInfo(id);
         }
@@ -772,7 +774,7 @@ public class Menu {
 
             boolean found = false;
 
-            for (Vehicle vehicle : manager) {
+            for (Vehicle vehicle : manager.getVehiclesList()) {
                 if (vehicle.getType() == neededType) {
                     displayFormattedInfo(vehicle.getVehicleID());
                     found = true;
@@ -798,54 +800,41 @@ public class Menu {
         System.out.printf("The count of planes is: %d %n", manager.getVehicleCountByType(VehicleType.PLANE));
     }
 
-
-//     All topThree functions work the similiarly. They get the top three given info in a list and
-//     output all vehicles that the given info in the list
-
-    /**
-     * Displays the top or bottom N of a specified vehicle info type
-     *
-     * @param topNSize An int representing the top N you want from the data
-     * @param getTop True if we want the top three from the sorted data, false if we want the bottom three
-     * @param infoMap The map of the info type we are assessing
-     */
-    private static void displayTopOrBottomN(int topNSize, boolean getTop) {
-        displayHeader();
-
-        ArrayList<Integer> firstThreeIDs = Vehicle.getTopOrBottomIDsFromIntMap(topNSize, getTop);
-
-        for (int id : firstThreeIDs) {
-            displayFormattedInfo(id);
-        }
-    }
-
     /**
      * Gets the top three highest mileages registered and outputs all necessary info on all the vehicles with those amounts.
      */
-    private static void topThreeMileageGeneral(){
+    private static void bottomThreeMileage(){
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> mileagesMap = Vehicle.getMileagesMap();
+        if (manager.getVehicleCount() >= 3) {
+            displayHeader();
 
-            displayTopOrBottomN(3, true, mileagesMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomMileage(3, true);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
+            }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 mileages!");
         }
     }
 
     /**
      * Gets the top three highest horsepowers registered and outputs all necessary info on all the vehicles with those amounts.
      */
-    private static void topThreeHorsepowerGeneral() {
+    private static void topThreeHorsepower() {
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> horsepowersMap = Vehicle.getHorsepowersMap();
+        if (manager.getVehicleCount() >= 3) {
+            displayHeader();
 
-            displayTopOrBottomN(3, true, horsepowersMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomHorsepower(3, true);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
+            }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 horsepowers!");
         }
     }
 
@@ -864,7 +853,7 @@ public class Menu {
             }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 most expensive!");
         }
     }
 
@@ -883,7 +872,7 @@ public class Menu {
             }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine bottom 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 cheapest!");
         }
     }
 
@@ -892,13 +881,17 @@ public class Menu {
      */
     private static void topThreeNewest() {
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> manufacturingYearsMap = Vehicle.getManufacturingYearsMap();
+        if (manager.getVehicleCount() >= 3) {
+            displayHeader();
 
-            displayTopOrBottomN(3, true, manufacturingYearsMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomManufacturingYear(3, true);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
+            }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 newest!");
         }
     }
 
@@ -907,13 +900,17 @@ public class Menu {
      */
     private static void topThreeOldest() {
         // There must at least be three vehicles registered to use this function
-        if (Vehicle.getAllVehicleIDs().size() >= 3) {
-            Map<Integer, Integer> manufacturingYearsMap = Vehicle.getManufacturingYearsMap();
+        if (manager.getVehicleCount() >= 3) {
+            displayHeader();
 
-            displayTopOrBottomN(3, false, manufacturingYearsMap);
+            ArrayList<Integer> firstThreeIDs = manager.getIDTopOrBottomManufacturingYear(3, false);
+
+            for (int id : firstThreeIDs) {
+                displayFormattedInfo(id);
+            }
         }
         else {
-            System.out.println("Not enough vehicles registered to determine top 3!");
+            System.out.println("Not enough vehicles registered to determine top 3 oldest!");
         }
     }
 
@@ -965,12 +962,13 @@ public class Menu {
      * Displays/Compares the statistics of two vehicles chosen by the user
      */
     private static void compareTwoVehicles(){
-        if (Vehicle.getAllVehicleIDs().size() > 1) {
+        if (manager.getVehicleCount() > 1) {
             int vehicleOneId = getVehicleIDForCompare(1);
             int vehicleTwoId = getVehicleIDForCompare(2);
 
-            String[] vehicleOneInfo = Vehicle.getVehiclesInfo(vehicleOneId);
-            String[] vehicleTwoInfo = Vehicle.getVehiclesInfo(vehicleTwoId);
+            Vehicle vehicleOne = manager.getVehicle(vehicleOneId);
+            Vehicle vehicleTwo = manager.getVehicle(vehicleTwoId);
+
             System.out.println();
             System.out.println();
             System.out.println(VEHICLE_HEADER_COMPARE);
@@ -978,21 +976,21 @@ public class Menu {
 
             System.out.printf(VEHICLE_FORMAT_COMPARE, "ID", "|", vehicleOneId, " ", vehicleTwoId); //ID
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOneInfo[INDEX_TYPE], " ", vehicleTwoInfo[INDEX_TYPE]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Type", "|", vehicleOne.getType(), " ", vehicleTwo.getType());
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOneInfo[INDEX_NAME], " ", vehicleTwoInfo[INDEX_NAME]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Name", "|", vehicleOne.getName(), " ", vehicleTwo.getName());
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOneInfo[INDEX_MILEAGE], printEqualitySymbol(Vehicle.getVehicleMileageFromID(vehicleOneId), Vehicle.getVehicleMileageFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MILEAGE]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Mileage", "|", vehicleOne.getMileage(), printEqualitySymbol(vehicleOne.getMileage(), vehicleTwo.getMileage()), vehicleTwo.getMileage());
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOneInfo[INDEX_HORSEPOWER], printEqualitySymbol(Vehicle.getVehicleHorsepowerFromID(vehicleOneId), Vehicle.getVehicleHorsepowerFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_HORSEPOWER]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Horsepower", "|", vehicleOne.getHorsepower(), printEqualitySymbol(vehicleOne.getHorsepower(), vehicleTwo.getHorsepower()), vehicleTwo.getHorsepower());
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOneInfo[INDEX_MANUFACTURING_YEAR], printEqualitySymbol(Vehicle.getVehicleManufacturingYearFromID(vehicleOneId), Vehicle.getVehicleManufacturingYearFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_MANUFACTURING_YEAR]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|", vehicleOne.getManufacturingYear(), printEqualitySymbol(vehicleTwo.getManufacturingYear(), vehicleTwo.getManufacturingYear()), vehicleTwo.getManufacturingYear());
             System.out.println(VEHICLE_SEP_COMPARE);
-            System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOneInfo[INDEX_PRICE], printEqualitySymbol(Vehicle.getVehiclePriceFromID(vehicleOneId), Vehicle.getVehiclePriceFromID(vehicleTwoId)), vehicleTwoInfo[INDEX_PRICE]);
+            System.out.printf(VEHICLE_FORMAT_COMPARE, "Price", "|", vehicleOne.getPrice(), printEqualitySymbol(vehicleOne.getPrice(), vehicleTwo.getPrice()), vehicleTwo.getPrice());
             System.out.println(VEHICLE_SEP_COMPARE);
         }
         else {
-            System.out.printf("%nNot enough vehicles registered to compare! Only %d vehicles registered currently %n", Vehicle.getAllVehicleIDs().size());
+            System.out.printf("%nNot enough vehicles registered to compare! Only %d vehicles registered currently %n", manager.getVehicleCount());
         }
     }
 }

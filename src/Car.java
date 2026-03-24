@@ -1,22 +1,26 @@
+import enums.Transmission;
 import enums.VehicleType;
 
 public class Car extends Vehicle {
     // Initialize car's bodystyle (hatchback, etc..)
-    private static String bodyStyle = null;
+    private String bodyStyle = null;
 
     // Initialize car's number of doors
-    private static int numberOfDoors = 0;
+    private int numberOfDoors = 0;
 
     // Initialize car's seating capacity
-    private static int seatingCapacity = 0;
+    private int seatingCapacity = 0;
 
     // Initialize car's trunk capacity
-    private static int trunkCapacity = 0;
+    private int trunkCapacity = 0;
 
     // Initialize car's transmission type (Automatic, Manual, Sequential)
-    private static String transmissionType = null;
+    private Transmission transmissionType;
 
-    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, String transmissionType) {
+    // Constant String format for Car's toString method
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-15s %-10d %-15d %-15.2d %-15s%n";
+
+    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, Transmission transmissionType) {
         super(VehicleType.CAR, name, price, horsepower, mileage, manufacturingYear);
         this.bodyStyle = bodyStyle;
         this.numberOfDoors = numberOfDoors;
@@ -30,7 +34,7 @@ public class Car extends Vehicle {
      *
      * @return The car's body style (Hatchback, etc...)
      */
-    public static String getBodyStyle() {
+    public String getBodyStyle() {
         return bodyStyle;
     }
 
@@ -39,8 +43,8 @@ public class Car extends Vehicle {
      *
      * @param bodyStyle The body style of the car you are editing
      */
-    public static void setBodyStyle(String bodyStyle) {
-        Car.bodyStyle = bodyStyle;
+    public void setBodyStyle(String bodyStyle) {
+        this.bodyStyle = bodyStyle;
     }
 
     /**
@@ -48,7 +52,7 @@ public class Car extends Vehicle {
      *
      * @return The number of doors on the car
      */
-    public static int getNumberOfDoors() {
+    public int getNumberOfDoors() {
         return numberOfDoors;
     }
 
@@ -57,8 +61,8 @@ public class Car extends Vehicle {
      *
      * @param numberOfDoors The new number of doors of the car that you are editing
      */
-    public static void setNumberOfDoors(int numberOfDoors) {
-        Car.numberOfDoors = numberOfDoors;
+    public void setNumberOfDoors(int numberOfDoors) {
+        this.numberOfDoors = numberOfDoors;
     }
 
     /**
@@ -66,7 +70,7 @@ public class Car extends Vehicle {
      *
      * @return The car's seating capacity
      */
-    public static int getSeatingCapacity() {
+    public int getSeatingCapacity() {
         return seatingCapacity;
     }
 
@@ -75,8 +79,8 @@ public class Car extends Vehicle {
      *
      * @param seatingCapacity The new seating capacity of the car you are editing
      */
-    public static void setSeatingCapacity(int seatingCapacity) {
-        Car.seatingCapacity = seatingCapacity;
+    public void setSeatingCapacity(int seatingCapacity) {
+        this.seatingCapacity = seatingCapacity;
     }
 
     /**
@@ -84,7 +88,7 @@ public class Car extends Vehicle {
      *
      * @return The trunk capacity of the car
      */
-    public static int getTrunkCapacity() {
+    public int getTrunkCapacity() {
         return trunkCapacity;
     }
 
@@ -93,8 +97,8 @@ public class Car extends Vehicle {
      *
      * @param trunkCapacity The new trunk capacity of the car you are editing
      */
-    public static void setTrunkCapacity(int trunkCapacity) {
-        Car.trunkCapacity = trunkCapacity;
+    public void setTrunkCapacity(int trunkCapacity) {
+        this.trunkCapacity = trunkCapacity;
     }
 
     /**
@@ -102,7 +106,7 @@ public class Car extends Vehicle {
      *
      * @return The transmission type of the car
      */
-    public static String getTransmissionType() {
+    public Transmission getTransmissionType() {
         return transmissionType;
     }
 
@@ -111,7 +115,19 @@ public class Car extends Vehicle {
      *
      * @param transmissionType The new transmission type of the car you are editing
      */
-    public static void setTransmissionType(String transmissionType) {
-        Car.transmissionType = transmissionType;
+    public void setTransmissionType(Transmission transmissionType) {
+        this.transmissionType = transmissionType;
+    }
+
+    /**
+     * Returns the car's info in a formatted style
+     * <p>
+     * Overrides the abstract toString method of the Vehicle super class
+     *
+     * @return a formatted String containing this car's information
+     */
+    @Override
+    public String toString() {
+        return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear(), this.getBodyStyle(), this.getNumberOfDoors(), this.getSeatingCapacity(), this.getTrunkCapacity(), this.getTransmissionType());
     }
 }
