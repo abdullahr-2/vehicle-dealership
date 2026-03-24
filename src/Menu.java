@@ -24,6 +24,7 @@ public class Menu {
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
+    private static final ArrayList<String> transmissionTypeOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
 
@@ -42,6 +43,9 @@ public class Menu {
         addVehicleOptions.add("Add a new Motorcycle");
         addVehicleOptions.add("Add a new Truck");
         addVehicleOptions.add("Add a new Plane");
+
+        addVehicleOptions.add("Manual transmission");
+        addVehicleOptions.add("Automatic transmission");
 
         editVehicleDataOptions.add("Return to main menu");
         editVehicleDataOptions.add("Edit Vehicle name");
@@ -92,7 +96,7 @@ public class Menu {
     private static final int INDEX_HORSEPOWER = 4;
     private static final int INDEX_MANUFACTURING_YEAR = 5;
 
-    private static VehicleManager manager = new VehicleManager();
+    private static final VehicleManager manager = new VehicleManager();
 
     /**
      * This function is what runs the menuLoop() function and is called from Main.java
@@ -327,8 +331,6 @@ public class Menu {
     /**
      * This is a sub-menu for adding new vehicles
      * This is merely a copy of the runMenu() functions but with different text and switch cases
-     * <p>
-     * When you choose a valid option that is not 0, it will run the registerNewVehicle(vehicleType) function where the vehicleType is a String corresponding the chosen option
      */
     private static void addNewVehicleMenu() {
         int option = -1;
@@ -360,6 +362,39 @@ public class Menu {
                 scanner.nextLine();
             }
         }
+    }
+
+    /**
+     * This is a sub-menu for adding new vehicles
+     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     */
+    private static Transmission getTransmissionTypeMenu() {
+        int option = -1;
+
+        while (option <= 0) {
+            String menu = getMenuOptions(transmissionTypeOptions, "What transmission type does it have?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option > 0 && option < addVehicleOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, transmissionTypeOptions.get(option));
+            }
+
+            switch (option) {
+                case 1 -> {
+                    return Transmission.MANUAL;
+                }
+                case 2 -> {
+                    return Transmission.AUTOMATIC;
+                }
+                default -> System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+        return null;
     }
 
     /**
@@ -480,12 +515,12 @@ public class Menu {
      */
     // For Car
     private static Car registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        String bodyStyle=getUserInputString("Body Style", false);
-        int numberOfDoors=getUserInputInt("Number of Doors", false);
-        int seatingCapacity=getUserInputInt("Seating Capacity",false);
-        int trunkCapacity=getUserInputInt("Trunk Capacity",false);
-        Transmission transmissionType=Transmission.valueOf(getUserInputString("Transmission Type",false));
-        return new Car(name, price, horsepower,mileage,manufacturingYear,bodyStyle,numberOfDoors,seatingCapacity,trunkCapacity,transmissionType);
+        String bodyStyle = getUserInputString("Body Style", false);
+        int numberOfDoors = getUserInputInt("Number of Doors", false);
+        int seatingCapacity = getUserInputInt("Seating Capacity",false);
+        int trunkCapacity = getUserInputInt("Trunk Capacity",false);
+        Transmission transmissionType = getTransmissionTypeMenu();
+        return new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
     }
     // For Motorcycle
     private static Motorcycle registerNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
