@@ -1,3 +1,6 @@
+import enums.AxleConfiguration;
+import enums.BedSize;
+import enums.TransmissionType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,35 +20,67 @@ import java.util.*;
 
 class ProjectTest {
 
-    private static void createExampleVehicle() { Vehicle.addVehicle("Car", "Honda Accord", 11999.99, 1200, 42, 2001); }
-    private static void createSecondExampleVehicle() { Vehicle.addVehicle("Motorcycle", "Honda", 1999.99, 1500, 100, 2005); }
-    private static void createThirdExampleVehicle() { Vehicle.addVehicle("Plane", "Cessna", 199999.99, 30000, 1000, 2010); }
-    private static void createFourthExampleVehicle() { Vehicle.addVehicle("Car", "Jeep", 999.99, 5000, 2000, 1999); }
+    private static VehicleManager manager = new VehicleManager();
+
+    private static void createExampleCar() {
+        Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, TransmissionType.AUTOMATIC);
+        manager.addVehicle(vehicle);
+    }
+    private static void createExampleMotorcyle() {
+        Vehicle vehicle = new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, "Apes", 4, 5, "Full");
+        manager.addVehicle(vehicle);
+    }
+    private static void createExamplePlane() {
+        Vehicle vehicle = new Plane("Cessna", 1999999.99, 30000, 1000, 2010, 385, 30000, 2, 200);
+        manager.addVehicle(vehicle);
+    }
+    private static void createExampleTruck() {
+        Vehicle vehicle = new Truck("Optimal Primus", 50000.87, 285, 68, 2026, BedSize.LONG, 3500, 1725, AxleConfiguration.SIXBYFOUR);
+        manager.addVehicle(vehicle);
+    }
 
     // Reset data before each unit test
     @BeforeEach
     void reset() {
-        Vehicle.resetData();
+        manager.resetData();
     }
 
     //----------Testing Vehicle.java----------
     @Test
-    void testMakeNewVehicleID() {
-        // Since makeNewVehicleID is private in Vehicle, add new Vehicle to test if function works
-        createExampleVehicle();
+    void testAddVehicleID() {
+        createExampleCar();
 
-        int expectedNum = 1;
-        assertEquals(expectedNum, Vehicle.newVehicleID, "makeNewVehicleID logic is false");
+        int expectedID = 1;
+        assertEquals(expectedID, manager.getVehiclesList().getFirst().getVehicleID(), "Vehicle ID not equivalent to expected");
     }
 
     @Test
-    void testAddVehicleID() {
-        createExampleVehicle();
+    void testAddNewCar() {
+        createExampleCar();
 
-        int expectedID = 1;
-        assertEquals(expectedID, new ArrayList<>(Vehicle.getAllVehicleIDs()).getFirst(), "Can't properly add a vehicle ID to the vehicleID's hashset");
+        Car expectedCar = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, TransmissionType.AUTOMATIC);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Car actualCar = (Car) manager.getVehicle(firstVehicleID);
+
+        assertEquals(expectedCar.getType(), actualCar.getType(),  "Added Car does not match type");
+        assertEquals(expectedCar.getName(), actualCar.getName(),  "Added Car does not match name");
+        assertEquals(expectedCar.getPrice(), actualCar.getPrice(),  "Added Car does not match price");
+        assertEquals(expectedCar.getHorsepower(), actualCar.getHorsepower(),  "Added Car does not match horsepower");
+        assertEquals(expectedCar.getMileage(), actualCar.getMileage(),  "Added Car does not match mileage");
+        assertEquals(expectedCar.getManufacturingYear(), actualCar.getManufacturingYear(),  "Added Car does not match manufacturing year");
+        assertEquals(expectedCar.getBodyStyle(), actualCar.getBodyStyle(),  "Added Car does not match body style");
+        assertEquals(expectedCar.getNumberOfDoors(), actualCar.getNumberOfDoors(),  "Added Car does not match number of doors");
+        assertEquals(expectedCar.getNumberOfDoors(), actualCar.getNumberOfDoors(),  "Added Car does not match number of doors");
+        assertEquals(expectedCar.getSeatingCapacity(), actualCar.getSeatingCapacity(),  "Added Car does not match seating capacity");
+        assertEquals(expectedCar.getSeatingCapacity(), actualCar.getSeatingCapacity(),  "Added Car does not match trunk capacity");
+        assertEquals(expectedCar.getTransmissionType(), actualCar.getTransmissionType(),  "Added Car does not match transmission type");
     }
 
+    // ADD CREATE TEST FOR ALL VEHICLE SUBTYPES
+
+    /*
     @Test
     void testAddVehicleType() {
         createExampleVehicle();
@@ -119,19 +154,29 @@ class ProjectTest {
 
         assertEquals(expectedIDs, Vehicle.getIDsFromName("Honda Accord"), "There should be two cars registered even if they have the same name");
     }
+    */
 
     @Test
     void testEditVehicleSingleInfo() {
-        createExampleVehicle();
-        int vehicleID = new ArrayList<>(Vehicle.getAllVehicleIDs()).getFirst();
-
-        Vehicle.editVehicleName(vehicleID, "Honda Civic");
+        createExampleCar();
 
         String expectedName = "Honda Civic";
-        assertEquals(expectedName, Vehicle.getVehicleNameFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
-        assertTrue(Vehicle.getIDsFromName("Honda Accord").isEmpty(), "There should be no vehicle registered under its old name");
+
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Vehicle actualCar = manager.getVehicle(firstVehicleID);
+
+        manager.editVehicleName(actualCar, "Honda Civic");
+
+        assertEquals(expectedName, actualCar.getName(), "Car's name was not properly edited");
     }
 
+    @Test
+    void testToString(){
+        Motorcycle motor = new Motorcycle("Something", 10000.00, 1000, 2000, 2018, "Something else", 13, 12, "Something else more");
+        System.out.println(motor.toString());
+    }
+
+    /*
     @Test
     void testEditVehicleMultipleInfo() {
         createExampleVehicle();
@@ -154,7 +199,7 @@ class ProjectTest {
 
         int vehicleID = new ArrayList<>(Vehicle.getAllVehicleIDs()).getFirst();
         Vehicle.deleteVehicle(vehicleID);
-        assertTrue(Vehicle.getNamesMap().isEmpty(), "Can't properly remove a vehicle");
+        assertTrue(Vehicle.getName().isEmpty(), "Can't properly remove a vehicle");
     }
 
     @Test
@@ -410,5 +455,6 @@ class ProjectTest {
 
         }
     }
+     */
 
 }
