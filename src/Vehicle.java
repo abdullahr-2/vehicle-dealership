@@ -100,15 +100,25 @@ public abstract class Vehicle implements Comparable<Vehicle> {
         return Integer.hashCode(vehicleID);
     }
 
-
+    /**
+     * Returns all core fields of the vehicle as an array of Strings.
+     * This does not include any subclass specific fields.
+     * <p>
+     * This method converts each attribute of the vehicle into its String
+     * representation, making it useful for tasks such as file writing
+     * (e.g., CSV export), display formatting, or data transfer.
+     *
+     * @return a String array containing, in order:
+     *         type, name, price, horsepower, mileage, and manufacturing year
+     */
     public String[] getAllFields() {
         return new String[]{
-                type.toString(),
-                name,
-                Double.toString(price),
-                Integer.toString(horsepower),
-                Integer.toString(mileage),
-                Integer.toString(manufacturingYear)
+                this.getType().getDataName(),
+                this.getName(),
+                Double.toString(this.getPrice()),
+                Integer.toString(this.getHorsepower()),
+                Integer.toString(this.getMileage()),
+                Integer.toString(this.getManufacturingYear())
         };
     }
 

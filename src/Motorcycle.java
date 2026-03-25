@@ -100,15 +100,28 @@ public class Motorcycle extends Vehicle {
         this.fairingType = fairingType;
     }
 
-
+    /**
+     * Returns all fields of the Motorcycle as an array of Strings
+     * <p>
+     * This method extends the base getAllFields method by including
+     * the subclass specific fields in addition to the base fields
+     * <p>
+     * All values are converted to their String representations, making this method
+     * suitable for tasks such as CSV file writing
+     *
+     * @return a String array containing, in order:
+     *         type, name, price, horsepower, mileage, manufacturing year,
+     *         handle bar style, seat height, wheelbase, and fairing type
+     */
     @Override
-
     public String[] getAllFields(){
-        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+4);
-        allFields[6]=handleBarStyle.toString();
-        allFields[7]=String.valueOf(seatHeight);
-        allFields[8]=String.valueOf(wheelbase);
-        allFields[9]=fairingType.toString();
+        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 4);
+
+        allFields[6] = this.getHandleBarStyle().getDataName();
+        allFields[7] = String.valueOf(this.getSeatHeight());
+        allFields[8] = String.valueOf(this.getWheelbase());
+        allFields[9] = this.getFairingType().getDataName();
+
         return allFields;
     }
 

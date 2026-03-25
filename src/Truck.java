@@ -103,19 +103,30 @@ public class Truck extends Vehicle {
         this.axleConfiguration = axleConfiguration;
     }
 
+    /**
+     * Returns all fields of the Truck as an array of Strings
+     * <p>
+     * This method extends the base getAllFields method by including
+     * the subclass specific fields in addition to the base fields
+     * <p>
+     * All values are converted to their String representations, making this method
+     * suitable for tasks such as CSV file writing
+     *
+     * @return a String array containing, in order:
+     *         type, name, price, horsepower, mileage, manufacturing year,
+     *         cargo bed size, towing capacity, payload capacity, and axle configuration
+     */
     @Override
     public String[] getAllFields(){
-        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+4);
-        allFields[6]=cargoBedSize.toString();
-        allFields[7]=String.valueOf(towingCapacity);
-        allFields[8]=String.valueOf(payloadCapacity);
-        allFields[9]=axleConfiguration.toString();
+        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 4);
+
+        allFields[6] = this.getCargoBedSize().getDataName();
+        allFields[7] = String.valueOf(this.getTowingCapacity());
+        allFields[8] = String.valueOf(this.getPayloadCapacity());
+        allFields[9] = this.getAxleConfiguration().getDataName();
+
         return allFields;
     }
-
-
-
-
     /**
      * Returns the truck's info in a formatted style
      * <p>
