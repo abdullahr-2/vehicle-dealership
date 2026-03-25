@@ -114,16 +114,15 @@ public class Menu {
     private static final int INDEX_HORSEPOWER = 4;
     private static final int INDEX_MANUFACTURING_YEAR = 5;
 
-    private static final VehicleManager manager = new VehicleManager();
+    private static VehicleManager manager = null;
 
     /**
      * This function is what runs the menuLoop() function and is called from Main.java
      */
-    public static void runMenu() {
+    public static void runMenu(VehicleManager givenManager) {
+        manager = givenManager;
         menuLoop(initialOptions, "Welcome to the vehicle dealership! What would you like to do?");
-
-        // Run when menu loop is done
-        System.out.println("Thanks for visiting the vehicle dealership!");
+        //When loop is done, it will return to Main
     }
 
     /**
