@@ -779,12 +779,18 @@ public class Menu {
         }
     }
 
+    /**
+     * Saves current data into current save file
+     */
     private static void saveData(){
         System.out.println("Saving data");
         Reader.saveFile(Main.getSaveFile(), manager);
         System.out.println("Current data saved to " + Main.getSaveFile() + ". If you would like to save to a different file please choose option to change save File");
     }
 
+    /**
+     * Load Data from any file
+     */
     private static void loadData(){
         System.out.println("Enter file name to load data from:");
 
@@ -793,6 +799,9 @@ public class Menu {
         Reader.readFile(file, manager);
     }
 
+    /**
+     * Change file to save to and save. If file given does not exist it will create one.
+     */
     private static void changeSaveFile(){
         System.out.println("Enter file name to change save file. If file does not Exist it will be created.");
         File file = new File(scanner.nextLine());
