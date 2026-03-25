@@ -94,9 +94,14 @@ public class Truck extends Vehicle {
     public void setAxleConfiguration(AxleConfiguration axleConfiguration) {
         this.axleConfiguration = axleConfiguration;
     }
-
+    private static final String FORMAT = "%s\t%s\t%s\t%s\t%n";
+    private static final String HEADER = Vehicle.VEHICLE_HEADER+String.format(FORMAT, "Cargo Bed Size", "Towing Capacity", "Payload Capacity", "Axle Configuration");
+    //        cargoBedSize;
+    //        towingCapacity;
+    //        payloadCapacity;
+    //        axleConfiguration;
     @Override
     public String toString() {
-        return "";
+        return super.toString() + String.format(FORMAT, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
     }
 }
