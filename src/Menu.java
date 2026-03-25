@@ -9,11 +9,11 @@
  */
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.*;
 
 import enums.*;
+import vehicles.*;
 
 /**
  * CPSC 233 Project Menu file.

@@ -2,7 +2,7 @@ import enums.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
+import vehicles.*;
 import java.io.File;
 import java.util.*;
 

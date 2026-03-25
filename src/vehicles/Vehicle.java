@@ -1,3 +1,5 @@
+package vehicles;
+
 /*
  * March 25, 2025
  *
@@ -9,9 +11,6 @@
  */
 
 import enums.VehicleType;
-
-import java.util.*;
-import java.util.ArrayList;
 
 /**
  * CPSC 233 Project Data file.

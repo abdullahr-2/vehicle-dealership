@@ -9,6 +9,7 @@
  */
 
 import enums.*;
+import vehicles.*;
 
 import java.io.*;
 import java.util.Scanner;

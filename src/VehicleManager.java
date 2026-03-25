@@ -9,6 +9,7 @@
  */
 
 import enums.VehicleType;
+import vehicles.Vehicle;
 
 import java.util.ArrayList;
 import java.util.Collections;
