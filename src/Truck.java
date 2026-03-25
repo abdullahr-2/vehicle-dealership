@@ -2,6 +2,8 @@ import enums.AxleConfiguration;
 import enums.BedSize;
 import enums.VehicleType;
 
+import java.util.Arrays;
+
 public class Truck extends Vehicle {
     // Initialize truck's cargoBedSize (short, standard, or long)
     private BedSize cargoBedSize;
@@ -94,6 +96,16 @@ public class Truck extends Vehicle {
     public void setAxleConfiguration(AxleConfiguration axleConfiguration) {
         this.axleConfiguration = axleConfiguration;
     }
+    @Override
+    public String[] getAllFields(){
+        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+4);
+        allFields[6]=cargoBedSize.toString();
+        allFields[7]=String.valueOf(towingCapacity);
+        allFields[8]=String.valueOf(payloadCapacity);
+        allFields[9]=axleConfiguration.toString();
+        return allFields;
+    }
+
     private static final String FORMAT = "%s\t%s\t%s\t%s\t%n";
     private static final String HEADER = Vehicle.VEHICLE_HEADER+String.format(FORMAT, "Cargo Bed Size", "Towing Capacity", "Payload Capacity", "Axle Configuration");
     //        cargoBedSize;

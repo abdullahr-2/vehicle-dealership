@@ -83,9 +83,7 @@ public class Reader {
 
             for(Vehicle vehicle: manager.registeredVehicles){
 //                pw.write(vehicle.hashCode() + separator);
-
-                String[] allInfo = Vehicle.getVehiclesInfo(id);
-
+                String[] allInfo = vehicle.getAllFields();
                 for(String info: allInfo){
                     pw.write(info + separator);
                 }

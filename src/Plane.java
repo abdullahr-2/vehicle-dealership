@@ -1,5 +1,7 @@
 import enums.VehicleType;
 
+import java.util.Arrays;
+
 public class Plane extends Vehicle {
     /**
      * Plane's wingspan in feet
@@ -121,8 +123,25 @@ public class Plane extends Vehicle {
         this.landingGearConfiguration = landingGearConfiguration;
     }
 
+
+    @Override
+    public String[] getAllFields(){
+        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+4);
+        allFields[6]=String.valueOf(wingspan);
+        allFields[7]=String.valueOf(cruisingAltitude);
+        allFields[8]=String.valueOf(numberOfEngines);
+        allFields[9]=landingGearConfiguration;
+        return allFields;
+    }
+    private static final String FORMAT = "%s\t%s\t%s\t%s\t%s\t%n";
+    public static final String HEADER = Vehicle.VEHICLE_HEADER + String.format(FORMAT, "Wingspan", "Cruising Altitude", "Number of Engines","Passenger Capacity", "Landing gear Configuration");
+//wingspan;
+//cruisingAltitude;
+//numberOfEngines;
+//passengerCapacity;
+//getLandingGearConfiguration();
     @Override
     public String toString() {
-        return "";
+        return String.format(FORMAT, getWingspan(),getCruisingAltitude(),getNumberOfEngines(),getPassengerCapacity(),getLandingGearConfiguration());
     }
 }
