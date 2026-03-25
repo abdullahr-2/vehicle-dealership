@@ -1,4 +1,4 @@
-import enums.Transmission;
+import enums.TransmissionType;
 
 import java.io.*;
 import java.util.Scanner;
@@ -37,7 +37,7 @@ public class Reader {
                         int numberOfDoors = Integer.parseInt(values[7]);
                         int seatingCapacity = Integer.parseInt(values[8]);
                         int trunkCapacity = Integer.parseInt(values[9]);
-                        Transmission transmissionType = Transmission.valueOf(values[10].toUpperCase());
+                        TransmissionType transmissionType = TransmissionType.valueOf(values[10].toUpperCase());
                         vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle,numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
                 }
 

@@ -1,6 +1,6 @@
 package enums;
 
-public enum Transmission {
+public enum TransmissionType {
     MANUAL("Manual"),
     AUTOMATIC("Automatic");
 
@@ -10,17 +10,17 @@ public enum Transmission {
     private final String stringName;
 
     /**
-     * Constructs a Transmission with a specified display name.
+     * Constructs a TransmissionType with a specified display name.
      *
-     * @param stringName the String representation of the Transmission
+     * @param stringName the String representation of the TransmissionType
      */
-    Transmission(String stringName) {
+    TransmissionType(String stringName) {
         this.stringName = stringName;
     }
 
 
     /**
-     * Returns the display name of this Transmission enum.
+     * Returns the display name of this TransmissionType enum.
      * <p>
      * Overrides the default toString() method to provide a more
      * user-friendly representation instead of the enum constant name.

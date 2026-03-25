@@ -1,4 +1,4 @@
-import enums.Transmission;
+import enums.TransmissionType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,7 +21,7 @@ class ProjectTest {
     private static VehicleManager manager = new VehicleManager();
 
     private static void createExampleVehicle() {
-        Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, Transmission.AUTOMATIC);
+        Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, TransmissionType.AUTOMATIC);
         manager.addVehicle(vehicle);
     }
     private static void createSecondExampleVehicle() {

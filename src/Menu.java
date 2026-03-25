@@ -1,6 +1,6 @@
 import java.util.*;
 
-import enums.Transmission;
+import enums.TransmissionType;
 import enums.VehicleType;
 
 /**
@@ -24,7 +24,7 @@ public class Menu {
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
-    private static final ArrayList<String> transmissionTypeOptions = new ArrayList<>();
+    private static final ArrayList<String> getTransmissionTypeOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
 
@@ -44,8 +44,8 @@ public class Menu {
         addVehicleOptions.add("Add a new Truck");
         addVehicleOptions.add("Add a new Plane");
 
-        addVehicleOptions.add("Manual transmission");
-        addVehicleOptions.add("Automatic transmission");
+        getTransmissionTypeOptions.add("Manual transmission");
+        getTransmissionTypeOptions.add("Automatic transmission");
 
         editVehicleDataOptions.add("Return to main menu");
         editVehicleDataOptions.add("Edit Vehicle name");
@@ -368,33 +368,35 @@ public class Menu {
      * This is a sub-menu for adding new vehicles
      * This is merely a copy of the runMenu() functions but with different text and switch cases
      */
-    private static Transmission getTransmissionTypeMenu() {
+    private static TransmissionType getTransmissionTypeMenu() {
         int option = -1;
 
-        while (option <= 0) {
-            String menu = getMenuOptions(transmissionTypeOptions, "What transmission type does it have?");
+        // Transmission type we are returning
+        TransmissionType transmissionType = null;
+
+        while (transmissionType == null) {
+            String menu = getMenuOptions(getTransmissionTypeOptions, "What transmission type does it have?");
 
             System.out.println(menu);
 
             // Get user input
             option = getChoice();
 
-            if (option > 0 && option < addVehicleOptions.size()) {
+            if (option > 0 && option < getTransmissionTypeOptions.size()) {
                 System.out.printf("Selected option %d. %s%n",
-                        option, transmissionTypeOptions.get(option));
-            }
+                        option, getTransmissionTypeOptions.get(option));
 
-            switch (option) {
-                case 1 -> {
-                    return Transmission.MANUAL;
+                switch (option) {
+                    case 1 -> transmissionType = TransmissionType.MANUAL;
+                    case 2 -> transmissionType = TransmissionType.AUTOMATIC;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
                 }
-                case 2 -> {
-                    return Transmission.AUTOMATIC;
-                }
-                default -> System.out.printf("Option %d not recognized!%n", option);
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
             }
         }
-        return null;
+        
+        return transmissionType;
     }
 
     /**
@@ -519,7 +521,7 @@ public class Menu {
         int numberOfDoors = getUserInputInt("Number of Doors", false);
         int seatingCapacity = getUserInputInt("Seating Capacity",false);
         int trunkCapacity = getUserInputInt("Trunk Capacity",false);
-        Transmission transmissionType = getTransmissionTypeMenu();
+        TransmissionType transmissionType = getTransmissionTypeMenu();
         return new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
     }
     // For Motorcycle

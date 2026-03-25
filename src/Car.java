@@ -1,4 +1,4 @@
-import enums.Transmission;
+import enums.TransmissionType;
 import enums.VehicleType;
 
 public class Car extends Vehicle {
@@ -15,12 +15,12 @@ public class Car extends Vehicle {
     private int trunkCapacity = 0;
 
     // Initialize car's transmission type (Automatic, Manual, Sequential)
-    private Transmission transmissionType;
+    private TransmissionType transmissionType;
 
     // Constant String format for Car's toString method
     private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-15s %-10d %-15d %-15.2d %-15s%n";
 
-    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, Transmission transmissionType) {
+    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, TransmissionType transmissionType) {
         super(VehicleType.CAR, name, price, horsepower, mileage, manufacturingYear);
         this.bodyStyle = bodyStyle;
         this.numberOfDoors = numberOfDoors;
@@ -106,7 +106,7 @@ public class Car extends Vehicle {
      *
      * @return The transmission type of the car
      */
-    public Transmission getTransmissionType() {
+    public TransmissionType getTransmissionType() {
         return transmissionType;
     }
 
@@ -115,7 +115,7 @@ public class Car extends Vehicle {
      *
      * @param transmissionType The new transmission type of the car you are editing
      */
-    public void setTransmissionType(Transmission transmissionType) {
+    public void setTransmissionType(TransmissionType transmissionType) {
         this.transmissionType = transmissionType;
     }
 
