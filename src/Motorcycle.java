@@ -98,8 +98,14 @@ public class Motorcycle extends Vehicle {
         this.fairingType = fairingType;
     }
 
+
     @Override
     public String toString() {
-        return "";
+        StringBuilder builder = new StringBuilder();
+        builder.append(super.toString());
+        String FORMAT = "%-10s %-5s %-5s %-10s %n";
+        String news =String.format(FORMAT, handleBarStyle, seatHeight, wheelbase, fairingType);
+        builder.append(news);
+        return builder.toString();
     }
 }

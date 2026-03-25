@@ -50,22 +50,22 @@ public class Reader {
         }
     }
 
-    public static void saveFile(File file) {
-        try (PrintWriter pw = new PrintWriter(file)) {
-            String separator = ",";
-
-            for(Integer id: Vehicle.getAllVehicleIDs()){
-                pw.write(id + separator);
-
-                String[] allInfo = Vehicle.getVehiclesInfo(id);
-
-                for(String info: allInfo){
-                    pw.write(info + separator);
-                }
-                pw.println(); // Moves to next line
-            }
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
-        }
-    }
+//    public static void saveFile(File file) {
+//        try (PrintWriter pw = new PrintWriter(file)) {
+//            String separator = ",";
+//
+//            for(Integer id: Vehicle.getAllVehicleIDs()){
+//                pw.write(id + separator);
+//
+//                String[] allInfo = Vehicle.getVehiclesInfo(id);
+//
+//                for(String info: allInfo){
+//                    pw.write(info + separator);
+//                }
+//                pw.println(); // Moves to next line
+//            }
+//        } catch (IOException ex) {
+//            throw new RuntimeException(ex);
+//        }
+//    }
 }

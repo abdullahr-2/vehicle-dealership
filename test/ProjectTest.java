@@ -170,6 +170,12 @@ class ProjectTest {
         assertEquals(expectedName, actualCar.getName(), "Car's name was not properly edited");
     }
 
+    @Test
+    void testToString(){
+        Motorcycle motor = new Motorcycle("Something", 10000.00, 1000, 2000, 2018, "Something else", 13, 12, "Something else more");
+        System.out.println(motor.toString());
+    }
+
     /*
     @Test
     void testEditVehicleMultipleInfo() {
