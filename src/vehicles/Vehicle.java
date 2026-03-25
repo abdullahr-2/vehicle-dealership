@@ -149,10 +149,10 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     }
 
     /**
-     * Check if this vehicle is equal to a different object (Check if their vehicleIDs are equal)
+     * Check if this vehicle is equal to a different object (Check if their fields are equal)
      * <p>
      * Overrides the equals method of the Comparable class
-     * @return true if the other object is a vehicle and its vehicleID is equal to the current's, false otherwise
+     * @return true if the other object is a vehicle and its fields are equal to the current's, false otherwise
      */
     @Override
     public boolean equals(Object obj) {

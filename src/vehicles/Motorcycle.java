@@ -160,6 +160,12 @@ public class Motorcycle extends Vehicle {
         return super.toString() +String.format(TO_STRING_FORMAT, this.getHandleBarStyle(), this.getSeatHeight(), this.getWheelbase(), this.getFairingType());
     }
 
+    /**
+     * Check if this vehicle is equal to a different object (Check if their fields are equal)
+     * <p>
+     * Overrides the equals method of the Comparable class
+     * @return true if the other object is a vehicle and its fields are equal to the current's, false otherwise
+     */
     @Override
     public boolean equals(Object o) {
         if(!super.equals(o)){return false;}
