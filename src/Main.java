@@ -23,45 +23,29 @@ public class Main {
      */
     private static final VehicleManager vehicleManager = VehicleManager.getInstance();
     private static File saveFile;
-    public static void main(String[] args) {
+
+    private static void main(String[] args) {
         if (args.length < 1) {
             System.out.println("Running without file...");
-        }
-        else if (args.length > 1) {
+        } else if (args.length > 1) {
             System.out.println("Too many arguments passed, running without file...");
-        }
-        else {
+        } else {
             saveFile = new File(args[0]);
 
             if (saveFile.exists()){
                 System.out.println("Loading file");
                 Reader.readFile(saveFile, vehicleManager);
 
-                System.out.println("Current save file is " + saveFile);
+                System.out.println("Current save file is " + saveFile.getAbsolutePath());
             }
             else {
                 System.out.println("Save file does not exist, running without file...");
             }
         }
 
+        // Run the interactive menu
         Menu.runMenu();
-        Reader.saveFile(saveFile, vehicleManager);
+
         System.out.println("Thanks for visiting the vehicle dealership!");
-    }
-
-    /**
-     * Getter for the save file
-     * @return The save file
-     */
-    public static File getSaveFile() {
-        return saveFile;
-    }
-
-    /**
-     * Changes current save file to one passed as argument
-     * @param newFile file to become new save file
-     */
-    public static void setSaveFile(File newFile) {
-        saveFile = newFile;
     }
 }

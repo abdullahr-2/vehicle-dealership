@@ -816,7 +816,7 @@ public class Menu {
                 success = true;
             } catch (IOException e) {
                 System.out.println("Error saving file: " + e.getMessage());
-                System.out.println("Please enter a valid file path.");
+                System.out.print("Please enter a valid file path: ");
             }
         } while(!success);
     }
@@ -824,17 +824,70 @@ public class Menu {
     private static void loadData(){
         System.out.println("Enter file name to load data from:");
 
-        File file = new File(scanner.nextLine());
-        System.out.println("Loading data");
-        Reader.readFile(file, manager);
+        boolean success = false;
+
+        do {
+            String input = scanner.nextLine().trim();
+
+            if (input.isEmpty()) {
+                System.out.println("Please enter a valid file path.");
+                continue;
+            }
+
+            File file = new File(input);
+
+            if (!file.exists()) {
+                System.out.print("File does not exist. Enter a valid file path: ");
+                continue;
+            }
+
+            try {
+                System.out.println("Loading data...");
+                Reader.readFile(file, manager);
+
+                System.out.println("Data succesfully loaded from " + file.getAbsolutePath());
+                success = true;
+            } catch (Exception e) {
+                System.out.println("Error loading data: " + e.getMessage());
+                System.out.print("Please enter a valid file path: ");
+            }
+        } while (!success);
     }
 
-    private static void changeSaveFile(){
-        System.out.println("Enter file name to change save file. If file does not Exist it will be created.");
-        File file = new File(scanner.nextLine());
-        System.out.println("Changing file");
-        Main.setSaveFile(file);
-        saveData();
+    private static void changeSaveFile() {
+        System.out.println("Enter file name to load data from and replace current data:");
+
+        boolean success = false;
+
+        do {
+            String input = scanner.nextLine().trim();
+
+            if (input.isEmpty()) {
+                System.out.println("Please enter a valid file path.");
+                continue;
+            }
+
+            File file = new File(input);
+
+            if (!file.exists()) {
+                System.out.print("File does not exist. Enter a valid file path: ");
+                continue;
+            }
+
+            try {
+                // Delete current data
+                manager.resetData();
+
+                System.out.println("Loading data...");
+                Reader.readFile(file, manager);
+
+                System.out.println("Current data cleared and new data succesfully loaded from " + file.getAbsolutePath());
+                success = true;
+            } catch (Exception e) {
+                System.out.println("Error loading data: " + e.getMessage());
+                System.out.print("Please enter a valid file path: ");
+            }
+        } while (!success);
     }
 
     /**
