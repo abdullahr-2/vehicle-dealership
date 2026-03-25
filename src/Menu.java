@@ -32,6 +32,8 @@ public class Menu {
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
 
+    private static final ArrayList<String> saveLoadDataOptions = new ArrayList<>();
+
 
     // Initialize options into ArrayLists
     static {
@@ -80,6 +82,10 @@ public class Menu {
         outputDataOptions.add("Get average mileage of all Vehicles");
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
+
+        editVehicleDataOptions.add("Return to main menu");
+        editVehicleDataOptions.add("Save current data to file");
+        editVehicleDataOptions.add("Load data from file");
     }
 
     // Constants for displaying output
@@ -285,7 +291,7 @@ public class Menu {
     }
 
     /**
-     * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Vehicle.java
+     * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Vehicle.java.
      *
      * @param id An inputted int representing a vehicle's registered ID
      * @param name An inputted String which is the vehicle's registered name
@@ -301,7 +307,8 @@ public class Menu {
     }
 
     /**
-     * This function runs the menu display
+     * This function runs the menu display.
+     * <p>
      * Note: This function's design is based off the one given in the example video by Dr. Hudson
      *       Source: https://d2l.ucalgary.ca/d2l/le/content/719643/viewContent/7310043/View
      *
@@ -341,8 +348,9 @@ public class Menu {
     }
 
     /**
-     * This is a sub-menu for adding new vehicles
-     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     * This is a sub-menu for adding new vehicles.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
      */
     private static void addNewVehicleMenu() {
         int option = -1;
@@ -377,9 +385,9 @@ public class Menu {
     }
 
     /**
-     * Opens a sub-menu which allows the user to choose a transmission type
+     * Opens a sub-menu which allows the user to choose a transmission type.
      * <p>
-     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
      *
      * @return the transmission type the user chooses
      */
@@ -415,9 +423,9 @@ public class Menu {
     }
 
     /**
-     * Opens a sub-menu which allows the user to choose a cargo bed size
+     * Opens a sub-menu which allows the user to choose a cargo bed size.
      * <p>
-     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
      *
      * @return the cargo bed size the user chooses
      */
@@ -454,9 +462,9 @@ public class Menu {
     }
 
     /**
-     * Opens a sub-menu which allows the user to choose an axle configuration
+     * Opens a sub-menu which allows the user to choose an axle configuration.
      * <p>
-     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
      *
      * @return the axle configuration size the user chooses
      */
@@ -494,8 +502,9 @@ public class Menu {
     }
 
     /**
-     * This is a sub-menu for editing the data on already existing vehicles
-     * This is merely a copy of the menuLoop() functions but with different text and different switch cases
+     * This is a sub-menu for editing the data on already existing vehicles.
+     * <p>
+     * This is merely a copy of the menuLoop() functions but with different text and different switch cases.
      */
     private static void editVehicleDataMenu() {
         int option = -1;
@@ -531,8 +540,9 @@ public class Menu {
     }
 
     /**
-     * This is a sub-menu for getting info on registered vehicles
-     * This is merely a copy of the menuLoop() functions but with different text and different switch cases
+     * This is a sub-menu for getting info on registered vehicles.
+     * <p>
+     * This is merely a copy of the menuLoop() functions but with different text and different switch cases.
      */
     private static void getVehicleInfoMenu() {
         int option = -1;
@@ -565,6 +575,41 @@ public class Menu {
                 case 11 -> displayAverageMileage();
                 case 12 -> displayAveragePrice();
                 case 13 -> compareTwoVehicles();
+                default -> System.out.printf("Option %d not recognized!%n", option);
+            }
+
+            if (option != 0) {
+                System.out.println("Press Enter to continue...");
+                scanner.nextLine();
+            }
+        }
+    }
+
+    /**
+     * Menu that allows users to save data to a file, or load data from a file.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     */
+    private static void saveLoadDataMenu() {
+        int option = -1;
+
+        while (option != 0) {
+            String menu = getMenuOptions(saveLoadDataOptions, "Save/Load Data");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option > 0 && option < saveLoadDataOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, saveLoadDataOptions.get(option));
+            }
+
+            switch (option) {
+                case 0 -> System.out.println("Returning to Main Menu...");
+                case 1 -> System.out.println("Saving data");
+                case 2 -> System.out.println("Loading data");
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
