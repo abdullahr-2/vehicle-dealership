@@ -480,4 +480,44 @@ class ProjectTest {
 
         assertArrayEquals(expected, actual, "Motorcycle getAllFields function not working as expected");
     }
+
+    @Test
+    void testToStringCar() {
+        Car car = createExampleCar();
+
+        String expected = "1          Car          Honda Accord 11999.99     42         1200           2001                 Hatchback  4          5          2000           Automatic";
+        String actual = car.toString().stripTrailing();
+
+        assertEquals(expected, actual, "Car toString not working as expected");
+    }
+
+    @Test
+    void testToStringMotorcycle() {
+        Motorcycle motorcycle = createExampleMotorcyle();
+
+        String expected = "1          Motorcycle   Honda Gold Wing 2999.99      10000      1500           2005                 Apes       4          5          Full Fairing";
+        String actual = motorcycle.toString().stripTrailing();
+
+        assertEquals(expected, actual, "Motorcycle toString not working as expected");
+    }
+
+    @Test
+    void testToStringTruck() {
+        Truck truck = createExampleTruck();
+
+        String expected = "1          Truck        Optimal Primus 50000.87     68         285            2026                 Long       3500       1725       6x4";
+        String actual = truck.toString().stripTrailing();
+
+        assertEquals(expected, actual, "Truck toString not working as expected");
+    }
+
+    @Test
+    void testToStringPlane() {
+        Plane plane = createExamplePlane();
+
+        String expected = "1          Plane        Cessna       1999999.99   1000       30000          2010                 385        30000      2          200            Tandem";
+        String actual = plane.toString().stripTrailing();
+
+        assertEquals(expected, actual, "Plane toString not working as expected");
+    }
 }
