@@ -291,4 +291,44 @@ class ProjectTest {
         assertTrue(car.equals(car), "equals function no working as intended");
         assertFalse(car.equals(truck), "equals function no working as intended");
     }
+
+    @Test
+    void testGetAllFieldsPlane() { // Indirectly tests Vehicle getAllFields
+        Plane plane = createExamplePlane();
+
+        String[] expected = new String[] {"PLANE", "Cessna", "1999999.99", "30000", "1000", "2010", "385", "30000", "2", "200", "TANDEM"};
+        String[] actual = plane.getAllFields();
+
+        assertArrayEquals(expected, actual, "Plane getAllFields function not working as expected");
+    }
+
+    @Test
+    void testGetAllFieldsCar() { // Indirectly tests Vehicle getAllFields
+        Car car = createExampleCar();
+
+        String[] expected = new String[] {"CAR", "Honda Accord", "11999.99", "1200", "42", "2001", "HATCHBACK", "4", "5", "2000", "AUTOMATIC"};
+        String[] actual = car.getAllFields();
+
+        assertArrayEquals(expected, actual, "Car getAllFields function not working as expected");
+    }
+
+    @Test
+    void testGetAllFieldsTruck() { // Indirectly tests Vehicle getAllFields
+        Truck truck = createExampleTruck();
+
+        String[] expected = new String[] {"TRUCK", "Optimal Primus", "50000.87", "285", "68", "2026", "LONG", "3500", "1725", "SIXBYFOUR"};
+        String[] actual = truck.getAllFields();
+
+        assertArrayEquals(expected, actual, "Truck getAllFields function not working as expected");
+    }
+
+    @Test
+    void testGetAllFieldsMotorcycle() { // Indirectly tests Vehicle getAllFields
+        Motorcycle motorcycle = createExampleMotorcyle();
+
+        String[] expected = new String[] {"MOTORCYCLE", "Honda Gold Wing", "2999.99", "1500", "10000", "2005", "APES", "4", "5", "FULL"};
+        String[] actual = motorcycle.getAllFields();
+
+        assertArrayEquals(expected, actual, "Motorcycle getAllFields function not working as expected");
+    }
 }
