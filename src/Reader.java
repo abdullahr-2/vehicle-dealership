@@ -1,4 +1,4 @@
-import enums.TransmissionType;
+import enums.*;
 
 import java.io.*;
 import java.util.Scanner;
@@ -33,12 +33,12 @@ public class Reader {
                 // Vehicle info changes depending on subtype
                 switch (type.toUpperCase()) {
                     case "CAR":
-                        String bodyStyle = values[6];
+                        BodyStyle bodyStyle = BodyStyle.valueOf(values[6].toUpperCase());
                         int numberOfDoors = Integer.parseInt(values[7]);
                         int seatingCapacity = Integer.parseInt(values[8]);
                         int trunkCapacity = Integer.parseInt(values[9]);
                         TransmissionType transmissionType = TransmissionType.valueOf(values[10].toUpperCase());
-                        vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle,numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
+                        vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
                 }
 
                 if (vehicle != null) {
@@ -50,22 +50,24 @@ public class Reader {
         }
     }
 
-//    public static void saveFile(File file) {
-//        try (PrintWriter pw = new PrintWriter(file)) {
-//            String separator = ",";
-//
-//            for(Integer id: Vehicle.getAllVehicleIDs()){
-//                pw.write(id + separator);
-//
-//                String[] allInfo = Vehicle.getVehiclesInfo(id);
-//
-//                for(String info: allInfo){
-//                    pw.write(info + separator);
-//                }
-//                pw.println(); // Moves to next line
-//            }
-//        } catch (IOException ex) {
-//            throw new RuntimeException(ex);
-//        }
-//    }
+    /*
+    public static void saveFile(File file) {
+        try (PrintWriter pw = new PrintWriter(file)) {
+            String separator = ",";
+
+            for(Integer id: Vehicle.getAllVehicleIDs()){
+                pw.write(id + separator);
+
+                String[] allInfo = Vehicle.getVehiclesInfo(id);
+
+                for(String info: allInfo){
+                    pw.write(info + separator);
+                }
+                pw.println(); // Moves to next line
+            }
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+     */
 }

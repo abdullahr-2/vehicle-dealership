@@ -1,9 +1,10 @@
+import enums.BodyStyle;
 import enums.TransmissionType;
 import enums.VehicleType;
 
 public class Car extends Vehicle {
     // Initialize car's bodystyle (hatchback, etc..)
-    private String bodyStyle = null;
+    private BodyStyle bodyStyle;
 
     // Initialize car's number of doors
     private int numberOfDoors = 0;
@@ -11,16 +12,16 @@ public class Car extends Vehicle {
     // Initialize car's seating capacity
     private int seatingCapacity = 0;
 
-    // Initialize car's trunk capacity
+    // Initialize car's trunk capacity (in liters)
     private int trunkCapacity = 0;
 
     // Initialize car's transmission type (Automatic, Manual, Sequential)
     private TransmissionType transmissionType;
 
     // Constant String format for Car's toString method
-    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-15s %-10d %-15d %-15.2d %-15s%n";
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-15s %-10d %-10d %-10d %-15s %n";
 
-    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, TransmissionType transmissionType) {
+    public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, BodyStyle bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, TransmissionType transmissionType) {
         super(VehicleType.CAR, name, price, horsepower, mileage, manufacturingYear);
         this.bodyStyle = bodyStyle;
         this.numberOfDoors = numberOfDoors;
@@ -34,7 +35,7 @@ public class Car extends Vehicle {
      *
      * @return The car's body style (Hatchback, etc...)
      */
-    public String getBodyStyle() {
+    public BodyStyle getBodyStyle() {
         return bodyStyle;
     }
 
@@ -43,7 +44,7 @@ public class Car extends Vehicle {
      *
      * @param bodyStyle The body style of the car you are editing
      */
-    public void setBodyStyle(String bodyStyle) {
+    public void setBodyStyle(BodyStyle bodyStyle) {
         this.bodyStyle = bodyStyle;
     }
 

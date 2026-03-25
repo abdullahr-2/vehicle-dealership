@@ -1,34 +1,32 @@
+import enums.LandingGearConfig;
 import enums.VehicleType;
 
 public class Plane extends Vehicle {
-    /**
-     * Plane's wingspan in feet
-     */
+     // Plane's wingspan in feet
     private int wingspan = 0;
-    /**
-     * Plane's cruisingAltitude in feet
-     */
-    private int cruisingAltitude = 0;
-    /**
-     * Plane's numberOfEngines
-     */
-    private int numberOfEngines = 0;
-    /**
-     * Plane's passengerCapacity
-     */
-    private int passengerCapacity = 0;
-    /**
-     * Plane's landing gear configuration (tricycle, conventional, etc.)
-     */
-    private String landingGearConfiguration = null;
 
-    public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity) {
+     // Plane's cruisingAltitude (in feet)
+    private int cruisingAltitude = 0;
+
+     // Plane's numberOfEngines
+    private int numberOfEngines = 0;
+
+     // Plane's passengerCapacity
+    private int passengerCapacity = 0;
+
+     // Plane's landing gear configuration (tricycle, conventional, etc.)
+    private LandingGearConfig landingGearConfiguration;
+
+    // Constant String format for Plane's toString method
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-10d %-10d %-10d %-10d %-15s %n";
+
+    public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity, LandingGearConfig landingGearConfiguration) {
         super(VehicleType.PLANE, name, price, horsepower, mileage, manufacturingYear);
         this.wingspan = wingspan;
         this.cruisingAltitude = cruisingAltitude;
         this.numberOfEngines = numberOfEngines;
         this.passengerCapacity = passengerCapacity;
-        this.landingGearConfiguration = getLandingGearConfiguration();
+        this.landingGearConfiguration = landingGearConfiguration;
     }
 
     /**
@@ -108,7 +106,7 @@ public class Plane extends Vehicle {
      *
      * @return the plane's landing gear configuration
      */
-    public String getLandingGearConfiguration() {
+    public LandingGearConfig getLandingGearConfiguration() {
         return landingGearConfiguration;
     }
 
@@ -117,12 +115,19 @@ public class Plane extends Vehicle {
      *
      * @param landingGearConfiguration The new landing gear configuration of the plane being edited
      */
-    public void setLandingGearConfiguration(String landingGearConfiguration) {
+    public void setLandingGearConfiguration(LandingGearConfig landingGearConfiguration) {
         this.landingGearConfiguration = landingGearConfiguration;
     }
 
+    /**
+     * Returns the plane's info in a formatted style
+     * <p>
+     * Overrides the abstract toString method of the Vehicle super class
+     *
+     * @return a formatted String containing this plane's information
+     */
     @Override
     public String toString() {
-        return "";
+        return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear(), this.getWingspan(), this.getCruisingAltitude(), this.getNumberOfEngines(), this.getPassengerCapacity(), this.getLandingGearConfiguration());
     }
 }

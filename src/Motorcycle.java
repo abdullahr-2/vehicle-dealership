@@ -1,24 +1,24 @@
+import enums.Fairing;
 import enums.VehicleType;
+import enums.HandleBarStyle;
 
 public class Motorcycle extends Vehicle {
-    /**
-     * Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
-     */
-    private String handleBarStyle = null;
-    /**
-     * Motorcycle's seat height (in inches)
-     */
-    private int seatHeight = 0;
-    /**
-     * Motorcycle's wheelbase (distance between front and rear wheel)
-     */
-    private int wheelbase = 0;
-    /**
-     * Motorcycle's fairing type (full, half, batwing, etc.)
-     */
-    private String fairingType = null;
+     // Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
+    private HandleBarStyle handleBarStyle;
 
-    public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, String handleBarStyle, int seatHeight, int wheelbase, String fairingType) {
+     // Motorcycle's seat height (in inches)
+    private int seatHeight = 0;
+
+     // Motorcycle's wheelbase (distance between front and rear wheel in inches)
+    private int wheelbase = 0;
+
+     // Motorcycle's fairing type (full, half, batwing, etc.)
+    private Fairing fairingType;
+
+    // Constant String format for Motorcycle's toString method
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-12s %-10d %-10d %-12s %n";
+
+    public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, HandleBarStyle handleBarStyle, int seatHeight, int wheelbase, Fairing fairingType) {
         super(VehicleType.MOTORCYCLE, name, price, horsepower, mileage, manufacturingYear);
         this.handleBarStyle = handleBarStyle;
         this.seatHeight = seatHeight;
@@ -31,7 +31,7 @@ public class Motorcycle extends Vehicle {
      *
      * @return the motorcycle's handle bar style
      */
-    public String getHandleBarStyle() {
+    public HandleBarStyle getHandleBarStyle() {
         return handleBarStyle;
     }
 
@@ -40,7 +40,7 @@ public class Motorcycle extends Vehicle {
      *
      * @param handleBarStyle The new handle bar style of the motorcycle being edited
      */
-    public void setHandleBarStyle(String handleBarStyle) {
+    public void setHandleBarStyle(HandleBarStyle handleBarStyle) {
         this.handleBarStyle = handleBarStyle;
     }
 
@@ -85,7 +85,7 @@ public class Motorcycle extends Vehicle {
      *
      * @return the motorcycle's fairing type
      */
-    public String getFairingType() {
+    public Fairing getFairingType() {
         return fairingType;
     }
 
@@ -94,14 +94,19 @@ public class Motorcycle extends Vehicle {
      *
      * @param fairingType The new fairing type of the motorcycle being edited
      */
-    public void setFairingType(String fairingType) {
+    public void setFairingType(Fairing fairingType) {
         this.fairingType = fairingType;
     }
 
-    private static final String FORMAT = "%-10s %-5s %-5s %-10s %n";
-    private static final String HEADER = Vehicle.VEHICLE_HEADER+String.format(FORMAT, "Handle Bar Style", "Seat Height", "Wheel Base", "Fairing Type");
+    /**
+     * Returns the motorcycle's info in a formatted style
+     * <p>
+     * Overrides the abstract toString method of the Vehicle super class
+     *
+     * @return a formatted String containing this motorcycle's information
+     */
     @Override
     public String toString() {
-        return super.toString() + String.format(FORMAT, handleBarStyle, seatHeight, wheelbase, fairingType);
+        return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear(), this.getHandleBarStyle(), this.getSeatHeight(), this.getWheelbase(), this.getFairingType());
     }
 }
