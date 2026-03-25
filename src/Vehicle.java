@@ -99,17 +99,13 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     public int hashCode() {
         return Integer.hashCode(vehicleID);
     }
+    private static final String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s";
+    public static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
 
-    /**
-     * Returns the vehicle's info in a formatted style
-     * <p>
-     * Abstract so that each subclass can provide
-     * its own specific formatting and include any additional info
-     * relevant to that vehicle type
-     *
-     * @return a formatted String containing this vehicle's information
-     */
-    public abstract String toString();
+    public String toString(){
+        return String.format(VEHICLE_FORMAT, vehicleID, type, name, price,  horsepower, mileage, manufacturingYear);
+
+    }
 
     /**
      * Function to add info of a newly created vehicle to their respective data structures
