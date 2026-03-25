@@ -164,7 +164,15 @@ public class Truck extends Vehicle {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if(!super.equals(o)){return false;}
+        if(!(o  instanceof Truck t)){
+            return false;
+        }
+        boolean CargoBedSizeEquals = this.cargoBedSize.equals(t.cargoBedSize);
+        boolean TowingCapacityEquals = this.towingCapacity == t.towingCapacity;
+        boolean PayloadCapacityEquals = this.payloadCapacity == t.payloadCapacity;
+        boolean AxleConfigurationEquals = this.axleConfiguration.equals(t.axleConfiguration);
+
+        return CargoBedSizeEquals && TowingCapacityEquals && PayloadCapacityEquals && AxleConfigurationEquals;
     }
 }
