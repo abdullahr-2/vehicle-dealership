@@ -1,3 +1,4 @@
+import enums.LandingGearConfig;
 import enums.VehicleType;
 
 public class Plane extends Vehicle {
@@ -5,30 +6,34 @@ public class Plane extends Vehicle {
      * Plane's wingspan in feet
      */
     private int wingspan = 0;
+
     /**
      * Plane's cruisingAltitude in feet
      */
     private int cruisingAltitude = 0;
+
     /**
      * Plane's numberOfEngines
      */
     private int numberOfEngines = 0;
+
     /**
      * Plane's passengerCapacity
      */
     private int passengerCapacity = 0;
+
     /**
      * Plane's landing gear configuration (tricycle, conventional, etc.)
      */
-    private String landingGearConfiguration = null;
+    private LandingGearConfig landingGearConfiguration;
 
-    public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity) {
+    public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity, LandingGearConfig landingGearConfiguration) {
         super(VehicleType.PLANE, name, price, horsepower, mileage, manufacturingYear);
         this.wingspan = wingspan;
         this.cruisingAltitude = cruisingAltitude;
         this.numberOfEngines = numberOfEngines;
         this.passengerCapacity = passengerCapacity;
-        this.landingGearConfiguration = getLandingGearConfiguration();
+        this.landingGearConfiguration = landingGearConfiguration;
     }
 
     /**
@@ -108,7 +113,7 @@ public class Plane extends Vehicle {
      *
      * @return the plane's landing gear configuration
      */
-    public String getLandingGearConfiguration() {
+    public LandingGearConfig getLandingGearConfiguration() {
         return landingGearConfiguration;
     }
 
@@ -117,7 +122,7 @@ public class Plane extends Vehicle {
      *
      * @param landingGearConfiguration The new landing gear configuration of the plane being edited
      */
-    public void setLandingGearConfiguration(String landingGearConfiguration) {
+    public void setLandingGearConfiguration(LandingGearConfig landingGearConfiguration) {
         this.landingGearConfiguration = landingGearConfiguration;
     }
 

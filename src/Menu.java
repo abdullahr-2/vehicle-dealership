@@ -29,6 +29,7 @@ public class Menu {
     private static final ArrayList<String> getFairingOptions = new ArrayList<>();
     private static final ArrayList<String> getBedSizeOptions = new ArrayList<>();
     private static final ArrayList<String> getAxleConfigurationOptions = new ArrayList<>();
+    private static final ArrayList<String> getLandingGearConfigurationOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
 
@@ -78,6 +79,11 @@ public class Menu {
         getAxleConfigurationOptions.add("6x4");
         getAxleConfigurationOptions.add("8x4");
 
+        getLandingGearConfigurationOptions.add("Tricycle");
+        getLandingGearConfigurationOptions.add("Tailwheel");
+        getLandingGearConfigurationOptions.add("Tandem");
+        getLandingGearConfigurationOptions.add("Bicycle");
+
         editVehicleDataOptions.add("Return to main menu");
         editVehicleDataOptions.add("Edit Vehicle name");
         editVehicleDataOptions.add("Edit Vehicle price");
@@ -106,8 +112,8 @@ public class Menu {
     }
 
     // Constants for displaying output
-    private static final String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s %n";
-    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
+    private static final String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s %-50s %n";
+    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR", "INFO");
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
@@ -248,32 +254,6 @@ public class Menu {
         } while(input.isEmpty());
 
         return input;
-    }
-
-    /**
-     *
-     * @param quantityName String representing the quantity name of which we are asking an integer for
-     * @param editingInt A boolean for if the quantity is being assigned to an already registered vehicle
-     * @return an integer array
-     */
-    private static int[] getUserInputIntArray(String quantityName, boolean editingInt) {
-        String input;
-        //Creates an array with the size of 2
-        int[] values=new int[2];
-        do {
-            //gets a string
-            input = getUserInputString(quantityName+" (Enter with an x in the middle of two numbers. Eg, 2x2", editingInt);
-            try{
-                //Creates a String array from input and
-                String[] inputSplit=(input.split("x"));
-                values[0] = Integer.parseInt(inputSplit[0]);
-                values[1] = Integer.parseInt(inputSplit[1]);
-        } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
-                System.out.print("Not correct format");
-                input="";
-            }
-        }while (input.length()!=3);
-        return values;
     }
 
     /**
@@ -605,12 +585,11 @@ public class Menu {
      * <p>
      * This is merely a copy of the runMenu() functions but with different text and switch cases.
      *
-     * @return the axle configuration size the user chooses
+     * @return the axle configuration the user chooses
      */
     private static AxleConfiguration getAxleConfigurationMenu() {
         int option = -1;
 
-        // Transmission type we are returning
         AxleConfiguration axleConfiguration = null;
 
         while (axleConfiguration == null) {
@@ -638,6 +617,45 @@ public class Menu {
         }
 
         return axleConfiguration;
+    }
+
+    /**
+     * Opens a sub-menu which allows the user to choose a landing gear configuration.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the landing gear configuration the user chooses
+     */
+    private static LandingGearConfig getLandingGearConfigurationMenu() {
+        int option = -1;
+
+        LandingGearConfig landingGearConfig = null;
+
+        while (landingGearConfig == null) {
+            String menu = getMenuOptions(getLandingGearConfigurationOptions, "What is the axle configuration?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getLandingGearConfigurationOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getLandingGearConfigurationOptions.get(option));
+
+                switch (option) {
+                    case 0 -> landingGearConfig = LandingGearConfig.TRICYCLE;
+                    case 1 -> landingGearConfig = LandingGearConfig.TAILWHEEL;
+                    case 2 -> landingGearConfig = LandingGearConfig.TANDEM;
+                    case 3 -> landingGearConfig = LandingGearConfig.BICYCLE;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return landingGearConfig;
     }
 
     /**
@@ -777,6 +795,7 @@ public class Menu {
             case CAR -> vehicle = menuRegisterNewCar(name, horsepower, mileage, manufacturingYear, price);
             case MOTORCYCLE -> vehicle = menuRegisterNewMotorcycle(name, horsepower, mileage, manufacturingYear, price);
             case TRUCK -> vehicle = menuRegisterNewTruck(name, horsepower, mileage, manufacturingYear, price);
+            case PLANE -> vehicle = menuRegisterNewPlane(name, horsepower, mileage, manufacturingYear, price);
         }
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
         if (vehicle != null) { manager.addVehicle(vehicle); }
@@ -784,15 +803,15 @@ public class Menu {
     }
 
     /**
-     * Function to register all vehicle classes Specifically
-     * @param name the given name
+     * Function to register a new car from the menu
+     *
+     * @param name the name
      * @param horsepower the horsepower
      * @param mileage the mileage
      * @param manufacturingYear the manufacturing year
      * @param price the price
-     * @return A new class
+     * @return The new Car object
      */
-    // For Car
     private static Car menuRegisterNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         BodyStyle bodyStyle = getBodyStyleMenu();
         int numberOfDoors = getUserInputInt("Number of Doors", false);
@@ -801,7 +820,17 @@ public class Menu {
         TransmissionType transmissionType = getTransmissionTypeMenu();
         return new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
     }
-    // For Motorcycle
+
+    /**
+     * Function to register a new motorcycle from the menu
+     *
+     * @param name the name
+     * @param horsepower the horsepower
+     * @param mileage the mileage
+     * @param manufacturingYear the manufacturing year
+     * @param price the price
+     * @return The new Motorcycle object
+     */
     private static Motorcycle menuRegisterNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         HandleBarStyle handleBarStyle = getHandleBarStyleMenu();
         int seatHeight = getUserInputInt("Seat Height",false);
@@ -809,13 +838,42 @@ public class Menu {
         Fairing fairingType = getFairingMenu();
         return new Motorcycle(name, price, horsepower,mileage,manufacturingYear, handleBarStyle, seatHeight, wheelbase, fairingType);
     }
-    // For Truck
+
+    /**
+     * Function to register a new truck from the menu
+     *
+     * @param name the name
+     * @param horsepower the horsepower
+     * @param mileage the mileage
+     * @param manufacturingYear the manufacturing year
+     * @param price the price
+     * @return The new Truck object
+     */
     private static Truck menuRegisterNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         BedSize cargoBedSize = getBedSizeMenu();
         int towingCapacity = getUserInputInt("Towing Capacity",false);
         int payloadCapacity = getUserInputInt("Payload Capacity",false);
         AxleConfiguration axleConfiguration = getAxleConfigurationMenu();
         return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
+    }
+
+    /**
+     * Function to register a new plane from the menu
+     *
+     * @param name the name
+     * @param horsepower the horsepower
+     * @param mileage the mileage
+     * @param manufacturingYear the manufacturing year
+     * @param price the price
+     * @return The new Plane object
+     */
+    private static Plane menuRegisterNewPlane(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+        int wingspan = getUserInputInt("Wingspan (in feet)",false);
+        int cruisingAltitude = getUserInputInt("Cruising Altitude (in feet)",false);
+        int numOfEngines = getUserInputInt("Number of Engines",false);
+        int passengerCapacity = getUserInputInt("Passenger Capacity",false);
+        LandingGearConfig landingGearConfig = getLandingGearConfigurationMenu();
+        return new Plane(name, price, horsepower, mileage, manufacturingYear, wingspan, cruisingAltitude, numOfEngines, passengerCapacity, landingGearConfig);
     }
 
     /**
