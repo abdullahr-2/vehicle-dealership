@@ -99,7 +99,7 @@ public class Motorcycle extends Vehicle {
     }
 
     private static final String FORMAT = "%-10s %-5s %-5s %-10s %n";
-    private static final String HEADER = Vehicle.VEHICLE_HEADER+String.format(FORMAT, "Handle Bar Style", "Seat Height", "Wheel Base", "Fairing Type");
+    public static final String HEADER = Vehicle.VEHICLE_HEADER+String.format(FORMAT, "Handle Bar Style", "Seat Height", "Wheel Base", "Fairing Type");
     @Override
     public String toString() {
         return super.toString() + String.format(FORMAT, handleBarStyle, seatHeight, wheelbase, fairingType);

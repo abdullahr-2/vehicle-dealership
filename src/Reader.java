@@ -1,3 +1,5 @@
+import enums.AxleConfiguration;
+import enums.BedSize;
 import enums.TransmissionType;
 
 import java.io.*;
@@ -39,6 +41,31 @@ public class Reader {
                         int trunkCapacity = Integer.parseInt(values[9]);
                         TransmissionType transmissionType = TransmissionType.valueOf(values[10].toUpperCase());
                         vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle,numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
+                        break;
+                    case "MOTORCYCLE":
+                        String handleBarStyle = values[6];
+                        int seatHeight = Integer.parseInt(values[7]);
+                        int wheelBase = Integer.parseInt(values[8]);
+                        String fairingType = values[9];
+                        vehicle = new Motorcycle(name, price, horsepower, mileage, manufacturingYear, handleBarStyle, seatHeight, wheelBase, fairingType);
+                        break;
+
+                    case "PLANE":
+                        int wingspan =  Integer.parseInt(values[6]);
+                        int cruisingAltitude = Integer.parseInt(values[7]);
+                        int numberOfEngines = Integer.parseInt(values[8]);
+                        int passengerCapacity = Integer.parseInt(values[9]);
+                        vehicle = new Plane(name, price, horsepower, mileage, manufacturingYear, wingspan, cruisingAltitude, numberOfEngines, passengerCapacity);
+                        break;
+
+                    case "TRUCK":
+                        BedSize cargoBedSize = BedSize.valueOf(values[6]);
+                        int towingCapacity = Integer.parseInt(values[7]);
+                        int payloadCapacity = Integer.parseInt(values[8]);
+                        AxleConfiguration axleConfiguration = AxleConfiguration.valueOf(values[9]);
+                        vehicle = new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
+                        break;
+
                 }
 
                 if (vehicle != null) {
@@ -50,22 +77,22 @@ public class Reader {
         }
     }
 
-//    public static void saveFile(File file) {
-//        try (PrintWriter pw = new PrintWriter(file)) {
-//            String separator = ",";
-//
-//            for(Integer id: Vehicle.getAllVehicleIDs()){
-//                pw.write(id + separator);
-//
-//                String[] allInfo = Vehicle.getVehiclesInfo(id);
-//
-//                for(String info: allInfo){
-//                    pw.write(info + separator);
-//                }
-//                pw.println(); // Moves to next line
-//            }
-//        } catch (IOException ex) {
-//            throw new RuntimeException(ex);
-//        }
-//    }
+    public static void saveFile(File file, VehicleManager manager) {
+        try (PrintWriter pw = new PrintWriter(file)) {
+            String separator = ",";
+
+            for(Vehicle vehicle: manager.registeredVehicles){
+//                pw.write(vehicle.hashCode() + separator);
+
+                String[] allInfo = Vehicle.getVehiclesInfo(id);
+
+                for(String info: allInfo){
+                    pw.write(info + separator);
+                }
+                pw.println(); // Moves to next line
+            }
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
 }
