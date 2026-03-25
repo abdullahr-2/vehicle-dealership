@@ -1,6 +1,4 @@
-import enums.AxleConfiguration;
-import enums.BedSize;
-import enums.TransmissionType;
+import enums.*;
 
 import java.io.*;
 import java.util.Scanner;
@@ -35,7 +33,7 @@ public class Reader {
                 // Vehicle info changes depending on subtype
                 switch (type.toUpperCase()) {
                     case "CAR":
-                        String bodyStyle = values[6];
+                        BodyStyle bodyStyle = BodyStyle.valueOf(values[6].toUpperCase());
                         int numberOfDoors = Integer.parseInt(values[7]);
                         int seatingCapacity = Integer.parseInt(values[8]);
                         int trunkCapacity = Integer.parseInt(values[9]);
@@ -83,7 +81,7 @@ public class Reader {
 
             for(Vehicle vehicle: manager.registeredVehicles){
 //                pw.write(vehicle.hashCode() + separator);
-                String[] allInfo = vehicle.getAllFields();
+                String[] allInfo = Vehicle.getAllFields();
                 for(String info: allInfo){
                     pw.write(info + separator);
                 }
@@ -93,4 +91,24 @@ public class Reader {
             throw new RuntimeException(ex);
         }
     }
+    /*
+    public static void saveFile(File file) {
+        try (PrintWriter pw = new PrintWriter(file)) {
+            String separator = ",";
+
+            for(Integer id: Vehicle.getAllVehicleIDs()){
+                pw.write(id + separator);
+
+                String[] allInfo = Vehicle.getVehiclesInfo(id);
+
+                for(String info: allInfo){
+                    pw.write(info + separator);
+                }
+                pw.println(); // Moves to next line
+            }
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+     */
 }
