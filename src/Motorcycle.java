@@ -3,21 +3,16 @@ import enums.VehicleType;
 import enums.HandleBarStyle;
 
 public class Motorcycle extends Vehicle {
-    /**
-     * Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
-     */
+     // Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
     private HandleBarStyle handleBarStyle;
-    /**
-     * Motorcycle's seat height (in inches)
-     */
+
+     // Motorcycle's seat height (in inches)
     private int seatHeight = 0;
-    /**
-     * Motorcycle's wheelbase (distance between front and rear wheel)
-     */
+
+     // Motorcycle's wheelbase (distance between front and rear wheel in inches)
     private int wheelbase = 0;
-    /**
-     * Motorcycle's fairing type (full, half, batwing, etc.)
-     */
+
+     // Motorcycle's fairing type (full, half, batwing, etc.)
     private Fairing fairingType;
 
     public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, HandleBarStyle handleBarStyle, int seatHeight, int wheelbase, Fairing fairingType) {

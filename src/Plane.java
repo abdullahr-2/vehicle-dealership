@@ -2,29 +2,19 @@ import enums.LandingGearConfig;
 import enums.VehicleType;
 
 public class Plane extends Vehicle {
-    /**
-     * Plane's wingspan in feet
-     */
+     // Plane's wingspan in feet
     private int wingspan = 0;
 
-    /**
-     * Plane's cruisingAltitude in feet
-     */
+     // Plane's cruisingAltitude (in feet)
     private int cruisingAltitude = 0;
 
-    /**
-     * Plane's numberOfEngines
-     */
+     // Plane's numberOfEngines
     private int numberOfEngines = 0;
 
-    /**
-     * Plane's passengerCapacity
-     */
+     // Plane's passengerCapacity
     private int passengerCapacity = 0;
 
-    /**
-     * Plane's landing gear configuration (tricycle, conventional, etc.)
-     */
+     // Plane's landing gear configuration (tricycle, conventional, etc.)
     private LandingGearConfig landingGearConfiguration;
 
     public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity, LandingGearConfig landingGearConfiguration) {

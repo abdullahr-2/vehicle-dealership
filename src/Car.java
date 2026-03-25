@@ -12,7 +12,7 @@ public class Car extends Vehicle {
     // Initialize car's seating capacity
     private int seatingCapacity = 0;
 
-    // Initialize car's trunk capacity
+    // Initialize car's trunk capacity (in liters)
     private int trunkCapacity = 0;
 
     // Initialize car's transmission type (Automatic, Manual, Sequential)

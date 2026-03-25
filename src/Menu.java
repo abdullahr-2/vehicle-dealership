@@ -113,7 +113,7 @@ public class Menu {
 
     // Constants for displaying output
     private static final String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s %-50s %n";
-    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR", "INFO");
+    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR", "TYPE SPECIFIC INFO");
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
@@ -816,7 +816,7 @@ public class Menu {
         BodyStyle bodyStyle = getBodyStyleMenu();
         int numberOfDoors = getUserInputInt("Number of Doors", false);
         int seatingCapacity = getUserInputInt("Seating Capacity",false);
-        int trunkCapacity = getUserInputInt("Trunk Capacity",false);
+        int trunkCapacity = getUserInputInt("Trunk Capacity (in liters)",false);
         TransmissionType transmissionType = getTransmissionTypeMenu();
         return new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
     }
@@ -833,8 +833,8 @@ public class Menu {
      */
     private static Motorcycle menuRegisterNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         HandleBarStyle handleBarStyle = getHandleBarStyleMenu();
-        int seatHeight = getUserInputInt("Seat Height",false);
-        int wheelbase = getUserInputInt("Wheelbase", false);
+        int seatHeight = getUserInputInt("Seat Height (in inches)",false);
+        int wheelbase = getUserInputInt("Wheelbase (in inches)", false);
         Fairing fairingType = getFairingMenu();
         return new Motorcycle(name, price, horsepower,mileage,manufacturingYear, handleBarStyle, seatHeight, wheelbase, fairingType);
     }
@@ -851,8 +851,8 @@ public class Menu {
      */
     private static Truck menuRegisterNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         BedSize cargoBedSize = getBedSizeMenu();
-        int towingCapacity = getUserInputInt("Towing Capacity",false);
-        int payloadCapacity = getUserInputInt("Payload Capacity",false);
+        int towingCapacity = getUserInputInt("Towing Capacity (in pounds)",false);
+        int payloadCapacity = getUserInputInt("Payload Capacity (in pounds)",false);
         AxleConfiguration axleConfiguration = getAxleConfigurationMenu();
         return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
     }
@@ -883,6 +883,7 @@ public class Menu {
         System.out.println("Please enter the vehicle info you would like to delete");
         String name = getNameInput(false);
         int id = getVehicleIDInput();
+
         if (checkRegisteredVehicle(id, name)) {
             manager.deleteVehicle(id);
             System.out.printf("%nDeleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
