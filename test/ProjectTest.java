@@ -20,26 +20,26 @@ class ProjectTest {
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
-    private static Vehicle createExampleCar() {
-        Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, BodyStyle.HATCHBACK, 4, 5, 2000, TransmissionType.AUTOMATIC);
+    private static Car createExampleCar() {
+        Car vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, BodyStyle.HATCHBACK, 4, 5, 2000, TransmissionType.AUTOMATIC);
         manager.addVehicle(vehicle);
         return vehicle;
     }
 
-    private static Vehicle createExampleMotorcyle() {
-        Vehicle vehicle = new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, HandleBarStyle.APES, 4, 5, Fairing.FULL);
+    private static Motorcycle createExampleMotorcyle() {
+        Motorcycle vehicle = new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, HandleBarStyle.APES, 4, 5, Fairing.FULL);
         manager.addVehicle(vehicle);
         return vehicle;
     }
 
-    private static Vehicle createExamplePlane() {
-        Vehicle vehicle = new Plane("Cessna", 1999999.99, 30000, 1000, 2010, 385, 30000, 2, 200, LandingGearConfig.TANDEM);
+    private static Plane createExamplePlane() {
+        Plane vehicle = new Plane("Cessna", 1999999.99, 30000, 1000, 2010, 385, 30000, 2, 200, LandingGearConfig.TANDEM);
         manager.addVehicle(vehicle);
         return vehicle;
     }
 
-    private static Vehicle createExampleTruck() {
-        Vehicle vehicle = new Truck("Optimal Primus", 50000.87, 285, 68, 2026, BedSize.LONG, 3500, 1725, AxleConfiguration.SIXBYFOUR);
+    private static Truck createExampleTruck() {
+        Truck vehicle = new Truck("Optimal Primus", 50000.87, 285, 68, 2026, BedSize.LONG, 3500, 1725, AxleConfiguration.SIXBYFOUR);
         manager.addVehicle(vehicle);
         return vehicle;
     }
@@ -264,10 +264,10 @@ class ProjectTest {
 
     @Test
     void testCompareTo() {
-        Car car = (Car) createExampleCar();
-        Motorcycle motorcycle = (Motorcycle) createExampleMotorcyle();
-        Truck truck = (Truck) createExampleTruck();
-        Plane plane = (Plane) createExamplePlane();
+        Car car = createExampleCar();
+        Motorcycle motorcycle = createExampleMotorcyle();
+        Truck truck = createExampleTruck();
+        Plane plane = createExamplePlane();
 
         int expectedDifference = 2;
         int actualDifference = truck.compareTo(car);
@@ -281,5 +281,14 @@ class ProjectTest {
         int expectedDifference4 = 7;
         int actualDifference4 = plane.compareTo(motorcycle);
         assertNotEquals(expectedDifference4, actualDifference4, "(4) compareTo function not working as expected");
+    }
+
+    @Test
+    void testEquals() {
+        Car car = createExampleCar();
+        Truck truck = createExampleTruck();
+
+        assertTrue(car.equals(car), "equals function no working as intended");
+        assertFalse(car.equals(truck), "equals function no working as intended");
     }
 }
