@@ -290,11 +290,11 @@ public class Menu {
     }
 
     /**
-     * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Vehicle.java.
+     * Given an inputted ID and name, checks if there exists such a vehicle in VehicleManager.
      *
      * @param id An inputted int representing a vehicle's registered ID
      * @param name An inputted String which is the vehicle's registered name
-     * @return True if there exists a vehicle with the inputted name and ID in Vehicle.java, false otherwise
+     * @return True if there exists a vehicle with the inputted name and ID in VehicleManager, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
         for (Vehicle registeredVehicle : manager.getVehiclesList()) {
@@ -780,6 +780,9 @@ public class Menu {
         }
     }
 
+    /**
+     * Allows user to save current data into a file.
+     */
     private static void saveData(){
         System.out.print("Where will you store the data (Enter 'exit' to cancel)? ");
 
@@ -827,6 +830,9 @@ public class Menu {
         } while(!success);
     }
 
+    /**
+     * Allows user to load data from an existing file and add that data to current data.
+     */
     private static void loadData(){
         System.out.print("Enter file name to load data from (Enter 'exit' to cancel): ");
 
@@ -865,6 +871,9 @@ public class Menu {
         } while (!success);
     }
 
+    /**
+     * Allows users to wipe all current data and replace that data with data from an existing file.
+     */
     private static void changeSaveFile() {
         System.out.print("Enter file name to load data from and replace current data (Enter 'exit' to cancel): ");
 
@@ -907,7 +916,7 @@ public class Menu {
     }
 
     /**
-     * Allows a user to register a new vehicle (add its info to Vehicle.java) from the menu
+     * Allows a user to register a new vehicle from the menu
      *
      * @param vehicleType A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
@@ -1133,7 +1142,7 @@ public class Menu {
     }
 
     /**
-     * Prompts the user for the name they will give assign vehicle
+     * Prompts the user for the name they will assign a vehicle
      *
      * @param editingName A boolean for if the name is being assigned to an already registered vehicle
      * @return The inputted name String
