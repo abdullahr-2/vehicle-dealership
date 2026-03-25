@@ -41,10 +41,10 @@ public class Reader {
                         vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle,numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
                         break;
                     case "MOTORCYCLE":
-                        String handleBarStyle = values[6];
+                        HandleBarStyle handleBarStyle = HandleBarStyle.valueOf(values[6]);
                         int seatHeight = Integer.parseInt(values[7]);
                         int wheelBase = Integer.parseInt(values[8]);
-                        String fairingType = values[9];
+                        Fairing fairingType = Fairing.valueOf(values[9]);
                         vehicle = new Motorcycle(name, price, horsepower, mileage, manufacturingYear, handleBarStyle, seatHeight, wheelBase, fairingType);
                         break;
 
@@ -53,7 +53,8 @@ public class Reader {
                         int cruisingAltitude = Integer.parseInt(values[7]);
                         int numberOfEngines = Integer.parseInt(values[8]);
                         int passengerCapacity = Integer.parseInt(values[9]);
-                        vehicle = new Plane(name, price, horsepower, mileage, manufacturingYear, wingspan, cruisingAltitude, numberOfEngines, passengerCapacity);
+                        LandingGearConfig landingGearConfig = LandingGearConfig.valueOf(values[10]);
+                        vehicle = new Plane(name, price, horsepower, mileage, manufacturingYear, wingspan, cruisingAltitude, numberOfEngines, passengerCapacity, landingGearConfig);
                         break;
 
                     case "TRUCK":
@@ -81,7 +82,7 @@ public class Reader {
 
             for(Vehicle vehicle: manager.registeredVehicles){
 //                pw.write(vehicle.hashCode() + separator);
-                String[] allInfo = Vehicle.getAllFields();
+                String[] allInfo = vehicle.getAllFields();
                 for(String info: allInfo){
                     pw.write(info + separator);
                 }
@@ -91,24 +92,6 @@ public class Reader {
             throw new RuntimeException(ex);
         }
     }
-    /*
-    public static void saveFile(File file) {
-        try (PrintWriter pw = new PrintWriter(file)) {
-            String separator = ",";
 
-            for(Integer id: Vehicle.getAllVehicleIDs()){
-                pw.write(id + separator);
 
-                String[] allInfo = Vehicle.getVehiclesInfo(id);
-
-                for(String info: allInfo){
-                    pw.write(info + separator);
-                }
-                pw.println(); // Moves to next line
-            }
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
-        }
-    }
-     */
 }
