@@ -159,7 +159,7 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     public boolean equals(Object obj) {
         if (this == obj) { return true; }
         if (!(obj instanceof Vehicle v)) { return false; }
-//        boolean ID = this.vehicleID == v.vehicleID;
+        if(this.vehicleID == v.vehicleID) { return true; }
         boolean typeEquals = this.type == v.type;
         boolean nameEquals = this.name.equals(v.name);
         boolean priceEquals = this.price == v.price;
