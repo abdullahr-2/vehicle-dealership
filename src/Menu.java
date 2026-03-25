@@ -1,3 +1,6 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.*;
 
 import enums.*;
@@ -107,8 +110,9 @@ public class Menu {
         outputDataOptions.add("Compare statistics of two Vehicles");
 
         editVehicleDataOptions.add("Return to main menu");
-        editVehicleDataOptions.add("Save current data to file");
+        editVehicleDataOptions.add("Save current data");
         editVehicleDataOptions.add("Load data from file");
+        editVehicleDataOptions.add("Change save file");
     }
 
     // Constants for displaying output
@@ -137,13 +141,12 @@ public class Menu {
     private static final int INDEX_HORSEPOWER = 4;
     private static final int INDEX_MANUFACTURING_YEAR = 5;
 
-    private static VehicleManager manager = null;
+    private final static VehicleManager manager = Main.vehicleManager;
 
     /**
      * This function is what runs the menuLoop() function and is called from Main.java
      */
-    public static void runMenu(VehicleManager givenManager) {
-        manager = givenManager;
+    public static void runMenu() {
         menuLoop(initialOptions, "Welcome to the vehicle dealership! What would you like to do?");
         //When loop is done, it will return to Main
     }
@@ -764,8 +767,9 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> System.out.println("Saving data");
-                case 2 -> System.out.println("Loading data");
+                case 1 -> saveData();
+                case 2 -> loadData();
+                case 3 -> changeSaveFile();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -773,6 +777,37 @@ public class Menu {
                 System.out.println("Press Enter to continue...");
                 scanner.nextLine();
             }
+        }
+    }
+
+    private static void saveData(){
+        System.out.println("Saving data");
+        Reader.saveFile(Main.file, manager);
+        System.out.println("Current data saved to "+ Main.file +". If you would like to save to a different file please choose option to change save File");
+    }
+
+    private static void loadData(){
+        System.out.println("Enter file name to load data from:");
+
+        File file= new File(scanner.nextLine());
+        System.out.println("Loading data");
+        Reader.readFile(file, manager);
+//        return "File loaded";
+    }
+
+    private static void changeSaveFile(){
+        System.out.println("Enter file name to change save file");
+        try{
+            File file= new File(scanner.nextLine());
+            System.out.println("Changing file");
+            if(file.exists()){
+                Main.file = file;
+            }
+            else{
+                System.out.println("File does not exist");
+            }
+        }catch(RuntimeException e){
+            System.out.println("Problem with File");
         }
     }
 

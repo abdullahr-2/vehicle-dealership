@@ -20,9 +20,9 @@ public class Main {
      * Main program starts the menu loop
      * @param args No program arguments yet
      */
+    public final static VehicleManager vehicleManager=new VehicleManager();
+    public static File file;
     public static void main(String[] args) {
-        File file;
-        VehicleManager vehicleManager=new VehicleManager();
         if(args.length != 1){
             System.out.println("There is no Given File. Exit and retry If you would like to enter a file. Otherwise one will be created for you");
             file = new File("save.txt");
@@ -33,7 +33,7 @@ public class Main {
                 Reader.readFile(file, vehicleManager);
             }
         }
-        Menu.runMenu(vehicleManager);
+        Menu.runMenu();
         Reader.saveFile(file, vehicleManager);
         System.out.println("Thanks for visiting the vehicle dealership!");
     }

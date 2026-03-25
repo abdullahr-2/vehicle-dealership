@@ -72,7 +72,7 @@ public class Reader {
                 }
             }
         } catch (IOException ee) {
-            throw new RuntimeException(ee);
+            System.out.println("Could not read file");
         }
     }
 
