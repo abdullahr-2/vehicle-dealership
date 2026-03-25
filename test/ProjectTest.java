@@ -144,6 +144,29 @@ class ProjectTest {
     }
 
     @Test
+    void testEditVehicle() {
+        createExampleTruck();
+
+        Truck expectedTruck = new Truck("Ford 150", 29999.99, 3000, 3200, 2025, BedSize.STANDARD, 2000,2000, AxleConfiguration.FOURBYTWO);
+
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Truck actualTruck = (Truck) manager.getVehicle(firstVehicleID);
+
+        // Edit common fields of vehicle
+        actualTruck.setName("Ford 150");
+        actualTruck.setPrice(29999.99);
+        actualTruck.setHorsepower(3000);
+        actualTruck.setMileage(3200);
+        actualTruck.setManufacturingYear(2025);
+
+        assertEquals(expectedTruck.getName(), actualTruck.getName(), "Edited vehicle does not match name");
+        assertEquals(expectedTruck.getPrice(), actualTruck.getPrice(), "Edited vehicle does not match price");
+        assertEquals(expectedTruck.getHorsepower(), actualTruck.getHorsepower(), "Edited vehicle does not match horsepower");
+        assertEquals(expectedTruck.getMileage(), actualTruck.getMileage(), "Edited vehicle does not match mileage");
+        assertEquals(expectedTruck.getManufacturingYear(), actualTruck.getManufacturingYear(), "Edited vehicle does not match manufacturing year");
+    }
+
+    @Test
     void testEditCar() { // Also tests Car setter's
         createExampleCar();
 
