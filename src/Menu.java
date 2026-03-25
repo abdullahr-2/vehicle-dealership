@@ -781,24 +781,23 @@ public class Menu {
 
     private static void saveData(){
         System.out.println("Saving data");
-        Reader.saveFile(Main.file, manager);
-        System.out.println("Current data saved to "+ Main.file +". If you would like to save to a different file please choose option to change save File");
+        Reader.saveFile(Main.getSaveFile(), manager);
+        System.out.println("Current data saved to " + Main.getSaveFile() + ". If you would like to save to a different file please choose option to change save File");
     }
 
     private static void loadData(){
         System.out.println("Enter file name to load data from:");
 
-        File file= new File(scanner.nextLine());
+        File file = new File(scanner.nextLine());
         System.out.println("Loading data");
         Reader.readFile(file, manager);
-//        return "File loaded";
     }
 
     private static void changeSaveFile(){
         System.out.println("Enter file name to change save file. If file does not Exist it will be created.");
-        File file= new File(scanner.nextLine());
+        File file = new File(scanner.nextLine());
         System.out.println("Changing file");
-        Main.file = file;
+        Main.setSaveFile(file);
         saveData();
     }
 

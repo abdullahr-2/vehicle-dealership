@@ -92,6 +92,7 @@ public class Reader {
                 // Get all fields as Strings
                 String[] allInfo = vehicle.getAllFields();
 
+                // Join fields with separated and write the line
                 pw.println(String.join(separator, allInfo));
             }
         } catch (IOException e) {
