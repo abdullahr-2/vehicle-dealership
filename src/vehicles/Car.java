@@ -183,4 +183,26 @@ public class Car extends Vehicle {
     public String toString() {
         return super.toString() + String.format(TO_STRING_FORMAT, this.getBodyStyle(), this.getNumberOfDoors(), this.getSeatingCapacity(), this.getTrunkCapacity(), this.getTransmissionType());
     }
+
+
+    /**
+     * Check if this vehicle is equal to a different object (Check if their fields are equal)
+     * <p>
+     * Overrides the equals method of the Comparable class
+     * @return true if the other object is a vehicle and its fields are equal to the current's, false otherwise
+     */
+    @Override
+    public boolean equals(Object o) {
+        if(!super.equals(o)){return false;}
+        if(!(o  instanceof Car c)){
+            return false;
+        }
+        boolean bodyStyleEquals = this.bodyStyle == c.bodyStyle;
+        boolean seatingCapacityEquals = this.seatingCapacity == c.seatingCapacity;
+        boolean trunkCapacityEquals = this.trunkCapacity == c.trunkCapacity;
+        boolean numberOfDoorsEquals = this.numberOfDoors == c.numberOfDoors;
+        boolean transmissionTypeEquals = this.transmissionType == c.transmissionType;
+
+        return bodyStyleEquals && seatingCapacityEquals && trunkCapacityEquals && numberOfDoorsEquals && transmissionTypeEquals;
+    }
 }

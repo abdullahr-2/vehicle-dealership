@@ -145,20 +145,28 @@ public abstract class Vehicle implements Comparable<Vehicle> {
      */
     @Override
     public int compareTo(Vehicle other) {
+        if(this.equals(other)) return 0;
         return this.vehicleID - other.vehicleID;
     }
 
     /**
-     * Check if this vehicle is equal to a different object (Check if their vehicleIDs are equal)
+     * Check if this vehicle is equal to a different object (Check if their fields are equal)
      * <p>
      * Overrides the equals method of the Comparable class
-     * @return true if the other object is a vehicle and its vehicleID is equal to the current's, false otherwise
+     * @return true if the other object is a vehicle and its fields are equal to the current's, false otherwise
      */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) { return true; }
         if (!(obj instanceof Vehicle v)) { return false; }
-        return this.vehicleID == v.vehicleID;
+//        boolean ID = this.vehicleID == v.vehicleID;
+        boolean typeEquals = this.type == v.type;
+        boolean nameEquals = this.name.equals(v.name);
+        boolean priceEquals = this.price == v.price;
+        boolean horsepowerEquals = this.horsepower == v.horsepower;
+        boolean mileageEquals = this.mileage == v.mileage;
+        boolean manufacturingYearEquals = this.manufacturingYear == v.manufacturingYear;
+        return typeEquals && nameEquals && priceEquals && horsepowerEquals && mileageEquals && manufacturingYearEquals;
     }
 
     /**
