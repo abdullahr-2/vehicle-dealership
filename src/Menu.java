@@ -42,6 +42,7 @@ public class Menu {
         initialOptions.add("Edit Vehicle data");
         initialOptions.add("Delete a Vehicle");
         initialOptions.add("Output vehicle information from currently registered vehicles");
+        initialOptions.add("Save/Load data");
 
         addVehicleOptions.add("Return to main menu");
         addVehicleOptions.add("Add a new Car");
@@ -889,7 +890,9 @@ public class Menu {
      * @param vehicleID the ID of the vehicle whose information will be displayed
      */
     private static void displayFormattedInfo(int vehicleID) {
-        String infoString = manager.getVehicle(vehicleID).toString();
+        Vehicle vehicle = manager.getVehicle(vehicleID);
+
+        String infoString = vehicle.toString();
         System.out.print(infoString);
     }
 
@@ -953,6 +956,11 @@ public class Menu {
 
             for (Vehicle vehicle : manager.getVehiclesList()) {
                 if (vehicle.getType() == neededType) {
+                    // Print header ONLY the first time
+                    if (!found) {
+                        displayHeader();
+                    }
+
                     displayFormattedInfo(vehicle.getVehicleID());
                     found = true;
                 }

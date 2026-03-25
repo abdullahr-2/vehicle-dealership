@@ -18,7 +18,7 @@ public class Car extends Vehicle {
     private TransmissionType transmissionType;
 
     // Constant String format for Car's toString method
-    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-15s %-10d %-15d %-15.2d %-15s%n";
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-15s %-10d %-15d %-15d %-15s%n";
 
     public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, String bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, TransmissionType transmissionType) {
         super(VehicleType.CAR, name, price, horsepower, mileage, manufacturingYear);
