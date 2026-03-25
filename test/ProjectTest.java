@@ -50,7 +50,7 @@ class ProjectTest {
         manager.resetData();
     }
 
-    //----------Testing Vehicle.java----------
+    //----------Testing VehicleManager.java----------
     @Test
     void testAddVehicleID() {
         createExampleCar();
@@ -288,7 +288,121 @@ class ProjectTest {
         Car car = createExampleCar();
         Truck truck = createExampleTruck();
 
-        assertTrue(car.equals(car), "equals function no working as intended");
-        assertFalse(car.equals(truck), "equals function no working as intended");
+        assertTrue(car.equals(car), "equals function not working as intended");
+        assertFalse(car.equals(truck), "equals function not working as intended");
+    }
+
+    // TESTING TOP OR BOTTOM METHODS
+    @Test
+    void testPriceRanking() {
+        Car car = createExampleCar();
+        Motorcycle motorcycle = createExampleMotorcyle();
+        Truck truck = createExampleTruck();
+        Plane plane = createExamplePlane();
+
+        ArrayList<Integer> expectedTopIDs = new ArrayList<>();
+        expectedTopIDs.add(plane.getVehicleID()); // Most expensive
+        expectedTopIDs.add(truck.getVehicleID()); // Second most expensive
+        expectedTopIDs.add(car.getVehicleID()); // Third most expensive
+        expectedTopIDs.add(motorcycle.getVehicleID()); // Least expensive
+
+        ArrayList<Integer> expectedBottomIDs = new ArrayList<>();
+        expectedBottomIDs.add(motorcycle.getVehicleID()); // Cheapest
+        expectedBottomIDs.add(car.getVehicleID()); // Second cheapest
+        expectedBottomIDs.add(truck.getVehicleID()); // Third cheapest
+        expectedBottomIDs.add(plane.getVehicleID()); // Least cheap
+
+        assertEquals(expectedTopIDs, manager.getIDTopOrBottomPrice(4, true), "Price top ranking not equivalent to expected");
+        assertEquals(expectedBottomIDs, manager.getIDTopOrBottomPrice(4, false), "Price bottom ranking not equivalent to expected");
+    }
+
+    @Test
+    void testHorsepowerRanking() {
+        Car car = createExampleCar();
+        Motorcycle motorcycle = createExampleMotorcyle();
+        Truck truck = createExampleTruck();
+        Plane plane = createExamplePlane();
+
+        ArrayList<Integer> expectedTopIDs = new ArrayList<>();
+        expectedTopIDs.add(plane.getVehicleID()); // Highest horsepower
+        expectedTopIDs.add(motorcycle.getVehicleID()); // Second-highest horsepower
+        expectedTopIDs.add(car.getVehicleID()); // Third-highest horsepower
+        expectedTopIDs.add(truck.getVehicleID()); // Lowest horsepower
+
+        ArrayList<Integer> expectedBottomIDs = new ArrayList<>();
+        expectedBottomIDs.add(truck.getVehicleID()); // Lowest horsepower
+        expectedBottomIDs.add(car.getVehicleID()); // Second-lowest horsepower
+        expectedBottomIDs.add(motorcycle.getVehicleID()); // Third-lowest horsepower
+        expectedBottomIDs.add(plane.getVehicleID()); // Highest horsepower
+
+        assertEquals(expectedTopIDs, manager.getIDTopOrBottomHorsepower(4, true), "Horsepower top ranking not equivalent to expected");
+        assertEquals(expectedBottomIDs, manager.getIDTopOrBottomHorsepower(4, false), "Horsepower bottom ranking not equivalent to expected");
+    }
+
+    @Test
+    void testMileageRanking() {
+        Car car = createExampleCar();
+        Motorcycle motorcycle = createExampleMotorcyle();
+        Truck truck = createExampleTruck();
+        Plane plane = createExamplePlane();
+
+        ArrayList<Integer> expectedTopIDs = new ArrayList<>();
+        expectedTopIDs.add(motorcycle.getVehicleID()); // Highest mileage
+        expectedTopIDs.add(plane.getVehicleID()); // Second-highest mileage
+        expectedTopIDs.add(truck.getVehicleID()); // Third-highest mileage
+        expectedTopIDs.add(car.getVehicleID()); // Lowest mileage
+
+        ArrayList<Integer> expectedBottomIDs = new ArrayList<>();
+        expectedBottomIDs.add(car.getVehicleID()); // Lowest mileage
+        expectedBottomIDs.add(truck.getVehicleID()); // Second-lowest mileage
+        expectedBottomIDs.add(plane.getVehicleID()); // Third-lowest mileage
+        expectedBottomIDs.add(motorcycle.getVehicleID()); // Highest mileage
+
+        assertEquals(expectedTopIDs, manager.getIDTopOrBottomMileage(4, true), "Mileage top ranking not equivalent to expected");
+        assertEquals(expectedBottomIDs, manager.getIDTopOrBottomMileage(4, false), "Mileage bottom ranking not equivalent to expected");
+    }
+
+    @Test
+    void testManufacturingYearRanking() {
+        Car car = createExampleCar();
+        Motorcycle motorcycle = createExampleMotorcyle();
+        Truck truck = createExampleTruck();
+        Plane plane = createExamplePlane();
+
+        ArrayList<Integer> expectedTopIDs = new ArrayList<>();
+        expectedTopIDs.add(truck.getVehicleID()); // Newest
+        expectedTopIDs.add(plane.getVehicleID()); // Second-newest
+        expectedTopIDs.add(motorcycle.getVehicleID()); // Third-newest
+        expectedTopIDs.add(car.getVehicleID()); // Oldest
+
+        ArrayList<Integer> expectedBottomIDs = new ArrayList<>();
+        expectedBottomIDs.add(car.getVehicleID()); // Oldest
+        expectedBottomIDs.add(motorcycle.getVehicleID()); // Second-oldest
+        expectedBottomIDs.add(plane.getVehicleID()); // Third-oldest
+        expectedBottomIDs.add(truck.getVehicleID()); // Newest
+
+        assertEquals(expectedTopIDs, manager.getIDTopOrBottomManufacturingYear(4, true), "Manufacturing year top ranking not equivalent to expected");
+        assertEquals(expectedBottomIDs, manager.getIDTopOrBottomManufacturingYear(4, false), "Manufacturing year bottom ranking not equivalent to expected");
+    }
+
+    @Test
+    void testGetTopThreePrice() {
+        Car car = createExampleCar();
+        Motorcycle motorcycle = createExampleMotorcyle();
+        Truck truck = createExampleTruck();
+        Plane plane = createExamplePlane();
+
+        ArrayList<Integer> expectedTopIDs = new ArrayList<>();
+        expectedTopIDs.add(plane.getVehicleID()); // Most expensive
+        expectedTopIDs.add(truck.getVehicleID()); // Second most expensive
+        expectedTopIDs.add(car.getVehicleID()); // Third most expensive
+
+        ArrayList<Integer> expectedBottomIDs = new ArrayList<>();
+        expectedBottomIDs.add(motorcycle.getVehicleID()); // Cheapest
+        expectedBottomIDs.add(car.getVehicleID()); // Second cheapest
+        expectedBottomIDs.add(truck.getVehicleID()); // Third cheapest
+
+        assertEquals(expectedTopIDs, manager.getIDTopOrBottomPrice(3, true), "Price top 3 not equivalent to expected");
+        assertEquals(expectedBottomIDs, manager.getIDTopOrBottomPrice(3, false), "Price bottom 3 not equivalent to expected");
     }
 }
