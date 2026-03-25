@@ -10,11 +10,11 @@ public class Truck extends Vehicle {
 
 
     // Initialize truck's towing capacity (in pounds)
-    private int towingCapacity = 0;
+    private int towingCapacity;
 
 
     // Initialize truck's payload capacity (in pounds)
-    private int payloadCapacity = 0;
+    private int payloadCapacity;
 
 
     // Initialize truck's axle configuration

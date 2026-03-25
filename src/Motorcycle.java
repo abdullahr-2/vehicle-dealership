@@ -9,10 +9,10 @@ public class Motorcycle extends Vehicle {
     private HandleBarStyle handleBarStyle;
 
      // Motorcycle's seat height (in inches)
-    private int seatHeight = 0;
+    private int seatHeight;
 
      // Motorcycle's wheelbase (distance between front and rear wheel in inches)
-    private int wheelbase = 0;
+    private int wheelbase;
 
      // Motorcycle's fairing type (full, half, batwing, etc.)
     private Fairing fairingType;
