@@ -99,9 +99,10 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     public int hashCode() {
         return Integer.hashCode(vehicleID);
     }
+    private static final String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s";
+    public static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
 
     public String toString(){
-        String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s";
         return String.format(VEHICLE_FORMAT, vehicleID, type, name, price,  horsepower, mileage, manufacturingYear);
 
     }
