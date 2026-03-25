@@ -1,25 +1,27 @@
+package vehicles;
+
 import enums.LandingGearConfig;
 import enums.VehicleType;
 
 import java.util.Arrays;
 
 public class Plane extends Vehicle {
-     // Plane's wingspan in feet
+     // vehicles.Plane's wingspan in feet
     private int wingspan;
 
-     // Plane's cruisingAltitude (in feet)
+     // vehicles.Plane's cruisingAltitude (in feet)
     private int cruisingAltitude;
 
-     // Plane's numberOfEngines
+     // vehicles.Plane's numberOfEngines
     private int numberOfEngines;
 
-     // Plane's passengerCapacity
+     // vehicles.Plane's passengerCapacity
     private int passengerCapacity;
 
-     // Plane's landing gear configuration (tricycle, conventional, etc.)
+     // vehicles.Plane's landing gear configuration (tricycle, conventional, etc.)
     private LandingGearConfig landingGearConfiguration;
 
-    // Constant String format for Plane's toString method
+    // Constant String format for vehicles.Plane's toString method
     private static final String TO_STRING_FORMAT = "%-10d %-10d %-10d %-14d %-15s %n";
 
     public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity, LandingGearConfig landingGearConfiguration) {
@@ -123,7 +125,7 @@ public class Plane extends Vehicle {
 
 
     /**
-     * Returns all fields of the Plane as an array of Strings
+     * Returns all fields of the vehicles.Plane as an array of Strings
      * <p>
      * This method extends the base getAllFields method by including
      * the subclass specific fields in addition to the base fields
@@ -137,7 +139,7 @@ public class Plane extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
-        //Get array of inherited fields from Vehicle and add 5 spots for the 5 more fields
+        //Get array of inherited fields from vehicles.Vehicle and add 5 spots for the 5 more fields
         String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
 
         allFields[6] = String.valueOf(this.getWingspan());
@@ -153,8 +155,8 @@ public class Plane extends Vehicle {
     /**
      * Returns the plane's info in a formatted style
      * <p>
-     * Overrides the toString method of the Vehicle super class
-     * to add Plane specific info.
+     * Overrides the toString method of the vehicles.Vehicle super class
+     * to add vehicles.Plane specific info.
      *
      * @return a formatted String containing this plane's information
      */

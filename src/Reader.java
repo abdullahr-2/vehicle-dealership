@@ -1,4 +1,5 @@
 import enums.*;
+import vehicles.*;
 
 import java.io.*;
 import java.util.Scanner;
@@ -29,7 +30,7 @@ public class Reader {
 
                 Vehicle vehicle = null;
 
-                // Vehicle info changes depending on subtype
+                // vehicles.Vehicle info changes depending on subtype
                 switch (type) {
                     case CAR:
                         BodyStyle bodyStyle = BodyStyle.fromDataName(values[6].toUpperCase());

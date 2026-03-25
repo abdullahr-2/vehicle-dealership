@@ -1,3 +1,5 @@
+package vehicles;
+
 import enums.BodyStyle;
 import enums.TransmissionType;
 import enums.VehicleType;
@@ -20,7 +22,7 @@ public class Car extends Vehicle {
     // Initialize car's transmission type (Automatic, Manual, Sequential)
     private TransmissionType transmissionType;
 
-    // Constant String format for Car's toString method
+    // Constant String format for vehicles.Car's toString method
     private static final String TO_STRING_FORMAT = "%-10s %-10d %-10d %-14d %-15s %n";
 
     public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, BodyStyle bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, TransmissionType transmissionType) {
@@ -123,7 +125,7 @@ public class Car extends Vehicle {
     }
 
     /**
-     * Returns all fields of the Car as an array of Strings
+     * Returns all fields of the vehicles.Car as an array of Strings
      * <p>
      * This method extends the base getAllFields method by including
      * the subclass specific fields in addition to the base fields
@@ -138,7 +140,7 @@ public class Car extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
-        //Get array of inherited fields from Vehicle and add 5 spots for the 5 more fields
+        //Get array of inherited fields from vehicles.Vehicle and add 5 spots for the 5 more fields
         String [] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
 
         allFields[6] = this.getBodyStyle().getDataName();
@@ -153,8 +155,8 @@ public class Car extends Vehicle {
     /**
      * Returns the car's info in a formatted style
      * <p>
-     * Overrides the toString method of the Vehicle super class
-     * to add Car specific information.
+     * Overrides the toString method of the vehicles.Vehicle super class
+     * to add vehicles.Car specific information.
      *
      * @return a formatted String containing this car's information
      */

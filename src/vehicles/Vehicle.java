@@ -1,7 +1,6 @@
-import enums.VehicleType;
+package vehicles;
 
-import java.util.*;
-import java.util.ArrayList;
+import enums.VehicleType;
 
 /**
  * CPSC 233 Project Data file.

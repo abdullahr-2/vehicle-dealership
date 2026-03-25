@@ -1,3 +1,5 @@
+package vehicles;
+
 import enums.AxleConfiguration;
 import enums.BedSize;
 import enums.VehicleType;
@@ -20,7 +22,7 @@ public class Truck extends Vehicle {
     // Initialize truck's axle configuration
     private AxleConfiguration axleConfiguration;
 
-    // Constant String format for Truck's toString method
+    // Constant String format for vehicles.Truck's toString method
     private static final String TO_STRING_FORMAT = "%-10s %-10d %-10d %-10s %n";
 
     public Truck(String name, Double price, int horsepower, int mileage, int manufacturingYear, BedSize cargoBedSize, int towingCapacity, int payloadCapacity, AxleConfiguration axleConfiguration) {
@@ -104,7 +106,7 @@ public class Truck extends Vehicle {
     }
 
     /**
-     * Returns all fields of the Truck as an array of Strings
+     * Returns all fields of the vehicles.Truck as an array of Strings
      * <p>
      * This method extends the base getAllFields method by including
      * the subclass specific fields in addition to the base fields
@@ -118,7 +120,7 @@ public class Truck extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
-        //Get array of inherited fields from Vehicle and add 4 spots for the 4 more fields
+        //Get array of inherited fields from vehicles.Vehicle and add 4 spots for the 4 more fields
         String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 4);
 
         allFields[6] = this.getCargoBedSize().getDataName();
@@ -131,8 +133,8 @@ public class Truck extends Vehicle {
     /**
      * Returns the truck's info in a formatted style
      * <p>
-     * Overrides the oString method of the Vehicle super class
-     * to add Truck specific information.
+     * Overrides the oString method of the vehicles.Vehicle super class
+     * to add vehicles.Truck specific information.
      *
      * @return a formatted String containing this truck's information
      */

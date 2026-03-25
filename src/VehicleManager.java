@@ -1,4 +1,5 @@
 import enums.VehicleType;
+import vehicles.Vehicle;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -70,7 +71,7 @@ public class VehicleManager {
     /**
      * Returns the count of vehicles registered
      *
-     * @return The size of the Vehicle ArrayList
+     * @return The size of the vehicles.Vehicle ArrayList
      */
     public int getVehicleCount() {
         return registeredVehicles.size();

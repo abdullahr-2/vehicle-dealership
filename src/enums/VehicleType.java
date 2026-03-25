@@ -1,10 +1,10 @@
 package enums;
 
 public enum VehicleType {
-    CAR("Car"),
-    TRUCK("Truck"),
-    MOTORCYCLE("Motorcycle"),
-    PLANE("Plane");
+    CAR("vehicles.Car"),
+    TRUCK("vehicles.Truck"),
+    MOTORCYCLE("vehicles.Motorcycle"),
+    PLANE("vehicles.Plane");
 
     /**
      * The display name of the VehicleType used in string representations.
