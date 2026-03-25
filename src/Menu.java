@@ -337,6 +337,7 @@ public class Menu {
                 case 2 -> editVehicleDataMenu();
                 case 3 -> menuDeleteVehicle();
                 case 4 -> getVehicleInfoMenu();
+                case 5 -> saveLoadDataMenu();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
