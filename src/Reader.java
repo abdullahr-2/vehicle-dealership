@@ -21,7 +21,7 @@ public class Reader {
                 String[] values = line.split(separator);
 
                 // Parse values
-                String type = values[0];
+                VehicleType type = VehicleType.fromDataName(values[0].toUpperCase());
                 String name = values[1];
                 double price = Double.parseDouble(values[2]);
                 int horsepower = Integer.parseInt(values[3]);
@@ -31,37 +31,38 @@ public class Reader {
                 Vehicle vehicle = null;
 
                 // Vehicle info changes depending on subtype
-                switch (type.toUpperCase()) {
-                    case "CAR":
-                        BodyStyle bodyStyle = BodyStyle.valueOf(values[6].toUpperCase());
+                switch (type) {
+                    case CAR:
+                        BodyStyle bodyStyle = BodyStyle.fromDataName(values[6].toUpperCase());
                         int numberOfDoors = Integer.parseInt(values[7]);
                         int seatingCapacity = Integer.parseInt(values[8]);
                         int trunkCapacity = Integer.parseInt(values[9]);
-                        TransmissionType transmissionType = TransmissionType.valueOf(values[10].toUpperCase());
+                        TransmissionType transmissionType = TransmissionType.fromDataName(values[10].toUpperCase());
                         vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle,numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
                         break;
-                    case "MOTORCYCLE":
-                        HandleBarStyle handleBarStyle = HandleBarStyle.valueOf(values[6]);
+
+                    case MOTORCYCLE:
+                        HandleBarStyle handleBarStyle = HandleBarStyle.fromDataName(values[6].toUpperCase());
                         int seatHeight = Integer.parseInt(values[7]);
                         int wheelBase = Integer.parseInt(values[8]);
-                        Fairing fairingType = Fairing.valueOf(values[9].toUpperCase());
+                        Fairing fairingType = Fairing.fromDataName(values[9].toUpperCase());
                         vehicle = new Motorcycle(name, price, horsepower, mileage, manufacturingYear, handleBarStyle, seatHeight, wheelBase, fairingType);
                         break;
 
-                    case "PLANE":
+                    case PLANE:
                         int wingspan =  Integer.parseInt(values[6]);
                         int cruisingAltitude = Integer.parseInt(values[7]);
                         int numberOfEngines = Integer.parseInt(values[8]);
                         int passengerCapacity = Integer.parseInt(values[9]);
-                        LandingGearConfig landingGearConfig = LandingGearConfig.valueOf(values[10].toUpperCase());
+                        LandingGearConfig landingGearConfig = LandingGearConfig.fromDataName(values[10].toUpperCase());
                         vehicle = new Plane(name, price, horsepower, mileage, manufacturingYear, wingspan, cruisingAltitude, numberOfEngines, passengerCapacity, landingGearConfig);
                         break;
 
-                    case "TRUCK":
-                        BedSize cargoBedSize = BedSize.valueOf(values[6].toUpperCase());
+                    case TRUCK:
+                        BedSize cargoBedSize = BedSize.fromDataName(values[6].toUpperCase());
                         int towingCapacity = Integer.parseInt(values[7]);
                         int payloadCapacity = Integer.parseInt(values[8]);
-                        AxleConfiguration axleConfiguration = AxleConfiguration.valueOf(values[9].toUpperCase());
+                        AxleConfiguration axleConfiguration = AxleConfiguration.fromDataName(values[9].toUpperCase());
                         vehicle = new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
                         break;
 
@@ -71,7 +72,7 @@ public class Reader {
                     manager.addVehicle(vehicle);
                 }
             }
-        } catch (IOException ee) {
+        } catch (IOException e) {
             System.out.println("Could not read file");
         }
     }
@@ -88,8 +89,8 @@ public class Reader {
                 }
                 pw.println(); // Moves to next line
             }
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
