@@ -161,4 +161,10 @@ public class Truck extends Vehicle {
     public String toString() {
         return super.toString() + String.format(TO_STRING_FORMAT, this.getCargoBedSize(), this.getTowingCapacity(), this.getPayloadCapacity(), this.getAxleConfiguration());
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+    }
 }
