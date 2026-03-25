@@ -24,16 +24,16 @@ import java.util.Arrays;
  */
 public class Plane extends Vehicle {
      // Plane's wingspan in feet
-    private int wingspan = 0;
+    private int wingspan;
 
      // Plane's cruisingAltitude (in feet)
-    private int cruisingAltitude = 0;
+    private int cruisingAltitude;
 
      // Plane's numberOfEngines
-    private int numberOfEngines = 0;
+    private int numberOfEngines;
 
      // Plane's passengerCapacity
-    private int passengerCapacity = 0;
+    private int passengerCapacity;
 
      // Plane's landing gear configuration (tricycle, conventional, etc.)
     private LandingGearConfig landingGearConfiguration;
@@ -156,6 +156,7 @@ public class Plane extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
+        //Get array of inherited fields from Vehicle and add 5 spots for the 5 more fields
         String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
 
         allFields[6] = String.valueOf(this.getWingspan());

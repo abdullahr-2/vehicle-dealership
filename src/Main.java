@@ -1,5 +1,5 @@
-/*
- * March 25, 2025
+/**
+ * March 4, 2025
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
  *
@@ -19,7 +19,7 @@ public class Main {
     /**
      * Main program starts the menu loop
      *
-     * @param args No program arguments yet
+     * @param args Files to load
      */
     private static final VehicleManager vehicleManager = VehicleManager.getInstance();
     private static File saveFile;

@@ -28,13 +28,13 @@ public class Car extends Vehicle {
     private BodyStyle bodyStyle;
 
     // Initialize car's number of doors
-    private int numberOfDoors = 0;
+    private int numberOfDoors;
 
     // Initialize car's seating capacity
-    private int seatingCapacity = 0;
+    private int seatingCapacity;
 
     // Initialize car's trunk capacity (in liters)
-    private int trunkCapacity = 0;
+    private int trunkCapacity;
 
     // Initialize car's transmission type (Automatic, Manual, Sequential)
     private TransmissionType transmissionType;
@@ -157,6 +157,7 @@ public class Car extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
+        //Get array of inherited fields from Vehicle and add 5 spots for the 5 more fields
         String [] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
 
         allFields[6] = this.getBodyStyle().getDataName();

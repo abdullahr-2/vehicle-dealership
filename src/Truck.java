@@ -29,11 +29,11 @@ public class Truck extends Vehicle {
 
 
     // Initialize truck's towing capacity (in pounds)
-    private int towingCapacity = 0;
+    private int towingCapacity;
 
 
     // Initialize truck's payload capacity (in pounds)
-    private int payloadCapacity = 0;
+    private int payloadCapacity;
 
 
     // Initialize truck's axle configuration
@@ -137,6 +137,7 @@ public class Truck extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
+        //Get array of inherited fields from Vehicle and add 4 spots for the 4 more fields
         String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 4);
 
         allFields[6] = this.getCargoBedSize().getDataName();

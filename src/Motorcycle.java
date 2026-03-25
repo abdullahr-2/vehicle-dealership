@@ -28,10 +28,10 @@ public class Motorcycle extends Vehicle {
     private HandleBarStyle handleBarStyle;
 
      // Motorcycle's seat height (in inches)
-    private int seatHeight = 0;
+    private int seatHeight;
 
      // Motorcycle's wheelbase (distance between front and rear wheel in inches)
-    private int wheelbase = 0;
+    private int wheelbase;
 
      // Motorcycle's fairing type (full, half, batwing, etc.)
     private Fairing fairingType;
@@ -134,6 +134,7 @@ public class Motorcycle extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
+        //Get array of inherited fields from Vehicle and add 4 spots for the 4 more fields
         String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 4);
 
         allFields[6] = this.getHandleBarStyle().getDataName();
