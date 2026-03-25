@@ -154,6 +154,7 @@ public abstract class Vehicle implements Comparable<Vehicle> {
      * Overrides the equals method of the Comparable class
      * @return true if the other object is a vehicle and its vehicleID is equal to the current's, false otherwise
      */
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) { return true; }
         if (!(obj instanceof Vehicle v)) { return false; }
@@ -166,6 +167,7 @@ public abstract class Vehicle implements Comparable<Vehicle> {
      * Overrides the hashCode method of the Comparable class
      * @return the vehicleID converted into hash code
      */
+    @Override
     public int hashCode() {
         return Integer.hashCode(vehicleID);
     }
