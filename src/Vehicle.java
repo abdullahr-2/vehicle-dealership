@@ -100,6 +100,18 @@ public abstract class Vehicle implements Comparable<Vehicle> {
         return Integer.hashCode(vehicleID);
     }
 
+
+    public String[] getAllFields() {
+        return new String[]{
+                type.toString(),
+                name,
+                Double.toString(price),
+                Integer.toString(horsepower),
+                Integer.toString(mileage),
+                Integer.toString(manufacturingYear)
+        };
+    }
+
     /**
      * Returns the vehicle's info in a formatted style
      * <p>
