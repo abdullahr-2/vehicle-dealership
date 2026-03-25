@@ -780,7 +780,7 @@ public class Menu {
     }
 
     private static void saveData(){
-        System.out.print("Where will you store the data? ");
+        System.out.print("Where will you store the data (Enter 'exit' to cancel)? ");
 
         String input;
         boolean success = false;
@@ -788,8 +788,13 @@ public class Menu {
         do {
             input = scanner.nextLine().trim();
 
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
             if (input.isEmpty()) {
-                System.out.println("Please enter a valid file path.");
+                System.out.print("Please enter a valid file path: ");
                 continue;
             }
 
@@ -822,15 +827,20 @@ public class Menu {
     }
 
     private static void loadData(){
-        System.out.println("Enter file name to load data from:");
+        System.out.print("Enter file name to load data from (Enter 'exit' to cancel): ");
 
         boolean success = false;
 
         do {
             String input = scanner.nextLine().trim();
 
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
             if (input.isEmpty()) {
-                System.out.println("Please enter a valid file path.");
+                System.out.print("Please enter a valid file path: ");
                 continue;
             }
 
@@ -845,7 +855,7 @@ public class Menu {
                 System.out.println("Loading data...");
                 Reader.readFile(file, manager);
 
-                System.out.println("Data succesfully loaded from " + file.getAbsolutePath());
+                System.out.println("Data successfully loaded from " + file.getAbsolutePath());
                 success = true;
             } catch (Exception e) {
                 System.out.println("Error loading data: " + e.getMessage());
@@ -855,15 +865,20 @@ public class Menu {
     }
 
     private static void changeSaveFile() {
-        System.out.println("Enter file name to load data from and replace current data:");
+        System.out.print("Enter file name to load data from and replace current data (Enter 'exit' to cancel): ");
 
         boolean success = false;
 
         do {
             String input = scanner.nextLine().trim();
 
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
             if (input.isEmpty()) {
-                System.out.println("Please enter a valid file path.");
+                System.out.print("Please enter a valid file path: ");
                 continue;
             }
 
@@ -881,7 +896,7 @@ public class Menu {
                 System.out.println("Loading data...");
                 Reader.readFile(file, manager);
 
-                System.out.println("Current data cleared and new data succesfully loaded from " + file.getAbsolutePath());
+                System.out.println("Current data cleared and new data successfully loaded from " + file.getAbsolutePath());
                 success = true;
             } catch (Exception e) {
                 System.out.println("Error loading data: " + e.getMessage());
