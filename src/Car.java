@@ -21,7 +21,7 @@ public class Car extends Vehicle {
     private TransmissionType transmissionType;
 
     // Constant String format for Car's toString method
-    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-15s %-10d %-10d %-10d %-15s %n";
+    private static final String TO_STRING_FORMAT = "%-10s %-10d %-10d %-14d %-15s %n";
 
     public Car(String name, Double price, int horsepower, int mileage, int manufacturingYear, BodyStyle bodyStyle, int numberOfDoors, int seatingCapacity, int trunkCapacity, TransmissionType transmissionType) {
         super(VehicleType.CAR, name, price, horsepower, mileage, manufacturingYear);
@@ -158,6 +158,6 @@ public class Car extends Vehicle {
      */
     @Override
     public String toString() {
-        return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear(), this.getBodyStyle(), this.getNumberOfDoors(), this.getSeatingCapacity(), this.getTrunkCapacity(), this.getTransmissionType());
+        return super.toString() + String.format(TO_STRING_FORMAT, this.getBodyStyle(), this.getNumberOfDoors(), this.getSeatingCapacity(), this.getTrunkCapacity(), this.getTransmissionType());
     }
 }
