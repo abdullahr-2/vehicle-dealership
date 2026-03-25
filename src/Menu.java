@@ -112,7 +112,7 @@ public class Menu {
 
         saveLoadDataOptions.add("Return to main menu");
         saveLoadDataOptions.add("Save current data");
-        saveLoadDataOptions.add("Load data from file");
+        saveLoadDataOptions.add("Add data from file to current data");
         saveLoadDataOptions.add("Change save file");
     }
 
@@ -780,9 +780,45 @@ public class Menu {
     }
 
     private static void saveData(){
-        System.out.println("Saving data");
-        Reader.saveFile(Main.getSaveFile(), manager);
-        System.out.println("Current data saved to " + Main.getSaveFile() + ". If you would like to save to a different file please choose option to change save File");
+        System.out.print("Where will you store the data? ");
+
+        String input;
+        boolean success = false;
+
+        do {
+            input = scanner.nextLine().trim();
+
+            if (input.isEmpty()) {
+                System.out.println("Please enter a valid file path.");
+                continue;
+            }
+
+            File saveFile = new File(input);
+
+            try {
+                // Check if the save file already exits
+                if (saveFile.exists()) {
+                    System.out.printf("File %s already exists. Overwrite? (y/n): ", saveFile.getName());
+                    String overwrite = scanner.nextLine().trim().toLowerCase();
+
+                    if (!overwrite.equals("y")) {
+                        System.out.println("Choose a different file path.");
+                        continue; // Go back to original prompt
+                    }
+                } else {
+                    // Create the file if it doesn't exist
+                    saveFile.createNewFile();
+                }
+
+                // Save the data
+                Reader.saveFile(saveFile, manager);
+                System.out.printf("Current data saved to %s. %n", saveFile.getAbsolutePath());
+                success = true;
+            } catch (IOException e) {
+                System.out.println("Error saving file: " + e.getMessage());
+                System.out.println("Please enter a valid file path.");
+            }
+        } while(!success);
     }
 
     private static void loadData(){
@@ -1169,7 +1205,7 @@ public class Menu {
     private static void displayAllVehicleInfoSpecificType() {
         String typeInput = getTypeInput();
         try {
-            VehicleType neededType = VehicleType.valueOf(typeInput.toUpperCase());
+            VehicleType neededType = VehicleType.fromDataName(typeInput.toUpperCase());
 
             boolean found = false;
 
