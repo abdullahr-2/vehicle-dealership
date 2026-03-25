@@ -1,22 +1,26 @@
 package vehicles;
 
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 import enums.VehicleType;
 
 /**
  * CPSC 233 Project Data file.
  * <p>
- * This file includes a helper class of static functions and storage structures named Data.
- * Collects input from Menu.java, interprets it, then sends an output back to Menu.java
+ * Abstract base class representing a general vehicle.
  * <p>
- * March 4, 2025
- * <p>
- * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
- * <p>
- * Kian Natividad kian.natividad@ucalgary.ca TUT 03
- * <p>
- * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ * The Vehicle class defines the core attributes and behaviors that all specific vehicle types
+ * (e.g., Car, Truck, Motorcycle, Plane) inherit. It has common attributes such as:
+ * name, price, horsepower, mileage, manufacturing year, and type.
  */
-
 public abstract class Vehicle implements Comparable<Vehicle> {
 
     // Initialize ID for vehicle's
@@ -43,19 +47,84 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     }
 
     // Getters
+
+    /**
+     * Get the vehicle's vehicle id.
+     * @return The vehicle id
+     */
     public int getVehicleID() { return vehicleID; }
+
+    /**
+     * Get the vehicle's vehicle type.
+     * @return The vehicle type
+     */
     public VehicleType getType() { return type; }
+
+    /**
+     * Get the vehicle's name.
+     * @return The name
+     */
     public String getName() { return name; }
+
+    /**
+     * Get the vehicle's price.
+     * @return The price
+     */
     public double getPrice() { return price; }
+
+    /**
+     * Get the vehicle's horsepower.
+     * @return The horsepower
+     */
     public int getHorsepower() { return horsepower; }
+
+    /**
+     * Get the vehicle's mileage.
+     * @return The mileage
+     */
     public int getMileage() { return mileage; }
+
+    /**
+     * Get the vehicle's manufacturing year.
+     * @return The manufacturing year
+     */
     public int getManufacturingYear() { return manufacturingYear; }
 
     // Setters (edit methods)
+
+    /**
+     * Sets the vehicle's new name.
+     *
+     * @param name the new name
+     */
     public void setName(String name) { this.name = name; }
+
+    /**
+     * Sets the vehicle's new price.
+     *
+     * @param price the new price
+     */
     public void setPrice(double price) { this.price = price; }
+
+    /**
+     * Sets the vehicle's new horsepower.
+     *
+     * @param horsepower the new horsepower
+     */
     public void setHorsepower(int horsepower) { this.horsepower = horsepower; }
+
+    /**
+     * Sets the vehicle's new mileage.
+     *
+     * @param mileage the new mileage
+     */
     public void setMileage(int mileage) { this.mileage = mileage; }
+
+    /**
+     * Sets the vehicle's new manufacturing year.
+     *
+     * @param year the new manufacturing year
+     */
     public void setManufacturingYear(int year) { this.manufacturingYear = year; }
 
     /**

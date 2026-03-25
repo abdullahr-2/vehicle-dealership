@@ -1,11 +1,30 @@
 package vehicles;
 
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 import enums.AxleConfiguration;
 import enums.BedSize;
 import enums.VehicleType;
 
 import java.util.Arrays;
 
+/**
+ * CPSC 233 Project Data file.
+ * <p>
+ * This class is extending Vehicle, specifically as the Vehicle type of Truck.
+ * <p>
+ * In addition to the core attributes inherited from Vehicle,
+ * this class has new fields of: cargo bed size, towing capacity,
+ * payload capacity, and axle configuration.
+ */
 public class Truck extends Vehicle {
     // Initialize truck's cargoBedSize (short, standard, or long)
     private BedSize cargoBedSize;

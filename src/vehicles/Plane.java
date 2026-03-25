@@ -1,10 +1,29 @@
 package vehicles;
 
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 import enums.LandingGearConfig;
 import enums.VehicleType;
 
 import java.util.Arrays;
 
+/**
+ * CPSC 233 Project Data file.
+ * <p>
+ * This class is extending Vehicle, specifically as the Vehicle type of Plane.
+ * <p>
+ * In addition to the core attributes inherited from Vehicle,
+ * this class has new fields of: wingspan, cruising altitude,
+ * number of engines, passenger capacity, and landing gear configuration
+ */
 public class Plane extends Vehicle {
      // Plane's wingspan in feet
     private int wingspan;

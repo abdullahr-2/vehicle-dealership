@@ -1,3 +1,13 @@
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
@@ -10,16 +20,7 @@ import vehicles.*;
  * <p>
  * This file displays the menu to the terminal, allows user input to store data and retrieve data.
  * This data is stored and retrieved from Vehicle.java, Menu.java simply does the display.
- * <p>
- * March 4, 2025
- * <p>
- * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
- * <p>
- * Kian Natividad kian.natividad@ucalgary.ca TUT 03
- * <p>
- * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
     private static final VehicleManager manager = VehicleManager.getInstance();

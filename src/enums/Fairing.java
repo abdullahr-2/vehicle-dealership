@@ -1,5 +1,18 @@
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 package enums;
 
+/**
+ * This is an enum outlining all possible fairing types
+ */
 public enum Fairing {
     FULL("Full Fairing"),
     HALF("Half Fairing"),

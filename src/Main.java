@@ -11,17 +11,19 @@
 import java.io.File;
 
 /**
+ * CPSC 233 Project Menu file.
+ * <p>
  * This file is the entry-point of the program
  */
-
 public class Main {
-    private static final VehicleManager vehicleManager = VehicleManager.getInstance();
-    private static File saveFile;
     /**
      * Main program starts the menu loop
      *
-     * @param args No program arguments yet
+     * @param args Files to load
      */
+    private static final VehicleManager vehicleManager = VehicleManager.getInstance();
+    private static File saveFile;
+
     public static void main(String[] args) {
         if (args.length < 1) {
             System.out.println("Running without file...");

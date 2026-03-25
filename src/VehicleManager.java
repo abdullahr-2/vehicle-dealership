@@ -1,3 +1,13 @@
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 import enums.VehicleType;
 import vehicles.Vehicle;
 
@@ -5,6 +15,14 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 
+/**
+ * CPSC 233 Project Data file.
+ * <p>
+ * Manages a collection of Vehicle objects.
+ * <p>
+ * Provides methods to add, delete, edit, and retrieve vehicles,
+ * as well as compute statistics like averages or top/bottom values.
+ */
 public class VehicleManager {
 
     // Use an instance of VehicleManager so that data is the same across all classes
@@ -103,22 +121,52 @@ public class VehicleManager {
 
     // EDIT METHODS
 
+    /**
+     * Edits an existing vehicle's name.
+     *
+     * @param vehicle The vehicle to edit
+     * @param newName The new name being assigned
+     */
     public void editVehicleName(Vehicle vehicle, String newName) {
         vehicle.setName(newName);
     }
 
+    /**
+     * Edits an existing vehicle's price.
+     *
+     * @param vehicle The vehicle to edit
+     * @param newPrice The new price being assigned
+     */
     public void editVehiclePrice(Vehicle vehicle, double newPrice) {
         vehicle.setPrice(newPrice);
     }
 
+    /**
+     * Edits an existing vehicle's horsepower.
+     *
+     * @param vehicle The vehicle to edit
+     * @param newHorsepower The new horsepower being assigned
+     */
     public void editVehicleHorsepower(Vehicle vehicle, int newHorsepower) {
         vehicle.setHorsepower(newHorsepower);
     }
 
+    /**
+     * Edits an existing vehicle's mileage.
+     *
+     * @param vehicle The vehicle to edit
+     * @param newMileage The new mileage being assigned
+     */
     public void editVehicleMileage(Vehicle vehicle, int newMileage) {
         vehicle.setMileage(newMileage);
     }
 
+    /**
+     * Edits an existing vehicle's manufacturing year.
+     *
+     * @param vehicle The vehicle to edit
+     * @param newManufacturingYear The new manufacturing year being assigned
+     */
     public void editVehicleManufacturingYear(Vehicle vehicle, int newManufacturingYear) {
         vehicle.setManufacturingYear(newManufacturingYear);
     }
