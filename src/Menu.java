@@ -362,10 +362,10 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> registerNewVehicle(VehicleType.CAR);
-                case 2 -> registerNewVehicle(VehicleType.MOTORCYCLE); // Will change into actual types later
-                case 3 -> registerNewVehicle(VehicleType.TRUCK);
-                case 4 -> registerNewVehicle(VehicleType.PLANE);
+                case 1 -> menuRegisterNewVehicle(VehicleType.CAR);
+                case 2 -> menuRegisterNewVehicle(VehicleType.MOTORCYCLE);
+                case 3 -> menuRegisterNewVehicle(VehicleType.TRUCK);
+                case 4 -> menuRegisterNewVehicle(VehicleType.PLANE);
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -580,7 +580,7 @@ public class Menu {
      *
      * @param vehicleType A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
-    private static void registerNewVehicle(VehicleType vehicleType) {
+    private static void menuRegisterNewVehicle(VehicleType vehicleType) {
         String name = getNameInput(false);
         double price = getPriceInput(false);
         int horsepower = getHorsepowerInput(false);
@@ -590,9 +590,9 @@ public class Menu {
         Vehicle vehicle = null;
 
         switch (vehicleType) {
-            case CAR -> vehicle = registerNewCar(name, horsepower, mileage, manufacturingYear, price);
-            case MOTORCYCLE -> vehicle = registerNewMotorcycle(name, horsepower, mileage, manufacturingYear, price);
-            case TRUCK -> vehicle = registerNewTruck(name, horsepower, mileage, manufacturingYear, price);
+            case CAR -> vehicle = menuRegisterNewCar(name, horsepower, mileage, manufacturingYear, price);
+            case MOTORCYCLE -> vehicle = menuRegisterNewMotorcycle(name, horsepower, mileage, manufacturingYear, price);
+            case TRUCK -> vehicle = menuRegisterNewTruck(name, horsepower, mileage, manufacturingYear, price);
         }
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
         if (vehicle != null) { manager.addVehicle(vehicle); }
@@ -610,7 +610,7 @@ public class Menu {
      * @return A new class
      */
     // For Car
-    private static Car registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+    private static Car menuRegisterNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         String bodyStyle = getUserInputString("Body Style", false);
         int numberOfDoors = getUserInputInt("Number of Doors", false);
         int seatingCapacity = getUserInputInt("Seating Capacity",false);
@@ -619,7 +619,7 @@ public class Menu {
         return new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
     }
     // For Motorcycle
-    private static Motorcycle registerNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+    private static Motorcycle menuRegisterNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         String handleBarStyle=getUserInputString("Handle Bar Style", false);
         int seatHeight=getUserInputInt("Seat Height",false);
         int wheelbase=getUserInputInt("Wheelbase", false);
@@ -627,10 +627,10 @@ public class Menu {
         return new Motorcycle(name, price, horsepower,mileage,manufacturingYear,handleBarStyle,seatHeight,wheelbase,fairingType);
     }
     // For Truck
-    private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+    private static Truck menuRegisterNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         BedSize cargoBedSize = getBedSizeMenu();
-        int towingCapacity=getUserInputInt("Towing Capacity",false);
-        int payloadCapacity=getUserInputInt("Payload Capacity",false);
+        int towingCapacity = getUserInputInt("Towing Capacity",false);
+        int payloadCapacity = getUserInputInt("Payload Capacity",false);
         AxleConfiguration axleConfiguration = getAxleConfigurationMenu();
         return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
     }
