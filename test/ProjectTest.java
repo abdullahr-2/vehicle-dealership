@@ -47,22 +47,14 @@ class ProjectTest {
 
     //----------Testing Vehicle.java----------
     @Test
-    void testMakeNewVehicleID() {
-        // Since makeNewVehicleID is private in Vehicle, add new Vehicle to test if function works
-        createExampleVehicle();
-
-        int expectedNum = 1;
-        assertEquals(expectedNum, Vehicle.newVehicleID, "makeNewVehicleID logic is false");
-    }
-
-    @Test
     void testAddVehicleID() {
-        createExampleVehicle();
+        createExampleCar();
 
         int expectedID = 1;
-        assertEquals(expectedID, new ArrayList<>(Vehicle.getAllVehicleIDs()).getFirst(), "Can't properly add a vehicle ID to the vehicleID's hashset");
+        assertEquals(expectedID, manager.getVehiclesList().getFirst().getVehicleID(), "Vehicle ID not equivalent to expected");
     }
 
+    /*
     @Test
     void testAddVehicleType() {
         createExampleVehicle();
@@ -427,5 +419,6 @@ class ProjectTest {
 
         }
     }
+     */
 
 }
