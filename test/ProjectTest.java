@@ -20,24 +20,28 @@ class ProjectTest {
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
-    private static void createExampleCar() {
+    private static Vehicle createExampleCar() {
         Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, BodyStyle.HATCHBACK, 4, 5, 2000, TransmissionType.AUTOMATIC);
         manager.addVehicle(vehicle);
+        return vehicle;
     }
 
-    private static void createExampleMotorcyle() {
+    private static Vehicle createExampleMotorcyle() {
         Vehicle vehicle = new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, HandleBarStyle.APES, 4, 5, Fairing.FULL);
         manager.addVehicle(vehicle);
+        return vehicle;
     }
 
-    private static void createExamplePlane() {
+    private static Vehicle createExamplePlane() {
         Vehicle vehicle = new Plane("Cessna", 1999999.99, 30000, 1000, 2010, 385, 30000, 2, 200, LandingGearConfig.TANDEM);
         manager.addVehicle(vehicle);
+        return vehicle;
     }
 
-    private static void createExampleTruck() {
+    private static Vehicle createExampleTruck() {
         Vehicle vehicle = new Truck("Optimal Primus", 50000.87, 285, 68, 2026, BedSize.LONG, 3500, 1725, AxleConfiguration.SIXBYFOUR);
         manager.addVehicle(vehicle);
+        return vehicle;
     }
 
     // Reset data before each unit test
@@ -256,5 +260,26 @@ class ProjectTest {
         assertEquals(expectedPlane.getNumberOfEngines(), actualPlane.getNumberOfEngines(), "Edited Plane does not match number of engines");
         assertEquals(expectedPlane.getPassengerCapacity(), actualPlane.getPassengerCapacity(), "Edited Plane does not match passenger capacity");
         assertEquals(expectedPlane.getLandingGearConfiguration(), actualPlane.getLandingGearConfiguration(), "Edited Plane does not match landing gear configuration");
+    }
+
+    @Test
+    void testCompareTo() {
+        Car car = (Car) createExampleCar();
+        Motorcycle motorcycle = (Motorcycle) createExampleMotorcyle();
+        Truck truck = (Truck) createExampleTruck();
+        Plane plane = (Plane) createExamplePlane();
+
+        int expectedDifference = 2;
+        int actualDifference = truck.compareTo(car);
+        assertEquals(expectedDifference, actualDifference, "(1) compareTo function not working as expected");
+        int expectedDifference2 = 3;
+        int actualDifference2 = plane.compareTo(car);
+        assertEquals(expectedDifference2, actualDifference2, "(2) compareTo function not working as expected");
+        int expectedDifference3 = -1;
+        int actualDifference3 = motorcycle.compareTo(truck);
+        assertEquals(expectedDifference3, actualDifference3, "(3) compareTo function not working as expected");
+        int expectedDifference4 = 7;
+        int actualDifference4 = plane.compareTo(motorcycle);
+        assertNotEquals(expectedDifference4, actualDifference4, "(4) compareTo function not working as expected");
     }
 }
