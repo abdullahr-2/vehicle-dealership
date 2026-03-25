@@ -1,6 +1,8 @@
 import enums.TransmissionType;
 import enums.VehicleType;
 
+import java.util.Arrays;
+
 public class Car extends Vehicle {
     // Initialize car's bodystyle (hatchback, etc..)
     private String bodyStyle = null;
@@ -117,6 +119,19 @@ public class Car extends Vehicle {
      */
     public void setTransmissionType(TransmissionType transmissionType) {
         this.transmissionType = transmissionType;
+    }
+
+    @Override
+    public String[] getAllFields(){
+        String [] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+5);
+        allFields[6]=bodyStyle;
+        allFields[7]=String.valueOf(numberOfDoors);
+        allFields[8]=String.valueOf(seatingCapacity);
+        allFields[9]=String.valueOf(trunkCapacity);
+        allFields[10]=transmissionType.toString();
+        return allFields;
+
+
     }
 
     /**
