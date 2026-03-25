@@ -137,6 +137,7 @@ public class Plane extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
+        //Get array of inherited fields from Vehicle and add 5 spots for the 5 more fields
         String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
 
         allFields[6] = String.valueOf(this.getWingspan());

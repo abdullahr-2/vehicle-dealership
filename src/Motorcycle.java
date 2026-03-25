@@ -115,6 +115,7 @@ public class Motorcycle extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
+        //Get array of inherited fields from Vehicle and add 4 spots for the 4 more fields
         String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 4);
 
         allFields[6] = this.getHandleBarStyle().getDataName();
