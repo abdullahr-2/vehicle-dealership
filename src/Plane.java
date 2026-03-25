@@ -17,6 +17,9 @@ public class Plane extends Vehicle {
      // Plane's landing gear configuration (tricycle, conventional, etc.)
     private LandingGearConfig landingGearConfiguration;
 
+    // Constant String format for Plane's toString method
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-10d %-10d %-10d %-10d %-15s %n";
+
     public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity, LandingGearConfig landingGearConfiguration) {
         super(VehicleType.PLANE, name, price, horsepower, mileage, manufacturingYear);
         this.wingspan = wingspan;
@@ -116,8 +119,15 @@ public class Plane extends Vehicle {
         this.landingGearConfiguration = landingGearConfiguration;
     }
 
+    /**
+     * Returns the plane's info in a formatted style
+     * <p>
+     * Overrides the abstract toString method of the Vehicle super class
+     *
+     * @return a formatted String containing this plane's information
+     */
     @Override
     public String toString() {
-        return "";
+        return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear(), this.getWingspan(), this.getCruisingAltitude(), this.getNumberOfEngines(), this.getPassengerCapacity(), this.getLandingGearConfiguration());
     }
 }

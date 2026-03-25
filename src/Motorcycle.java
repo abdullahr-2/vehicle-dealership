@@ -15,6 +15,9 @@ public class Motorcycle extends Vehicle {
      // Motorcycle's fairing type (full, half, batwing, etc.)
     private Fairing fairingType;
 
+    // Constant String format for Motorcycle's toString method
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-12s %-10d %-10d %-12s %n";
+
     public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, HandleBarStyle handleBarStyle, int seatHeight, int wheelbase, Fairing fairingType) {
         super(VehicleType.MOTORCYCLE, name, price, horsepower, mileage, manufacturingYear);
         this.handleBarStyle = handleBarStyle;
@@ -95,10 +98,15 @@ public class Motorcycle extends Vehicle {
         this.fairingType = fairingType;
     }
 
-    private static final String FORMAT = "%-10s %-5s %-5s %-10s %n";
-    private static final String HEADER = Vehicle.VEHICLE_HEADER+String.format(FORMAT, "Handle Bar Style", "Seat Height", "Wheel Base", "Fairing Type");
+    /**
+     * Returns the motorcycle's info in a formatted style
+     * <p>
+     * Overrides the abstract toString method of the Vehicle super class
+     *
+     * @return a formatted String containing this motorcycle's information
+     */
     @Override
     public String toString() {
-        return super.toString() + String.format(FORMAT, handleBarStyle, seatHeight, wheelbase, fairingType);
+        return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear(), this.getHandleBarStyle(), this.getSeatHeight(), this.getWheelbase(), this.getFairingType());
     }
 }

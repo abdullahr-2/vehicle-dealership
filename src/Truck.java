@@ -18,6 +18,9 @@ public class Truck extends Vehicle {
     // Initialize truck's axle configuration
     private AxleConfiguration axleConfiguration;
 
+    // Constant String format for Truck's toString method
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-14d %-10s %-10d %-10d %-10s %n";
+
     public Truck(String name, Double price, int horsepower, int mileage, int manufacturingYear, BedSize cargoBedSize, int towingCapacity, int payloadCapacity, AxleConfiguration axleConfiguration) {
         super(VehicleType.TRUCK, name, price, horsepower, mileage, manufacturingYear);
         this.cargoBedSize = cargoBedSize;
@@ -97,14 +100,16 @@ public class Truck extends Vehicle {
     public void setAxleConfiguration(AxleConfiguration axleConfiguration) {
         this.axleConfiguration = axleConfiguration;
     }
-    private static final String FORMAT = "%s\t%s\t%s\t%s\t%n";
-    private static final String HEADER = Vehicle.VEHICLE_HEADER+String.format(FORMAT, "Cargo Bed Size", "Towing Capacity", "Payload Capacity", "Axle Configuration");
-    //        cargoBedSize;
-    //        towingCapacity;
-    //        payloadCapacity;
-    //        axleConfiguration;
+
+    /**
+     * Returns the truck's info in a formatted style
+     * <p>
+     * Overrides the abstract toString method of the Vehicle super class
+     *
+     * @return a formatted String containing this truck's information
+     */
     @Override
     public String toString() {
-        return super.toString() + String.format(FORMAT, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
+        return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear(), this.getCargoBedSize(), this.getTowingCapacity(), this.getPayloadCapacity(), this.getAxleConfiguration());
     }
 }
