@@ -183,4 +183,19 @@ public class Plane extends Vehicle {
     public String toString() {
         return super.toString() + String.format(TO_STRING_FORMAT, this.getWingspan(), this.getCruisingAltitude(), this.getNumberOfEngines(), this.getPassengerCapacity(), this.getLandingGearConfiguration());
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if(!super.equals(o)){return false;}
+        if(!(o  instanceof Plane p)){
+            return false;
+        }
+        boolean wingsSpansEquals = this.wingspan == p.wingspan;
+        boolean cruisingAltitudeEquals = this.cruisingAltitude == p.cruisingAltitude;
+        boolean numberOfEnginesEquals = this.numberOfEngines == p.numberOfEngines;
+        boolean passengerCapacityEquals = this.passengerCapacity == p.passengerCapacity;
+        boolean landingGearConfigurationEquals = this.landingGearConfiguration == p.landingGearConfiguration;
+
+        return wingsSpansEquals && cruisingAltitudeEquals && numberOfEnginesEquals && passengerCapacityEquals && landingGearConfigurationEquals;
+    }
 }
