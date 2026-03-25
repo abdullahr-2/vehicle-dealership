@@ -1,5 +1,6 @@
 import java.util.*;
 
+import enums.BedSize;
 import enums.TransmissionType;
 import enums.VehicleType;
 
@@ -25,6 +26,7 @@ public class Menu {
     private static final ArrayList<String> initialOptions = new ArrayList<>();
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
     private static final ArrayList<String> getTransmissionTypeOptions = new ArrayList<>();
+    private static final ArrayList<String> getBedSizeOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
 
@@ -46,6 +48,10 @@ public class Menu {
 
         getTransmissionTypeOptions.add("Manual transmission");
         getTransmissionTypeOptions.add("Automatic transmission");
+
+        getBedSizeOptions.add("Short bed (5.5-5.8ft)");
+        getBedSizeOptions.add("Standard bed (6.5ft)");
+        getBedSizeOptions.add("Long bed (8ft)");
 
         editVehicleDataOptions.add("Return to main menu");
         editVehicleDataOptions.add("Edit Vehicle name");
@@ -399,6 +405,38 @@ public class Menu {
         return transmissionType;
     }
 
+    private static BedSize getBedSizeMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        BedSize bedSize = null;
+
+        while (bedSize == null) {
+            String menu = getMenuOptions(getBedSizeOptions, "What is the cargo bed size?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option > 0 && option < getBedSizeOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getBedSizeOptions.get(option));
+
+                switch (option) {
+                    case 1 -> bedSize = BedSize.SHORT;
+                    case 2 -> bedSize = BedSize.STANDARD;
+                    case 3 -> bedSize = BedSize.LONG;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return bedSize;
+    }
+
     /**
      * This is a sub-menu for editing the data on already existing vehicles
      * This is merely a copy of the menuLoop() functions but with different text and different switch cases
@@ -496,13 +534,13 @@ public class Menu {
         Vehicle vehicle = null;
 
         switch (vehicleType) {
-            case CAR-> vehicle = registerNewCar(name, horsepower, mileage, manufacturingYear, price);
-            case MOTORCYCLE-> vehicle = registerNewMotorcycle(name,horsepower,mileage,manufacturingYear,price);
-            case TRUCK-> vehicle = registerNewTruck(name,horsepower,mileage,manufacturingYear,price);
+            case CAR -> vehicle = registerNewCar(name, horsepower, mileage, manufacturingYear, price);
+            case MOTORCYCLE -> vehicle = registerNewMotorcycle(name, horsepower, mileage, manufacturingYear, price);
+            case TRUCK -> vehicle = registerNewTruck(name, horsepower, mileage, manufacturingYear, price);
         }
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
         if (vehicle != null) { manager.addVehicle(vehicle); }
-        System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType.name(), name);
+        System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
     }
 
 
@@ -534,11 +572,11 @@ public class Menu {
     }
     // For Truck
     private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        int[] cargoBedSize=getUserInputIntArray("Cargo Bed Size", false);
+        BedSize cargoBedSize = getBedSizeMenu();
         int towingCapacity=getUserInputInt("Towing Capacity",false);
         int payloadCapacity=getUserInputInt("Payload Capacity",false);
         int[] axleConfiguration=getUserInputIntArray("Axle Configuration", false);
-        return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize,towingCapacity,payloadCapacity,axleConfiguration);
+        return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
     }
 
     /**
