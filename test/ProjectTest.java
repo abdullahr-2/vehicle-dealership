@@ -54,6 +54,30 @@ class ProjectTest {
         assertEquals(expectedID, manager.getVehiclesList().getFirst().getVehicleID(), "Vehicle ID not equivalent to expected");
     }
 
+    @Test
+    void testAddNewCar() {
+        createExampleCar();
+
+        Car expectedCar = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, TransmissionType.AUTOMATIC);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Car actualCar = (Car) manager.getVehicle(firstVehicleID);
+
+        assertEquals(expectedCar.getType(), actualCar.getType(),  "Added Car does not match type");
+        assertEquals(expectedCar.getName(), actualCar.getName(),  "Added Car does not match name");
+        assertEquals(expectedCar.getPrice(), actualCar.getPrice(),  "Added Car does not match price");
+        assertEquals(expectedCar.getHorsepower(), actualCar.getHorsepower(),  "Added Car does not match horsepower");
+        assertEquals(expectedCar.getMileage(), actualCar.getMileage(),  "Added Car does not match mileage");
+        assertEquals(expectedCar.getManufacturingYear(), actualCar.getManufacturingYear(),  "Added Car does not match manufacturing year");
+        assertEquals(expectedCar.getBodyStyle(), actualCar.getBodyStyle(),  "Added Car does not match body style");
+        assertEquals(expectedCar.getNumberOfDoors(), actualCar.getNumberOfDoors(),  "Added Car does not match number of doors");
+        assertEquals(expectedCar.getNumberOfDoors(), actualCar.getNumberOfDoors(),  "Added Car does not match number of doors");
+        assertEquals(expectedCar.getSeatingCapacity(), actualCar.getSeatingCapacity(),  "Added Car does not match seating capacity");
+        assertEquals(expectedCar.getSeatingCapacity(), actualCar.getSeatingCapacity(),  "Added Car does not match trunk capacity");
+        assertEquals(expectedCar.getTransmissionType(), actualCar.getTransmissionType(),  "Added Car does not match transmission type");
+    }
+
     /*
     @Test
     void testAddVehicleType() {
