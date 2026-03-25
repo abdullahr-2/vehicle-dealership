@@ -112,7 +112,7 @@ public class Menu {
 
         saveLoadDataOptions.add("Return to main menu");
         saveLoadDataOptions.add("Save current data");
-        saveLoadDataOptions.add("Load data from file");
+        saveLoadDataOptions.add("Add data from file to current data");
         saveLoadDataOptions.add("Change save file");
     }
 
@@ -779,35 +779,130 @@ public class Menu {
         }
     }
 
-    /**
-     * Saves current data into current save file
-     */
     private static void saveData(){
-        System.out.println("Saving data");
-        Reader.saveFile(Main.getSaveFile(), manager);
-        System.out.println("Current data saved to " + Main.getSaveFile() + ". If you would like to save to a different file please choose option to change save File");
+        System.out.print("Where will you store the data (Enter 'exit' to cancel)? ");
+
+        String input;
+        boolean success = false;
+
+        do {
+            input = scanner.nextLine().trim();
+
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
+            if (input.isEmpty()) {
+                System.out.print("Please enter a valid file path: ");
+                continue;
+            }
+
+            File saveFile = new File(input);
+
+            try {
+                // Check if the save file already exits
+                if (saveFile.exists()) {
+                    System.out.printf("File %s already exists. Overwrite? (y/n): ", saveFile.getName());
+                    String overwrite = scanner.nextLine().trim().toLowerCase();
+
+                    if (!overwrite.equals("y")) {
+                        System.out.println("Choose a different file path.");
+                        continue; // Go back to original prompt
+                    }
+                } else {
+                    // Create the file if it doesn't exist
+                    saveFile.createNewFile();
+                }
+
+                // Save the data
+                Reader.saveFile(saveFile, manager);
+                System.out.printf("Current data saved to %s. %n", saveFile.getAbsolutePath());
+                success = true;
+            } catch (IOException e) {
+                System.out.println("Error saving file: " + e.getMessage());
+                System.out.print("Please enter a valid file path: ");
+            }
+        } while(!success);
     }
 
-    /**
-     * Load Data from any file
-     */
     private static void loadData(){
-        System.out.println("Enter file name to load data from:");
+        System.out.print("Enter file name to load data from (Enter 'exit' to cancel): ");
 
-        File file = new File(scanner.nextLine());
-        System.out.println("Loading data");
-        Reader.readFile(file, manager);
+        boolean success = false;
+
+        do {
+            String input = scanner.nextLine().trim();
+
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
+            if (input.isEmpty()) {
+                System.out.print("Please enter a valid file path: ");
+                continue;
+            }
+
+            File file = new File(input);
+
+            if (!file.exists()) {
+                System.out.print("File does not exist. Enter a valid file path: ");
+                continue;
+            }
+
+            try {
+                System.out.println("Loading data...");
+                Reader.readFile(file, manager);
+
+                System.out.println("Data successfully loaded from " + file.getAbsolutePath());
+                success = true;
+            } catch (Exception e) {
+                System.out.println("Error loading data: " + e.getMessage());
+                System.out.print("Please enter a valid file path: ");
+            }
+        } while (!success);
     }
 
-    /**
-     * Change file to save to and save. If file given does not exist it will create one.
-     */
-    private static void changeSaveFile(){
-        System.out.println("Enter file name to change save file. If file does not Exist it will be created.");
-        File file = new File(scanner.nextLine());
-        System.out.println("Changing file");
-        Main.setSaveFile(file);
-        saveData();
+    private static void changeSaveFile() {
+        System.out.print("Enter file name to load data from and replace current data (Enter 'exit' to cancel): ");
+
+        boolean success = false;
+
+        do {
+            String input = scanner.nextLine().trim();
+
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
+            if (input.isEmpty()) {
+                System.out.print("Please enter a valid file path: ");
+                continue;
+            }
+
+            File file = new File(input);
+
+            if (!file.exists()) {
+                System.out.print("File does not exist. Enter a valid file path: ");
+                continue;
+            }
+
+            try {
+                // Delete current data
+                manager.resetData();
+
+                System.out.println("Loading data...");
+                Reader.readFile(file, manager);
+
+                System.out.println("Current data cleared and new data successfully loaded from " + file.getAbsolutePath());
+                success = true;
+            } catch (Exception e) {
+                System.out.println("Error loading data: " + e.getMessage());
+                System.out.print("Please enter a valid file path: ");
+            }
+        } while (!success);
     }
 
     /**
