@@ -6,9 +6,27 @@ import java.util.HashSet;
 
 public class VehicleManager {
 
-    ArrayList<Vehicle> registeredVehicles = new ArrayList<>();
+    // Use an instance of VehicleManager so that data is the same across all classes
+    private static final VehicleManager INSTANCE = new VehicleManager();
+    private final ArrayList<Vehicle> registeredVehicles = new ArrayList<>();
+
+    // Private constructor
+    private VehicleManager() {}
 
     // BASIC METHODS
+
+    /**
+     * Returns the Singleton of VehicleManager
+     * @return VehicleManager singleton
+     */
+    public static VehicleManager getInstance() {
+        return INSTANCE;
+    }
+
+    /**
+     * Add a new vehicle to the registered vehicles list
+     * @param vehicle The vehicle to add
+     */
     public void addVehicle(Vehicle vehicle) {
         registeredVehicles.add(vehicle);
     }

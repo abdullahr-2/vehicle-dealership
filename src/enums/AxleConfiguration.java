@@ -34,4 +34,23 @@ public enum AxleConfiguration {
     public String toString() {
         return stringName;
     }
+
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding AxleConfiguration
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted AxleConfiguration
+     */
+    public static AxleConfiguration fromDataName(String dataName) {
+        return AxleConfiguration.valueOf(dataName);
+    }
 }

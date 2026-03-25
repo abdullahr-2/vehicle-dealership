@@ -31,4 +31,23 @@ public enum TransmissionType {
     public String toString() {
         return stringName;
     }
+
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding TransmissionType
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted TransmissionType
+     */
+    public static TransmissionType fromDataName(String dataName) {
+        return TransmissionType.valueOf(dataName);
+    }
 }

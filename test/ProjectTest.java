@@ -18,7 +18,7 @@ import java.util.*;
 
 class ProjectTest {
 
-    private static VehicleManager manager = new VehicleManager();
+    private static final VehicleManager manager = VehicleManager.getInstance();
 
     private static void createExampleCar() {
         Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, BodyStyle.HATCHBACK, 4, 5, 2000, TransmissionType.AUTOMATIC);

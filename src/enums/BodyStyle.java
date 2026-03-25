@@ -34,4 +34,23 @@ public enum BodyStyle {
     public String toString() {
         return stringName;
     }
+
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding BodyStyle
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted BodyStyle
+     */
+    public static BodyStyle fromDataName(String dataName) {
+        return BodyStyle.valueOf(dataName);
+    }
 }

@@ -122,14 +122,29 @@ public class Plane extends Vehicle {
     }
 
 
+    /**
+     * Returns all fields of the Plane as an array of Strings
+     * <p>
+     * This method extends the base getAllFields method by including
+     * the subclass specific fields in addition to the base fields
+     * <p>
+     * All values are converted to their String representations, making this method
+     * suitable for tasks such as CSV file writing
+     *
+     * @return a String array containing, in order:
+     *         wingspan, cruising altitude, number of engines,
+     *         passenger capacity, and landing gear configuration
+     */
     @Override
     public String[] getAllFields(){
-        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+4);
-        allFields[6]=String.valueOf(wingspan);
-        allFields[7]=String.valueOf(cruisingAltitude);
-        allFields[8]=String.valueOf(numberOfEngines);
-        allFields[9]=String.valueOf(passengerCapacity);
-        allFields[10]=landingGearConfiguration.toString();
+        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
+
+        allFields[6] = String.valueOf(this.getWingspan());
+        allFields[7] = String.valueOf(this.getCruisingAltitude());
+        allFields[8] = String.valueOf(this.getNumberOfEngines());
+        allFields[9] = String.valueOf(this.getPassengerCapacity());
+        allFields[10] = this.getLandingGearConfiguration().getDataName();
+
         return allFields;
     }
 

@@ -33,4 +33,23 @@ public enum VehicleType {
     public String toString() {
         return stringName;
     }
+
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding VehicleType
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted VehicleType
+     */
+    public static VehicleType fromDataName(String dataName) {
+        return VehicleType.valueOf(dataName);
+    }
 }

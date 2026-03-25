@@ -122,17 +122,31 @@ public class Car extends Vehicle {
         this.transmissionType = transmissionType;
     }
 
+    /**
+     * Returns all fields of the Car as an array of Strings
+     * <p>
+     * This method extends the base getAllFields method by including
+     * the subclass specific fields in addition to the base fields
+     * <p>
+     * All values are converted to their String representations, making this method
+     * suitable for tasks such as CSV file writing
+     *
+     * @return a String array containing, in order:
+     *         type, name, price, horsepower, mileage, manufacturing year,
+     *         body style, number of doors, seating capacity, trunk capacity,
+     *         and transmission type
+     */
     @Override
     public String[] getAllFields(){
-        String [] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+5);
-        allFields[6]=bodyStyle.toString();
-        allFields[7]=String.valueOf(numberOfDoors);
-        allFields[8]=String.valueOf(seatingCapacity);
-        allFields[9]=String.valueOf(trunkCapacity);
-        allFields[10]=transmissionType.toString();
+        String [] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
+
+        allFields[6] = this.getBodyStyle().getDataName();
+        allFields[7] = String.valueOf(this.getNumberOfDoors());
+        allFields[8] = String.valueOf(this.getSeatingCapacity());
+        allFields[9] = String.valueOf(this.getTrunkCapacity());
+        allFields[10] = this.getTransmissionType().getDataName();
+
         return allFields;
-
-
     }
 
     /**

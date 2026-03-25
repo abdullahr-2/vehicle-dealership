@@ -22,6 +22,7 @@ import enums.*;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
+    private static final VehicleManager manager = VehicleManager.getInstance();
 
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
@@ -140,8 +141,6 @@ public class Menu {
     private static final int INDEX_MILEAGE = 3;
     private static final int INDEX_HORSEPOWER = 4;
     private static final int INDEX_MANUFACTURING_YEAR = 5;
-
-    private final static VehicleManager manager = Main.vehicleManager;
 
     /**
      * This function is what runs the menuLoop() function and is called from Main.java
@@ -782,24 +781,23 @@ public class Menu {
 
     private static void saveData(){
         System.out.println("Saving data");
-        Reader.saveFile(Main.file, manager);
-        System.out.println("Current data saved to "+ Main.file +". If you would like to save to a different file please choose option to change save File");
+        Reader.saveFile(Main.getSaveFile(), manager);
+        System.out.println("Current data saved to " + Main.getSaveFile() + ". If you would like to save to a different file please choose option to change save File");
     }
 
     private static void loadData(){
         System.out.println("Enter file name to load data from:");
 
-        File file= new File(scanner.nextLine());
+        File file = new File(scanner.nextLine());
         System.out.println("Loading data");
         Reader.readFile(file, manager);
-//        return "File loaded";
     }
 
     private static void changeSaveFile(){
         System.out.println("Enter file name to change save file. If file does not Exist it will be created.");
-        File file= new File(scanner.nextLine());
+        File file = new File(scanner.nextLine());
         System.out.println("Changing file");
-        Main.file = file;
+        Main.setSaveFile(file);
         saveData();
     }
 

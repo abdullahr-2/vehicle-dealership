@@ -32,4 +32,23 @@ public enum BedSize {
     public String toString() {
         return stringName;
     }
+
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding BedSize
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted BedSize
+     */
+    public static BedSize fromDataName(String dataName) {
+        return BedSize.valueOf(dataName);
+    }
 }
