@@ -71,7 +71,7 @@ public class VehicleManager {
     /**
      * Returns the count of vehicles registered
      *
-     * @return The size of the vehicles.Vehicle ArrayList
+     * @return The size of the Vehicle ArrayList
      */
     public int getVehicleCount() {
         return registeredVehicles.size();
