@@ -1258,7 +1258,7 @@ public class Menu {
     private static void displayAllVehicleInfoSpecificType() {
         String typeInput = getTypeInput();
         try {
-            VehicleType neededType = VehicleType.fromDataName(typeInput.toUpperCase());
+            VehicleType neededType = VehicleType.valueOf(typeInput.toUpperCase());
 
             boolean found = false;
 

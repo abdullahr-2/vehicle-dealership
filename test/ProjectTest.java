@@ -53,7 +53,7 @@ class ProjectTest {
     }
 
     @Test
-    void testAddNewCar() {
+    void testAddNewCar() { // Also tests Car getter's
         createExampleCar();
 
         Car expectedCar = new Car("Honda Accord", 11999.99, 1200, 42, 2001, BodyStyle.HATCHBACK, 4, 5, 2000, TransmissionType.AUTOMATIC);
@@ -70,14 +70,76 @@ class ProjectTest {
         assertEquals(expectedCar.getManufacturingYear(), actualCar.getManufacturingYear(),  "Added Car does not match manufacturing year");
         assertEquals(expectedCar.getBodyStyle(), actualCar.getBodyStyle(),  "Added Car does not match body style");
         assertEquals(expectedCar.getNumberOfDoors(), actualCar.getNumberOfDoors(),  "Added Car does not match number of doors");
-        assertEquals(expectedCar.getNumberOfDoors(), actualCar.getNumberOfDoors(),  "Added Car does not match number of doors");
         assertEquals(expectedCar.getSeatingCapacity(), actualCar.getSeatingCapacity(),  "Added Car does not match seating capacity");
-        assertEquals(expectedCar.getSeatingCapacity(), actualCar.getSeatingCapacity(),  "Added Car does not match trunk capacity");
+        assertEquals(expectedCar.getTrunkCapacity(), actualCar.getTrunkCapacity(),  "Added Car does not match trunk capacity");
         assertEquals(expectedCar.getTransmissionType(), actualCar.getTransmissionType(),  "Added Car does not match transmission type");
     }
 
-    // ADD CREATE TEST FOR ALL VEHICLE SUBTYPES
+    @Test
+    void testAddNewTruck() { // Also tests Truck getter's
+        createExampleTruck();
 
+        Truck expectedTruck = new Truck("Optimal Primus", 50000.87, 285, 68, 2026, BedSize.LONG, 3500, 1725, AxleConfiguration.SIXBYFOUR);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Truck actualTruck = (Truck) manager.getVehicle(firstVehicleID);
+
+        assertEquals(expectedTruck.getType(), actualTruck.getType(),  "Added Truck does not match type");
+        assertEquals(expectedTruck.getName(), actualTruck.getName(),  "Added Truck does not match name");
+        assertEquals(expectedTruck.getPrice(), actualTruck.getPrice(),  "Added Truck does not match price");
+        assertEquals(expectedTruck.getHorsepower(), actualTruck.getHorsepower(),  "Added Truck does not match horsepower");
+        assertEquals(expectedTruck.getMileage(), actualTruck.getMileage(),  "Added Truck does not match mileage");
+        assertEquals(expectedTruck.getManufacturingYear(), actualTruck.getManufacturingYear(),  "Added Truck does not match manufacturing year");
+        assertEquals(expectedTruck.getCargoBedSize(), actualTruck.getCargoBedSize(),  "Added Truck does not match cargo bed size");
+        assertEquals(expectedTruck.getTowingCapacity(), actualTruck.getTowingCapacity(),  "Added Truck does not match towing capacity");
+        assertEquals(expectedTruck.getPayloadCapacity(), actualTruck.getPayloadCapacity(),  "Added Truck does not match payload capacity");
+        assertEquals(expectedTruck.getAxleConfiguration(), actualTruck.getAxleConfiguration(),  "Added Truck does not match axle configuration");
+    }
+
+    @Test
+    void testAddNewMotorcycle() { // Also tests Motorcycle getter's
+        createExampleMotorcyle();
+        new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, HandleBarStyle.APES, 4, 5, Fairing.FULL);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Motorcycle actualMotorcycle = (Motorcycle) manager.getVehicle(firstVehicleID);
+
+        assertEquals(VehicleType.MOTORCYCLE, actualMotorcycle.getType(),  "Added Motorcycle does not match type");
+        assertEquals("Honda Gold Wing", actualMotorcycle.getName(),  "Added Motorcycle does not match name");
+        assertEquals(2999.99, actualMotorcycle.getPrice(),  "Added Motorcycle does not match price");
+        assertEquals(1500, actualMotorcycle.getHorsepower(),  "Added Motorcycle does not match horsepower");
+        assertEquals(10000, actualMotorcycle.getMileage(),  "Added Motorcycle does not match mileage");
+        assertEquals(2005, actualMotorcycle.getManufacturingYear(),  "Added Motorcycle does not match manufacturing year");
+        assertEquals(HandleBarStyle.APES, actualMotorcycle.getHandleBarStyle(),  "Added Motorcycle does not match handle bar style");
+        assertEquals(4, actualMotorcycle.getSeatHeight(),  "Added Motorcycle does not match seat height");
+        assertEquals(5, actualMotorcycle.getWheelbase(),  "Added Motorcycle does not match wheel base");
+        assertEquals(Fairing.FULL, actualMotorcycle.getFairingType(),  "Added Motorcycle does not match fairing type");
+    }
+
+    @Test
+    void testAddNewPlane() { // Also tests Plane getter's
+        createExamplePlane();
+
+        Plane expectedPlane = new Plane("Cessna", 1999999.99, 30000, 1000, 2010, 385, 30000, 2, 200, LandingGearConfig.TANDEM);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Plane actualPlane = (Plane) manager.getVehicle(firstVehicleID);
+
+        assertEquals(expectedPlane.getType(), actualPlane.getType(),  "Added Plane does not match type");
+        assertEquals(expectedPlane.getName(), actualPlane.getName(),  "Added Plane does not match name");
+        assertEquals(expectedPlane.getPrice(), actualPlane.getPrice(),  "Added Plane does not match price");
+        assertEquals(expectedPlane.getHorsepower(), actualPlane.getHorsepower(),  "Added Plane does not match horsepower");
+        assertEquals(expectedPlane.getMileage(), actualPlane.getMileage(),  "Added Plane does not match mileage");
+        assertEquals(expectedPlane.getManufacturingYear(), actualPlane.getManufacturingYear(),  "Added Plane does not match manufacturing year");
+        assertEquals(expectedPlane.getWingspan(), actualPlane.getWingspan(),  "Added Plane does not match wingspan");
+        assertEquals(expectedPlane.getCruisingAltitude(), actualPlane.getCruisingAltitude(),  "Added Plane does not match cruising altitude");
+        assertEquals(expectedPlane.getNumberOfEngines(), actualPlane.getNumberOfEngines(),  "Added Plane does not match number of engines");
+        assertEquals(expectedPlane.getPassengerCapacity(), actualPlane.getPassengerCapacity(),  "Added Plane does not match passenger capacity");
+        assertEquals(expectedPlane.getLandingGearConfiguration(), actualPlane.getLandingGearConfiguration(),  "Added Plane does not match landing gear configuration");
+    }
     /*
     @Test
     void testAddVehicleType() {
