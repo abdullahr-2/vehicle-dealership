@@ -78,6 +78,8 @@ class ProjectTest {
         assertEquals(expectedCar.getTransmissionType(), actualCar.getTransmissionType(),  "Added Car does not match transmission type");
     }
 
+    // ADD CREATE TEST FOR ALL VEHICLE SUBTYPES
+
     /*
     @Test
     void testAddVehicleType() {
