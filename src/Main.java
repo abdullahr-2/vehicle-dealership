@@ -29,9 +29,9 @@ public class Main {
         }
         else{
             file = new File(args[0]);
-        }
-        if(file.exists()){
-            Reader.readFile(file, vehicleManager);
+            if(file.exists()){
+                Reader.readFile(file, vehicleManager);
+            }
         }
         Menu.runMenu(vehicleManager);
         Reader.saveFile(file, vehicleManager);
