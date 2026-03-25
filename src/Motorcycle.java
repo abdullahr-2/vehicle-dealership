@@ -1,3 +1,4 @@
+import enums.Fairing;
 import enums.VehicleType;
 import enums.HandleBarStyle;
 
@@ -17,9 +18,9 @@ public class Motorcycle extends Vehicle {
     /**
      * Motorcycle's fairing type (full, half, batwing, etc.)
      */
-    private String fairingType = null;
+    private Fairing fairingType;
 
-    public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, HandleBarStyle handleBarStyle, int seatHeight, int wheelbase, String fairingType) {
+    public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, HandleBarStyle handleBarStyle, int seatHeight, int wheelbase, Fairing fairingType) {
         super(VehicleType.MOTORCYCLE, name, price, horsepower, mileage, manufacturingYear);
         this.handleBarStyle = handleBarStyle;
         this.seatHeight = seatHeight;
@@ -86,7 +87,7 @@ public class Motorcycle extends Vehicle {
      *
      * @return the motorcycle's fairing type
      */
-    public String getFairingType() {
+    public Fairing getFairingType() {
         return fairingType;
     }
 
@@ -95,7 +96,7 @@ public class Motorcycle extends Vehicle {
      *
      * @param fairingType The new fairing type of the motorcycle being edited
      */
-    public void setFairingType(String fairingType) {
+    public void setFairingType(Fairing fairingType) {
         this.fairingType = fairingType;
     }
 

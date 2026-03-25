@@ -26,6 +26,7 @@ public class Menu {
     private static final ArrayList<String> getBodyStyleOptions = new ArrayList<>();
     private static final ArrayList<String> getTransmissionTypeOptions = new ArrayList<>();
     private static final ArrayList<String> getHandleBarStyleOptions = new ArrayList<>();
+    private static final ArrayList<String> getFairingOptions = new ArrayList<>();
     private static final ArrayList<String> getBedSizeOptions = new ArrayList<>();
     private static final ArrayList<String> getAxleConfigurationOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
@@ -62,6 +63,11 @@ public class Menu {
         getHandleBarStyleOptions.add("Mini Apes");
         getHandleBarStyleOptions.add("Drag Bars");
         getHandleBarStyleOptions.add("Motocross Bars");
+
+        getFairingOptions.add("Full Fairing");
+        getFairingOptions.add("Half Fairing");
+        getFairingOptions.add("Quarter Fairing");
+        getFairingOptions.add("Belly Pan");
 
         getBedSizeOptions.add("Short bed (5.5-5.8ft)");
         getBedSizeOptions.add("Standard bed (6.5ft)");
@@ -516,6 +522,46 @@ public class Menu {
     }
 
     /**
+     * Opens a sub-menu which allows the user to choose a handle style.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the handle bar style size the user chooses
+     */
+    private static Fairing getFairingMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        Fairing fairing = null;
+
+        while (fairing == null) {
+            String menu = getMenuOptions(getFairingOptions, "What is the cargo bed size?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getFairingOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getFairingOptions.get(option));
+
+                switch (option) {
+                    case 0 -> fairing = Fairing.FULL;
+                    case 1 -> fairing = Fairing.HALF;
+                    case 2 -> fairing = Fairing.QUARTER;
+                    case 3 -> fairing = Fairing.BELLY;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return fairing;
+    }
+
+    /**
      * Opens a sub-menu which allows the user to choose a cargo bed size.
      * <p>
      * This is merely a copy of the runMenu() functions but with different text and switch cases.
@@ -737,7 +783,6 @@ public class Menu {
         System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
     }
 
-
     /**
      * Function to register all vehicle classes Specifically
      * @param name the given name
@@ -761,7 +806,7 @@ public class Menu {
         HandleBarStyle handleBarStyle = getHandleBarStyleMenu();
         int seatHeight = getUserInputInt("Seat Height",false);
         int wheelbase = getUserInputInt("Wheelbase", false);
-        String fairingType = getUserInputString("Fairing Type",false);
+        Fairing fairingType = getFairingMenu();
         return new Motorcycle(name, price, horsepower,mileage,manufacturingYear, handleBarStyle, seatHeight, wheelbase, fairingType);
     }
     // For Truck

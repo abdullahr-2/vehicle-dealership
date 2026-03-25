@@ -1,0 +1,36 @@
+package enums;
+
+public enum Fairing {
+    FULL("Full Fairing"),
+    HALF("Half Fairing"),
+    QUARTER("Quarter Fairing"),
+    BELLY("Belly Pan");
+
+    /**
+     * The display name of the Fairing used in string representations.
+     */
+    private final String stringName;
+
+    /**
+     * Constructs a Fairing with a specified display name.
+     *
+     * @param stringName the String representation of the Fairing
+     */
+    Fairing(String stringName) {
+        this.stringName = stringName;
+    }
+
+
+    /**
+     * Returns the display name of this Fairing.
+     * <p>
+     * Overrides the default toString() method to provide a more
+     * user-friendly representation instead of the enum constant name.
+     *
+     * @return the formatted name of the fairing
+     */
+    @Override
+    public String toString() {
+        return stringName;
+    }
+}
