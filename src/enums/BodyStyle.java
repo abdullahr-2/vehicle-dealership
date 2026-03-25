@@ -1,0 +1,37 @@
+package enums;
+
+public enum BodyStyle {
+    SEDAN("Sedan"),
+    HATCHBACK("Hatchback"),
+    SUV("SUV"),
+    VAN("Van"),
+    SPORT("Sport");
+
+    /**
+     * The display name of the BodyStyle used in string representations.
+     */
+    private final String stringName;
+
+    /**
+     * Constructs a BodyStyle with a specified display name.
+     *
+     * @param stringName the String representation of the BodyStyle
+     */
+    BodyStyle(String stringName) {
+        this.stringName = stringName;
+    }
+
+
+    /**
+     * Returns the display name of this BodyStyle.
+     * <p>
+     * Overrides the default toString() method to provide a more
+     * user-friendly representation instead of the enum constant name.
+     *
+     * @return the formatted name of the body style
+     */
+    @Override
+    public String toString() {
+        return stringName;
+    }
+}

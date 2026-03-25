@@ -1,9 +1,6 @@
 import java.util.*;
 
-import enums.AxleConfiguration;
-import enums.BedSize;
-import enums.TransmissionType;
-import enums.VehicleType;
+import enums.*;
 
 /**
  * CPSC 233 Project Menu file.
@@ -26,6 +23,7 @@ public class Menu {
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
+    private static final ArrayList<String> getBodyStyleOptions = new ArrayList<>();
     private static final ArrayList<String> getTransmissionTypeOptions = new ArrayList<>();
     private static final ArrayList<String> getBedSizeOptions = new ArrayList<>();
     private static final ArrayList<String> getAxleConfigurationOptions = new ArrayList<>();
@@ -49,6 +47,12 @@ public class Menu {
         addVehicleOptions.add("Add a new Motorcycle");
         addVehicleOptions.add("Add a new Truck");
         addVehicleOptions.add("Add a new Plane");
+
+        getBodyStyleOptions.add("Sedan");
+        getBodyStyleOptions.add("Hatchback");
+        getBodyStyleOptions.add("SUV");
+        getBodyStyleOptions.add("Van");
+        getBodyStyleOptions.add("Sport");
 
         getTransmissionTypeOptions.add("Manual transmission");
         getTransmissionTypeOptions.add("Automatic transmission");
@@ -387,6 +391,47 @@ public class Menu {
     }
 
     /**
+     * Opens a sub-menu which allows the user to choose a car body style.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the body style size the user chooses
+     */
+    private static BodyStyle getBodyStyleMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        BodyStyle bodyStyle = null;
+
+        while (bodyStyle == null) {
+            String menu = getMenuOptions(getBodyStyleOptions, "What is the cargo bed size?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getBodyStyleOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getBodyStyleOptions.get(option));
+
+                switch (option) {
+                    case 0 -> bodyStyle = BodyStyle.SEDAN;
+                    case 1 -> bodyStyle = BodyStyle.HATCHBACK;
+                    case 2 -> bodyStyle = BodyStyle.SUV;
+                    case 3 -> bodyStyle = BodyStyle.VAN;
+                    case 4 -> bodyStyle = BodyStyle.SPORT;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return bodyStyle;
+    }
+
+    /**
      * Opens a sub-menu which allows the user to choose a transmission type.
      * <p>
      * This is merely a copy of the runMenu() functions but with different text and switch cases.
@@ -658,7 +703,7 @@ public class Menu {
      */
     // For Car
     private static Car menuRegisterNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        String bodyStyle = getUserInputString("Body Style", false);
+        BodyStyle bodyStyle = getBodyStyleMenu();
         int numberOfDoors = getUserInputInt("Number of Doors", false);
         int seatingCapacity = getUserInputInt("Seating Capacity",false);
         int trunkCapacity = getUserInputInt("Trunk Capacity",false);
