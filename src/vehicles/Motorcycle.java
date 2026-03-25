@@ -159,4 +159,18 @@ public class Motorcycle extends Vehicle {
     public String toString() {
         return super.toString() +String.format(TO_STRING_FORMAT, this.getHandleBarStyle(), this.getSeatHeight(), this.getWheelbase(), this.getFairingType());
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if(!super.equals(o)){return false;}
+        if(!(o  instanceof Motorcycle m)) {
+            return false;
+        }
+        boolean handelBarStyleEquals = this.handleBarStyle == m.handleBarStyle;
+        boolean seatHeightEquals = this.seatHeight == m.seatHeight;
+        boolean wheelbaseEquals = this.wheelbase == m.wheelbase;
+        boolean fairingTypeEquals = this.fairingType == m.fairingType;
+
+        return handelBarStyleEquals && seatHeightEquals && wheelbaseEquals && fairingTypeEquals;
+    }
 }
