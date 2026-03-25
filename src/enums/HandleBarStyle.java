@@ -1,5 +1,18 @@
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 package enums;
 
+/**
+ * This is an enum outling all possible handle bar styles
+ */
 public enum HandleBarStyle {
     APES("Apes"),
     MINI_APES("Mini Apes"),

@@ -1,9 +1,28 @@
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 import enums.BodyStyle;
 import enums.TransmissionType;
 import enums.VehicleType;
 
 import java.util.Arrays;
 
+/**
+ * CPSC 233 Project Data file.
+ * <p>
+ * This class is extending Vehicle, specifically as the Vehicle type of Car.
+ * <p>
+ * In addition to the core attributes inherited from Vehicle,
+ * this class has new fields of: body style, number of doors,
+ * seating capacity, seating capacity, trunk capacity, and transmission type.
+ */
 public class Car extends Vehicle {
     // Initialize car's bodystyle (hatchback, etc..)
     private BodyStyle bodyStyle;
