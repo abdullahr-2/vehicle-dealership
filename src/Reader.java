@@ -13,7 +13,6 @@ public class Reader {
      */
     public static void readFile(File file, VehicleManager manager) {
         String separator =",";
-
         try (Scanner scanner = new Scanner(file)) {
             // While the file has not been completely scanned
             while(scanner.hasNextLine()) {
@@ -72,8 +71,9 @@ public class Reader {
                     manager.addVehicle(vehicle);
                 }
             }
+           System.out.println("File Loaded");
         } catch (IOException e) {
-            System.out.println("Could not read file");
+            System.out.println("Could not read file. File not Loaded!");
         }
     }
 
