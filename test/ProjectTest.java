@@ -154,19 +154,23 @@ class ProjectTest {
 
         assertEquals(expectedIDs, Vehicle.getIDsFromName("Honda Accord"), "There should be two cars registered even if they have the same name");
     }
+    */
 
     @Test
     void testEditVehicleSingleInfo() {
-        createExampleVehicle();
-        int vehicleID = new ArrayList<>(Vehicle.getAllVehicleIDs()).getFirst();
-
-        Vehicle.editVehicleName(vehicleID, "Honda Civic");
+        createExampleCar();
 
         String expectedName = "Honda Civic";
-        assertEquals(expectedName, Vehicle.getVehicleNameFromID(vehicleID), "Can't properly edit a vehicle name in the vehicleName's hashmap");
-        assertTrue(Vehicle.getIDsFromName("Honda Accord").isEmpty(), "There should be no vehicle registered under its old name");
+
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Vehicle actualCar = manager.getVehicle(firstVehicleID);
+
+        manager.editVehicleName(actualCar, "Honda Civic");
+
+        assertEquals(expectedName, actualCar.getName(), "Car's name was not properly edited");
     }
 
+    /*
     @Test
     void testEditVehicleMultipleInfo() {
         createExampleVehicle();
