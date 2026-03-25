@@ -34,12 +34,22 @@ public enum LandingGearConfig {
         return stringName;
     }
 
-//    public static LandingGearConfig valueOf(String name) {
-//        for (LandingGearConfig landingGearConfig : LandingGearConfig.values()) {
-//            if (landingGearConfig.stringName.equals(name)) {
-//                return landingGearConfig;
-//            }
-//        }
-//        return null;
-//    }
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding LandingGearConfig
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted LandingGearConfig
+     */
+    public static LandingGearConfig fromDataName(String dataName) {
+        return LandingGearConfig.valueOf(dataName);
+    }
 }

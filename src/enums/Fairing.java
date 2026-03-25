@@ -33,4 +33,23 @@ public enum Fairing {
     public String toString() {
         return stringName;
     }
+
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding Fairing
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted Fairing
+     */
+    public static Fairing fromDataName(String dataName) {
+        return Fairing.valueOf(dataName);
+    }
 }

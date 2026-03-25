@@ -33,4 +33,23 @@ public enum HandleBarStyle {
     public String toString() {
         return stringName;
     }
+
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding HandleBarStyle
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted HandleBarStyle
+     */
+    public static HandleBarStyle fromDataName(String dataName) {
+        return HandleBarStyle.valueOf(dataName);
+    }
 }
