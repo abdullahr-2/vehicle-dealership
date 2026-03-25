@@ -30,7 +30,7 @@ public class Reader {
 
                 Vehicle vehicle = null;
 
-                // vehicles.Vehicle info changes depending on subtype
+                // Vehicle info changes depending on subtype
                 switch (type) {
                     case CAR:
                         BodyStyle bodyStyle = BodyStyle.fromDataName(values[6].toUpperCase());

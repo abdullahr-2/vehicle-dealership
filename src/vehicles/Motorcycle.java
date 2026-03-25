@@ -7,19 +7,19 @@ import enums.HandleBarStyle;
 import java.util.Arrays;
 
 public class Motorcycle extends Vehicle {
-     // vehicles.Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
+     // Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
     private HandleBarStyle handleBarStyle;
 
-     // vehicles.Motorcycle's seat height (in inches)
+     // Motorcycle's seat height (in inches)
     private int seatHeight;
 
-     // vehicles.Motorcycle's wheelbase (distance between front and rear wheel in inches)
+     // Motorcycle's wheelbase (distance between front and rear wheel in inches)
     private int wheelbase;
 
-     // vehicles.Motorcycle's fairing type (full, half, batwing, etc.)
+     // Motorcycle's fairing type (full, half, batwing, etc.)
     private Fairing fairingType;
 
-    // Constant String format for vehicles.Motorcycle's toString method
+    // Constant String format for Motorcycle's toString method
     private static final String TO_STRING_FORMAT = "%-10s %-10d %-10d %-12s %n";
 
     public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, HandleBarStyle handleBarStyle, int seatHeight, int wheelbase, Fairing fairingType) {
@@ -103,7 +103,7 @@ public class Motorcycle extends Vehicle {
     }
 
     /**
-     * Returns all fields of the vehicles.Motorcycle as an array of Strings
+     * Returns all fields of the Motorcycle as an array of Strings
      * <p>
      * This method extends the base getAllFields method by including
      * the subclass specific fields in addition to the base fields
@@ -117,7 +117,7 @@ public class Motorcycle extends Vehicle {
      */
     @Override
     public String[] getAllFields(){
-        //Get array of inherited fields from vehicles.Vehicle and add 4 spots for the 4 more fields
+        //Get array of inherited fields from Vehicle and add 4 spots for the 4 more fields
         String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 4);
 
         allFields[6] = this.getHandleBarStyle().getDataName();
@@ -131,8 +131,8 @@ public class Motorcycle extends Vehicle {
     /**
      * Returns the motorcycle's info in a formatted style
      * <p>
-     * Overrides the toString method of the vehicles.Vehicle super class
-     * to add vehicles.Motorcycle specific info.
+     * Overrides the toString method of the Vehicle super class
+     * to add Motorcycle specific info.
      *
      * @return a formatted String containing this motorcycle's information
      */
