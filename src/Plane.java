@@ -1,6 +1,8 @@
 import enums.LandingGearConfig;
 import enums.VehicleType;
 
+import java.util.Arrays;
+
 public class Plane extends Vehicle {
      // Plane's wingspan in feet
     private int wingspan = 0;
@@ -118,6 +120,18 @@ public class Plane extends Vehicle {
     public void setLandingGearConfiguration(LandingGearConfig landingGearConfiguration) {
         this.landingGearConfiguration = landingGearConfiguration;
     }
+
+
+    @Override
+    public String[] getAllFields(){
+        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+4);
+        allFields[6]=String.valueOf(wingspan);
+        allFields[7]=String.valueOf(cruisingAltitude);
+        allFields[8]=String.valueOf(numberOfEngines);
+        allFields[9]=landingGearConfiguration.toString();
+        return allFields;
+    }
+
 
     /**
      * Returns the plane's info in a formatted style

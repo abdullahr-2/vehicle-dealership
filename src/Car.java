@@ -125,7 +125,7 @@ public class Car extends Vehicle {
     @Override
     public String[] getAllFields(){
         String [] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+5);
-        allFields[6]=bodyStyle;
+        allFields[6]=bodyStyle.toString();
         allFields[7]=String.valueOf(numberOfDoors);
         allFields[8]=String.valueOf(seatingCapacity);
         allFields[9]=String.valueOf(trunkCapacity);

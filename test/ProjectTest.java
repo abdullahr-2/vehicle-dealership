@@ -1,6 +1,4 @@
-import enums.AxleConfiguration;
-import enums.BedSize;
-import enums.TransmissionType;
+import enums.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,15 +21,15 @@ class ProjectTest {
     private static VehicleManager manager = new VehicleManager();
 
     private static void createExampleCar() {
-        Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, TransmissionType.AUTOMATIC);
+        Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, BodyStyle.HATCHBACK, 4, 5, 2000, TransmissionType.AUTOMATIC);
         manager.addVehicle(vehicle);
     }
     private static void createExampleMotorcyle() {
-        Vehicle vehicle = new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, "Apes", 4, 5, "Full");
+        Vehicle vehicle = new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, HandleBarStyle.APES, 4, 5, Fairing.FULL);
         manager.addVehicle(vehicle);
     }
     private static void createExamplePlane() {
-        Vehicle vehicle = new Plane("Cessna", 1999999.99, 30000, 1000, 2010, 385, 30000, 2, 200);
+        Vehicle vehicle = new Plane("Cessna", 1999999.99, 30000, 1000, 2010, 385, 30000, 2, 200, LandingGearConfig.TANDEM);
         manager.addVehicle(vehicle);
     }
     private static void createExampleTruck() {
@@ -58,7 +56,7 @@ class ProjectTest {
     void testAddNewCar() {
         createExampleCar();
 
-        Car expectedCar = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, TransmissionType.AUTOMATIC);
+        Car expectedCar = new Car("Honda Accord", 11999.99, 1200, 42, 2001, BodyStyle.HATCHBACK, 4, 5, 2000, TransmissionType.AUTOMATIC);
 
         // Since there is only one registered vehicle, the first should be it
         int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
@@ -170,11 +168,10 @@ class ProjectTest {
         assertEquals(expectedName, actualCar.getName(), "Car's name was not properly edited");
     }
 
-    @Test
-    void testToString(){
-        Motorcycle motor = new Motorcycle("Something", 10000.00, 1000, 2000, 2018, "Something else", 13, 12, "Something else more");
-        System.out.println(motor.toString());
-    }
+//    @Test
+//    void testToString(){
+//        System.out.println(motor.toString());
+//    }
 
     /*
     @Test

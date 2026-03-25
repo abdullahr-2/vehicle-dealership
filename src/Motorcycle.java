@@ -2,6 +2,8 @@ import enums.Fairing;
 import enums.VehicleType;
 import enums.HandleBarStyle;
 
+import java.util.Arrays;
+
 public class Motorcycle extends Vehicle {
      // Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
     private HandleBarStyle handleBarStyle;
@@ -96,6 +98,18 @@ public class Motorcycle extends Vehicle {
      */
     public void setFairingType(Fairing fairingType) {
         this.fairingType = fairingType;
+    }
+
+
+    @Override
+
+    public String[] getAllFields(){
+        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length+4);
+        allFields[6]=handleBarStyle.toString();
+        allFields[7]=String.valueOf(seatHeight);
+        allFields[8]=String.valueOf(wheelbase);
+        allFields[9]=fairingType.toString();
+        return allFields;
     }
 
     /**
