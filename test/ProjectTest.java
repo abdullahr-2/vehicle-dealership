@@ -7,7 +7,7 @@ import java.io.File;
 import java.util.*;
 
 /**
- * March 4, 2025
+ * March 25, 2025
  * <p>
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
  * <p>
@@ -100,7 +100,6 @@ class ProjectTest {
     @Test
     void testAddNewMotorcycle() { // Also tests Motorcycle getter's
         createExampleMotorcyle();
-        new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, HandleBarStyle.APES, 4, 5, Fairing.FULL);
 
         // Since there is only one registered vehicle, the first should be it
         int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
@@ -139,6 +138,98 @@ class ProjectTest {
         assertEquals(expectedPlane.getNumberOfEngines(), actualPlane.getNumberOfEngines(),  "Added Plane does not match number of engines");
         assertEquals(expectedPlane.getPassengerCapacity(), actualPlane.getPassengerCapacity(),  "Added Plane does not match passenger capacity");
         assertEquals(expectedPlane.getLandingGearConfiguration(), actualPlane.getLandingGearConfiguration(),  "Added Plane does not match landing gear configuration");
+    }
+
+    @Test
+    void testEditCar() { // Also tests Car setter's
+        createExampleCar();
+
+        Car expectedCar = new Car("Nissan GT", 12999.99, 2100, 9400, 2006, BodyStyle.SPORT, 2, 5, 1200, TransmissionType.MANUAL);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Car actualCar = (Car) manager.getVehicle(firstVehicleID);
+
+        // Edit special fields of the Car
+        actualCar.setBodyStyle(BodyStyle.SPORT);
+        actualCar.setNumberOfDoors(2);
+        actualCar.setSeatingCapacity(5);
+        actualCar.setTrunkCapacity(1200);
+        actualCar.setTransmissionType(TransmissionType.MANUAL);
+
+        assertEquals(expectedCar.getBodyStyle(), actualCar.getBodyStyle(),  "Edited Car does not match body style");
+        assertEquals(expectedCar.getNumberOfDoors(), actualCar.getNumberOfDoors(),  "Edited Car does not match number of doors");
+        assertEquals(expectedCar.getSeatingCapacity(), actualCar.getSeatingCapacity(),  "Edited Car does not match seating capacity");
+        assertEquals(expectedCar.getTrunkCapacity(), actualCar.getTrunkCapacity(),  "Edited Car does not match trunk capacity");
+        assertEquals(expectedCar.getTransmissionType(), actualCar.getTransmissionType(),  "Edited Car does not match transmission type");
+    }
+
+    @Test
+    void testEditTruck() { // Also tests Truck setter's
+        createExampleTruck();
+
+        Truck expectedTruck = new Truck("Ford 150", 42999.99, 230, 4285, 2027, BedSize.STANDARD, 4000, 2000, AxleConfiguration.FOURBYTWO);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Truck actualTruck = (Truck) manager.getVehicle(firstVehicleID);
+
+        // Edit special fields of truck
+        actualTruck.setCargoBedSize(BedSize.STANDARD);
+        actualTruck.setTowingCapacity(4000);
+        actualTruck.setPayloadCapacity(2000);
+        actualTruck.setAxleConfiguration(AxleConfiguration.FOURBYTWO);
+
+        assertEquals(expectedTruck.getCargoBedSize(), actualTruck.getCargoBedSize(),  "Added Truck does not match cargo bed size");
+        assertEquals(expectedTruck.getTowingCapacity(), actualTruck.getTowingCapacity(),  "Added Truck does not match towing capacity");
+        assertEquals(expectedTruck.getPayloadCapacity(), actualTruck.getPayloadCapacity(),  "Added Truck does not match payload capacity");
+        assertEquals(expectedTruck.getAxleConfiguration(), actualTruck.getAxleConfiguration(),  "Added Truck does not match axle configuration");
+    }
+
+    @Test
+    void testEditMotorcycle() { // Also tests Motorcycle setter's
+        createExampleMotorcyle();
+
+        Motorcycle expectedMotorcycle = new Motorcycle("Wild Style", 29999.99, 4000, 10000, 2089, HandleBarStyle.DRAG, 8, 7, Fairing.QUARTER);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Motorcycle actualMotorcycle = (Motorcycle) manager.getVehicle(firstVehicleID);
+
+        // Edit special fields of truck
+        actualMotorcycle.setHandleBarStyle(HandleBarStyle.DRAG);
+        actualMotorcycle.setSeatHeight(8);
+        actualMotorcycle.setWheelbase(7);
+        actualMotorcycle.setFairingType(Fairing.QUARTER);
+
+        assertEquals(expectedMotorcycle.getHandleBarStyle(), actualMotorcycle.getHandleBarStyle(),  "Edited Motorcycle does not match handle bar style");
+        assertEquals(expectedMotorcycle.getSeatHeight(), actualMotorcycle.getSeatHeight(),  "Edited Motorcycle does not match seat height");
+        assertEquals(expectedMotorcycle.getWheelbase(), actualMotorcycle.getWheelbase(),  "Edited Motorcycle does not match wheel base");
+        assertEquals(expectedMotorcycle.getFairingType(), actualMotorcycle.getFairingType(),  "Edited Motorcycle does not match fairing type");
+    }
+
+    @Test
+    void testEditPlane() { // Also tests Plane setter's
+        createExamplePlane();
+
+        Plane expectedPlane = new Plane("Boeing Equinox", 19999.99, 6000, 1000, 2010, 250, 35500, 2, 8, LandingGearConfig.TAILWHEEL);
+
+        // Since there is only one registered vehicle, the first should be it
+        int firstVehicleID = manager.getVehiclesList().getFirst().getVehicleID();
+        Plane actualPlane = (Plane) manager.getVehicle(firstVehicleID);
+
+        // Edit special fields of plane
+        actualPlane.setWingspan(250);
+        actualPlane.setCruisingAltitude(35500);
+        actualPlane.setNumberOfEngines(2);
+        actualPlane.setPassengerCapacity(8);
+        actualPlane.setLandingGearConfiguration(LandingGearConfig.TAILWHEEL);
+
+        assertEquals(expectedPlane.getWingspan(), actualPlane.getWingspan(),  "Edited Plane does not match wingspan");
+        assertEquals(expectedPlane.getCruisingAltitude(), actualPlane.getCruisingAltitude(),  "Edited Plane does not match cruising altitude");
+        assertEquals(expectedPlane.getNumberOfEngines(), actualPlane.getNumberOfEngines(),  "Edited Plane does not match number of engines");
+        assertEquals(expectedPlane.getPassengerCapacity(), actualPlane.getPassengerCapacity(),  "Edited Plane does not match passenger capacity");
+        assertEquals(expectedPlane.getLandingGearConfiguration(), actualPlane.getLandingGearConfiguration(),  "Edited Plane does not match landing gear configuration");
     }
     /*
     @Test
