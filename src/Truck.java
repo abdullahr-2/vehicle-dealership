@@ -6,10 +6,10 @@ public class Truck extends Vehicle {
     // Initialize truck's cargoBedSize (short, standard, or long)
     private BedSize cargoBedSize;
 
-    // Initialize truck's towing capacity
+    // Initialize truck's towing capacity in pounds
     private int towingCapacity = 0;
 
-    // Initialize truck's payload capacity
+    // Initialize truck's payload capacity in pounds
     private int payloadCapacity = 0;
 
     // Initialize truck's axle configuration

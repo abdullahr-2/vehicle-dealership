@@ -2,11 +2,11 @@ import enums.VehicleType;
 
 public class Plane extends Vehicle {
     /**
-     * Plane's wingspan
+     * Plane's wingspan in feet
      */
     private int wingspan = 0;
     /**
-     * Plane's cruisingAltitude
+     * Plane's cruisingAltitude in feet
      */
     private int cruisingAltitude = 0;
     /**
@@ -29,7 +29,6 @@ public class Plane extends Vehicle {
         this.numberOfEngines = numberOfEngines;
         this.passengerCapacity = passengerCapacity;
         this.landingGearConfiguration = getLandingGearConfiguration();
-
     }
 
     /**

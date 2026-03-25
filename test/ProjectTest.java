@@ -1,3 +1,5 @@
+import enums.AxleConfiguration;
+import enums.BedSize;
 import enums.TransmissionType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,18 +22,22 @@ class ProjectTest {
 
     private static VehicleManager manager = new VehicleManager();
 
-    private static void createExampleVehicle() {
+    private static void createExampleCar() {
         Vehicle vehicle = new Car("Honda Accord", 11999.99, 1200, 42, 2001, "Hatchback", 4, 5, 2000, TransmissionType.AUTOMATIC);
         manager.addVehicle(vehicle);
     }
-    private static void createSecondExampleVehicle() {
+    private static void createExampleMotorcyle() {
         Vehicle vehicle = new Motorcycle("Honda Gold Wing", 2999.99, 1500, 10000, 2005, "Apes", 4, 5, "Full");
         manager.addVehicle(vehicle);
     }
-    private static void createThirdExampleVehicle() {
-        Vehicle.addVehicle("Plane", "Cessna", 199999.99, 30000, 1000, 2010);
+    private static void createExamplePlane() {
+        Vehicle vehicle = new Plane("Cessna", 1999999.99, 30000, 1000, 2010, 385, 30000, 2, 200);
+        manager.addVehicle(vehicle);
     }
-    private static void createFourthExampleVehicle() { Vehicle.addVehicle("Car", "Jeep", 999.99, 5000, 2000, 1999); }
+    private static void createExampleTruck() {
+        Vehicle vehicle = new Truck("Optimal Primus", 50000.87, 285, 68, 2026, BedSize.LONG, 3500, 1725, AxleConfiguration.SIXBYFOUR);
+        manager.addVehicle(vehicle);
+    }
 
     // Reset data before each unit test
     @BeforeEach
