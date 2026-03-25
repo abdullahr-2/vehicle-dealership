@@ -9,13 +9,13 @@ public class Car extends Vehicle {
     private BodyStyle bodyStyle;
 
     // Initialize car's number of doors
-    private int numberOfDoors = 0;
+    private int numberOfDoors;
 
     // Initialize car's seating capacity
-    private int seatingCapacity = 0;
+    private int seatingCapacity;
 
     // Initialize car's trunk capacity (in liters)
-    private int trunkCapacity = 0;
+    private int trunkCapacity;
 
     // Initialize car's transmission type (Automatic, Manual, Sequential)
     private TransmissionType transmissionType;
