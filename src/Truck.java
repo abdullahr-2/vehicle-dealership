@@ -130,7 +130,8 @@ public class Truck extends Vehicle {
     /**
      * Returns the truck's info in a formatted style
      * <p>
-     * Overrides the abstract toString method of the Vehicle super class
+     * Overrides the oString method of the Vehicle super class
+     * to add Truck specific information.
      *
      * @return a formatted String containing this truck's information
      */

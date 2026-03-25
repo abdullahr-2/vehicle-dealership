@@ -127,13 +127,12 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     /**
      * Returns the vehicle's info in a formatted style
      * <p>
-     * Abstract so that each subclass can provide
-     * its own specific formatting and include any additional info
-     * relevant to that vehicle type
+     * Subclasses will override to add information specific to that subtype
      *
      * @return a formatted String containing this vehicle's information
      */
-    public  String toString() {
+    @Override
+    public String toString() {
         return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear());
     }
 }

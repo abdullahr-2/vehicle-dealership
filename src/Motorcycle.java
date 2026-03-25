@@ -128,7 +128,8 @@ public class Motorcycle extends Vehicle {
     /**
      * Returns the motorcycle's info in a formatted style
      * <p>
-     * Overrides the abstract toString method of the Vehicle super class
+     * Overrides the toString method of the Vehicle super class
+     * to add Motorcycle specific info.
      *
      * @return a formatted String containing this motorcycle's information
      */

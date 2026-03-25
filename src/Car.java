@@ -152,7 +152,8 @@ public class Car extends Vehicle {
     /**
      * Returns the car's info in a formatted style
      * <p>
-     * Overrides the abstract toString method of the Vehicle super class
+     * Overrides the toString method of the Vehicle super class
+     * to add Car specific information.
      *
      * @return a formatted String containing this car's information
      */
