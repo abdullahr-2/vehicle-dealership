@@ -15,15 +15,13 @@ import java.io.File;
  */
 
 public class Main {
-
+    private static final VehicleManager vehicleManager = VehicleManager.getInstance();
+    private static File saveFile;
     /**
      * Main program starts the menu loop
      *
      * @param args No program arguments yet
      */
-    private static final VehicleManager vehicleManager = VehicleManager.getInstance();
-    private static File saveFile;
-
     public static void main(String[] args) {
         if (args.length < 1) {
             System.out.println("Running without file...");
