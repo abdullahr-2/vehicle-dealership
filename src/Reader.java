@@ -77,22 +77,25 @@ public class Reader {
         }
     }
 
+    /**
+     * Saves all vehicles in the given VehicleManager to a CSV file.
+     * Each vehicle is written on a separate line, and fields are separated by commas.
+     *
+     * @param file The file to which the files will be saved
+     * @param manager The VehicleManager containing all registered vehicles
+     */
     public static void saveFile(File file, VehicleManager manager) {
         try (PrintWriter pw = new PrintWriter(file)) {
             String separator = ",";
 
-            for(Vehicle vehicle: manager.registeredVehicles){
-//                pw.write(vehicle.hashCode() + separator);
+            for(Vehicle vehicle: manager.getVehiclesList()){
+                // Get all fields as Strings
                 String[] allInfo = vehicle.getAllFields();
-                for(String info: allInfo){
-                    pw.write(info + separator);
-                }
-                pw.println(); // Moves to next line
+
+                pw.println(String.join(separator, allInfo));
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
-
 }

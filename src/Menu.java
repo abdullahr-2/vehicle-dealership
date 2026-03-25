@@ -22,6 +22,7 @@ import enums.*;
 
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
+    private static final VehicleManager manager = VehicleManager.getInstance();
 
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
@@ -140,8 +141,6 @@ public class Menu {
     private static final int INDEX_MILEAGE = 3;
     private static final int INDEX_HORSEPOWER = 4;
     private static final int INDEX_MANUFACTURING_YEAR = 5;
-
-    private final static VehicleManager manager = Main.vehicleManager;
 
     /**
      * This function is what runs the menuLoop() function and is called from Main.java

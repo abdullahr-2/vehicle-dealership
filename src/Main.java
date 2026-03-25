@@ -18,9 +18,10 @@ public class Main {
 
     /**
      * Main program starts the menu loop
+     *
      * @param args No program arguments yet
      */
-    public final static VehicleManager vehicleManager=new VehicleManager();
+    private static final VehicleManager vehicleManager = VehicleManager.getInstance();
     public static File file;
     public static void main(String[] args) {
         if(args.length != 1){
@@ -33,7 +34,7 @@ public class Main {
                 Reader.readFile(file, vehicleManager);
             }
         }
-        System.out.println("Current save file is "+Main.file);
+        System.out.println("Current save file is " + file);
         Menu.runMenu();
         Reader.saveFile(file, vehicleManager);
         System.out.println("Thanks for visiting the vehicle dealership!");
