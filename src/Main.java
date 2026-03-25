@@ -1,5 +1,5 @@
-/**
- * March 4, 2025
+/*
+ * March 25, 2025
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
  *
@@ -11,11 +11,11 @@
 import java.io.File;
 
 /**
+ * CPSC 233 Project Menu file.
+ * <p>
  * This file is the entry-point of the program
  */
-
 public class Main {
-
     /**
      * Main program starts the menu loop
      *

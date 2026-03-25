@@ -1,10 +1,27 @@
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 import enums.*;
 
 import java.io.*;
 import java.util.Scanner;
 
+/**
+ * CPSC 233 Project Data file.
+ * <p>
+ * Handles reading from and writing to files for Vehicle data.
+ * <p>
+ * Provides static methods to load vehicle data from a CSV file into VehicleManager,
+ * and to save current VehicleManager data to a CSV file.
+ */
 public class Reader {
-
     /**
      * Loads vehicle data from a CSV file into the VehicleManager.
      *
@@ -88,7 +105,7 @@ public class Reader {
         try (PrintWriter pw = new PrintWriter(file)) {
             String separator = ",";
 
-            for(Vehicle vehicle: manager.getVehiclesList()){
+            for(Vehicle vehicle : manager.getVehiclesList()){
                 // Get all fields as Strings
                 String[] allInfo = vehicle.getAllFields();
 

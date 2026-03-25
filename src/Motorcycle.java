@@ -1,9 +1,28 @@
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 import enums.Fairing;
 import enums.VehicleType;
 import enums.HandleBarStyle;
 
 import java.util.Arrays;
 
+/**
+ * CPSC 233 Project Data file.
+ * <p>
+ * This class is extending Vehicle, specifically as the Vehicle type of Motorcycle.
+ * <p>
+ * In addition to the core attributes inherited from Vehicle,
+ * this class has new fields of: handle bar style, seat height,
+ * wheelbase, and fairing type.
+ */
 public class Motorcycle extends Vehicle {
      // Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
     private HandleBarStyle handleBarStyle;
