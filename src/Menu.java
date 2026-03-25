@@ -1,5 +1,6 @@
 import java.util.*;
 
+import enums.AxleConfiguration;
 import enums.BedSize;
 import enums.TransmissionType;
 import enums.VehicleType;
@@ -27,13 +28,13 @@ public class Menu {
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
     private static final ArrayList<String> getTransmissionTypeOptions = new ArrayList<>();
     private static final ArrayList<String> getBedSizeOptions = new ArrayList<>();
+    private static final ArrayList<String> getAxleConfigurationOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
 
 
     // Initialize options into ArrayLists
     static {
-
         initialOptions.add("Exit");
         initialOptions.add("Add a new Vehicle");
         initialOptions.add("Edit Vehicle data");
@@ -52,6 +53,11 @@ public class Menu {
         getBedSizeOptions.add("Short bed (5.5-5.8ft)");
         getBedSizeOptions.add("Standard bed (6.5ft)");
         getBedSizeOptions.add("Long bed (8ft)");
+
+        getAxleConfigurationOptions.add("4x2");
+        getAxleConfigurationOptions.add("6x2");
+        getAxleConfigurationOptions.add("6x4");
+        getAxleConfigurationOptions.add("8x4");
 
         editVehicleDataOptions.add("Return to main menu");
         editVehicleDataOptions.add("Edit Vehicle name");
@@ -371,8 +377,11 @@ public class Menu {
     }
 
     /**
-     * This is a sub-menu for adding new vehicles
+     * Opens a sub-menu which allows the user to choose a transmission type
+     * <p>
      * This is merely a copy of the runMenu() functions but with different text and switch cases
+     *
+     * @return the transmission type the user chooses
      */
     private static TransmissionType getTransmissionTypeMenu() {
         int option = -1;
@@ -388,13 +397,13 @@ public class Menu {
             // Get user input
             option = getChoice();
 
-            if (option > 0 && option < getTransmissionTypeOptions.size()) {
+            if (option >= 0 && option < getTransmissionTypeOptions.size()) {
                 System.out.printf("Selected option %d. %s%n",
                         option, getTransmissionTypeOptions.get(option));
 
                 switch (option) {
-                    case 1 -> transmissionType = TransmissionType.MANUAL;
-                    case 2 -> transmissionType = TransmissionType.AUTOMATIC;
+                    case 0 -> transmissionType = TransmissionType.MANUAL;
+                    case 1 -> transmissionType = TransmissionType.AUTOMATIC;
                     default -> System.out.printf("Option %d not recognized!%n", option);
                 }
             } else {
@@ -405,6 +414,13 @@ public class Menu {
         return transmissionType;
     }
 
+    /**
+     * Opens a sub-menu which allows the user to choose a cargo bed size
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     *
+     * @return the cargo bed size the user chooses
+     */
     private static BedSize getBedSizeMenu() {
         int option = -1;
 
@@ -419,14 +435,14 @@ public class Menu {
             // Get user input
             option = getChoice();
 
-            if (option > 0 && option < getBedSizeOptions.size()) {
+            if (option >= 0 && option < getBedSizeOptions.size()) {
                 System.out.printf("Selected option %d. %s%n",
                         option, getBedSizeOptions.get(option));
 
                 switch (option) {
-                    case 1 -> bedSize = BedSize.SHORT;
-                    case 2 -> bedSize = BedSize.STANDARD;
-                    case 3 -> bedSize = BedSize.LONG;
+                    case 0 -> bedSize = BedSize.SHORT;
+                    case 1 -> bedSize = BedSize.STANDARD;
+                    case 2 -> bedSize = BedSize.LONG;
                     default -> System.out.printf("Option %d not recognized!%n", option);
                 }
             } else {
@@ -435,6 +451,46 @@ public class Menu {
         }
 
         return bedSize;
+    }
+
+    /**
+     * Opens a sub-menu which allows the user to choose an axle configuration
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     *
+     * @return the axle configuration size the user chooses
+     */
+    private static AxleConfiguration getAxleConfigurationMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        AxleConfiguration axleConfiguration = null;
+
+        while (axleConfiguration == null) {
+            String menu = getMenuOptions(getAxleConfigurationOptions, "What is the axle configuration?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getAxleConfigurationOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getAxleConfigurationOptions.get(option));
+
+                switch (option) {
+                    case 0 -> axleConfiguration = AxleConfiguration.FOURBYTWO;
+                    case 1 -> axleConfiguration = AxleConfiguration.SIXBYTWO;
+                    case 2 -> axleConfiguration = AxleConfiguration.SIXBYFOUR;
+                    case 3 -> axleConfiguration = AxleConfiguration.EIGHTBYFOUR;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return axleConfiguration;
     }
 
     /**
@@ -575,7 +631,7 @@ public class Menu {
         BedSize cargoBedSize = getBedSizeMenu();
         int towingCapacity=getUserInputInt("Towing Capacity",false);
         int payloadCapacity=getUserInputInt("Payload Capacity",false);
-        int[] axleConfiguration=getUserInputIntArray("Axle Configuration", false);
+        AxleConfiguration axleConfiguration = getAxleConfigurationMenu();
         return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
     }
 
