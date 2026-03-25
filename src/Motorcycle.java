@@ -1,10 +1,11 @@
 import enums.VehicleType;
+import enums.HandleBarStyle;
 
 public class Motorcycle extends Vehicle {
     /**
      * Motorcycle's handle bar style (Mini Apes, Apes, Drag Bars, etc.)
      */
-    private String handleBarStyle = null;
+    private HandleBarStyle handleBarStyle;
     /**
      * Motorcycle's seat height (in inches)
      */
@@ -18,7 +19,7 @@ public class Motorcycle extends Vehicle {
      */
     private String fairingType = null;
 
-    public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, String handleBarStyle, int seatHeight, int wheelbase, String fairingType) {
+    public Motorcycle(String name, Double price, int horsepower, int mileage, int manufacturingYear, HandleBarStyle handleBarStyle, int seatHeight, int wheelbase, String fairingType) {
         super(VehicleType.MOTORCYCLE, name, price, horsepower, mileage, manufacturingYear);
         this.handleBarStyle = handleBarStyle;
         this.seatHeight = seatHeight;
@@ -31,7 +32,7 @@ public class Motorcycle extends Vehicle {
      *
      * @return the motorcycle's handle bar style
      */
-    public String getHandleBarStyle() {
+    public HandleBarStyle getHandleBarStyle() {
         return handleBarStyle;
     }
 
@@ -40,7 +41,7 @@ public class Motorcycle extends Vehicle {
      *
      * @param handleBarStyle The new handle bar style of the motorcycle being edited
      */
-    public void setHandleBarStyle(String handleBarStyle) {
+    public void setHandleBarStyle(HandleBarStyle handleBarStyle) {
         this.handleBarStyle = handleBarStyle;
     }
 

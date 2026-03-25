@@ -25,6 +25,7 @@ public class Menu {
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
     private static final ArrayList<String> getBodyStyleOptions = new ArrayList<>();
     private static final ArrayList<String> getTransmissionTypeOptions = new ArrayList<>();
+    private static final ArrayList<String> getHandleBarStyleOptions = new ArrayList<>();
     private static final ArrayList<String> getBedSizeOptions = new ArrayList<>();
     private static final ArrayList<String> getAxleConfigurationOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
@@ -56,6 +57,11 @@ public class Menu {
 
         getTransmissionTypeOptions.add("Manual transmission");
         getTransmissionTypeOptions.add("Automatic transmission");
+
+        getHandleBarStyleOptions.add("Apes");
+        getHandleBarStyleOptions.add("Mini Apes");
+        getHandleBarStyleOptions.add("Drag Bars");
+        getHandleBarStyleOptions.add("Motocross Bars");
 
         getBedSizeOptions.add("Short bed (5.5-5.8ft)");
         getBedSizeOptions.add("Standard bed (6.5ft)");
@@ -470,6 +476,46 @@ public class Menu {
     }
 
     /**
+     * Opens a sub-menu which allows the user to choose a handle style.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the handle bar style size the user chooses
+     */
+    private static HandleBarStyle getHandleBarStyleMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        HandleBarStyle handleBarStyle = null;
+
+        while (handleBarStyle == null) {
+            String menu = getMenuOptions(getHandleBarStyleOptions, "What is the cargo bed size?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getHandleBarStyleOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getHandleBarStyleOptions.get(option));
+
+                switch (option) {
+                    case 0 -> handleBarStyle = HandleBarStyle.APES;
+                    case 1 -> handleBarStyle = HandleBarStyle.MINI_APES;
+                    case 2 -> handleBarStyle = HandleBarStyle.DRAG;
+                    case 3 -> handleBarStyle = HandleBarStyle.MOTOCROSS;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return handleBarStyle;
+    }
+
+    /**
      * Opens a sub-menu which allows the user to choose a cargo bed size.
      * <p>
      * This is merely a copy of the runMenu() functions but with different text and switch cases.
@@ -712,11 +758,11 @@ public class Menu {
     }
     // For Motorcycle
     private static Motorcycle menuRegisterNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        String handleBarStyle=getUserInputString("Handle Bar Style", false);
-        int seatHeight=getUserInputInt("Seat Height",false);
-        int wheelbase=getUserInputInt("Wheelbase", false);
-        String fairingType=getUserInputString("Fairing Type",false);
-        return new Motorcycle(name, price, horsepower,mileage,manufacturingYear,handleBarStyle,seatHeight,wheelbase,fairingType);
+        HandleBarStyle handleBarStyle = getHandleBarStyleMenu();
+        int seatHeight = getUserInputInt("Seat Height",false);
+        int wheelbase = getUserInputInt("Wheelbase", false);
+        String fairingType = getUserInputString("Fairing Type",false);
+        return new Motorcycle(name, price, horsepower,mileage,manufacturingYear, handleBarStyle, seatHeight, wheelbase, fairingType);
     }
     // For Truck
     private static Truck menuRegisterNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
