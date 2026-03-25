@@ -1,6 +1,8 @@
 import java.util.*;
 
-import enums.Transmission;
+import enums.AxleConfiguration;
+import enums.BedSize;
+import enums.TransmissionType;
 import enums.VehicleType;
 
 /**
@@ -24,13 +26,17 @@ public class Menu {
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
+    private static final ArrayList<String> getTransmissionTypeOptions = new ArrayList<>();
+    private static final ArrayList<String> getBedSizeOptions = new ArrayList<>();
+    private static final ArrayList<String> getAxleConfigurationOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
+
+    private static final ArrayList<String> saveLoadDataOptions = new ArrayList<>();
 
 
     // Initialize options into ArrayLists
     static {
-
         initialOptions.add("Exit");
         initialOptions.add("Add a new Vehicle");
         initialOptions.add("Edit Vehicle data");
@@ -42,6 +48,18 @@ public class Menu {
         addVehicleOptions.add("Add a new Motorcycle");
         addVehicleOptions.add("Add a new Truck");
         addVehicleOptions.add("Add a new Plane");
+
+        getTransmissionTypeOptions.add("Manual transmission");
+        getTransmissionTypeOptions.add("Automatic transmission");
+
+        getBedSizeOptions.add("Short bed (5.5-5.8ft)");
+        getBedSizeOptions.add("Standard bed (6.5ft)");
+        getBedSizeOptions.add("Long bed (8ft)");
+
+        getAxleConfigurationOptions.add("4x2");
+        getAxleConfigurationOptions.add("6x2");
+        getAxleConfigurationOptions.add("6x4");
+        getAxleConfigurationOptions.add("8x4");
 
         editVehicleDataOptions.add("Return to main menu");
         editVehicleDataOptions.add("Edit Vehicle name");
@@ -64,6 +82,10 @@ public class Menu {
         outputDataOptions.add("Get average mileage of all Vehicles");
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
+
+        editVehicleDataOptions.add("Return to main menu");
+        editVehicleDataOptions.add("Save current data to file");
+        editVehicleDataOptions.add("Load data from file");
     }
 
     // Constants for displaying output
@@ -92,7 +114,7 @@ public class Menu {
     private static final int INDEX_HORSEPOWER = 4;
     private static final int INDEX_MANUFACTURING_YEAR = 5;
 
-    private static VehicleManager manager = new VehicleManager();
+    private static final VehicleManager manager = new VehicleManager();
 
     /**
      * This function is what runs the menuLoop() function and is called from Main.java
@@ -269,7 +291,7 @@ public class Menu {
     }
 
     /**
-     * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Vehicle.java
+     * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Vehicle.java.
      *
      * @param id An inputted int representing a vehicle's registered ID
      * @param name An inputted String which is the vehicle's registered name
@@ -285,7 +307,8 @@ public class Menu {
     }
 
     /**
-     * This function runs the menu display
+     * This function runs the menu display.
+     * <p>
      * Note: This function's design is based off the one given in the example video by Dr. Hudson
      *       Source: https://d2l.ucalgary.ca/d2l/le/content/719643/viewContent/7310043/View
      *
@@ -314,6 +337,7 @@ public class Menu {
                 case 2 -> editVehicleDataMenu();
                 case 3 -> menuDeleteVehicle();
                 case 4 -> getVehicleInfoMenu();
+                case 5 -> saveLoadDataMenu();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -325,10 +349,9 @@ public class Menu {
     }
 
     /**
-     * This is a sub-menu for adding new vehicles
-     * This is merely a copy of the runMenu() functions but with different text and switch cases
+     * This is a sub-menu for adding new vehicles.
      * <p>
-     * When you choose a valid option that is not 0, it will run the registerNewVehicle(vehicleType) function where the vehicleType is a String corresponding the chosen option
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
      */
     private static void addNewVehicleMenu() {
         int option = -1;
@@ -348,10 +371,10 @@ public class Menu {
 
             switch (option) {
                 case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> registerNewVehicle(VehicleType.CAR);
-                case 2 -> registerNewVehicle(VehicleType.MOTORCYCLE); // Will change into actual types later
-                case 3 -> registerNewVehicle(VehicleType.TRUCK);
-                case 4 -> registerNewVehicle(VehicleType.PLANE);
+                case 1 -> menuRegisterNewVehicle(VehicleType.CAR);
+                case 2 -> menuRegisterNewVehicle(VehicleType.MOTORCYCLE);
+                case 3 -> menuRegisterNewVehicle(VehicleType.TRUCK);
+                case 4 -> menuRegisterNewVehicle(VehicleType.PLANE);
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -363,8 +386,126 @@ public class Menu {
     }
 
     /**
-     * This is a sub-menu for editing the data on already existing vehicles
-     * This is merely a copy of the menuLoop() functions but with different text and different switch cases
+     * Opens a sub-menu which allows the user to choose a transmission type.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the transmission type the user chooses
+     */
+    private static TransmissionType getTransmissionTypeMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        TransmissionType transmissionType = null;
+
+        while (transmissionType == null) {
+            String menu = getMenuOptions(getTransmissionTypeOptions, "What transmission type does it have?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getTransmissionTypeOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getTransmissionTypeOptions.get(option));
+
+                switch (option) {
+                    case 0 -> transmissionType = TransmissionType.MANUAL;
+                    case 1 -> transmissionType = TransmissionType.AUTOMATIC;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+        
+        return transmissionType;
+    }
+
+    /**
+     * Opens a sub-menu which allows the user to choose a cargo bed size.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the cargo bed size the user chooses
+     */
+    private static BedSize getBedSizeMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        BedSize bedSize = null;
+
+        while (bedSize == null) {
+            String menu = getMenuOptions(getBedSizeOptions, "What is the cargo bed size?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getBedSizeOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getBedSizeOptions.get(option));
+
+                switch (option) {
+                    case 0 -> bedSize = BedSize.SHORT;
+                    case 1 -> bedSize = BedSize.STANDARD;
+                    case 2 -> bedSize = BedSize.LONG;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return bedSize;
+    }
+
+    /**
+     * Opens a sub-menu which allows the user to choose an axle configuration.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the axle configuration size the user chooses
+     */
+    private static AxleConfiguration getAxleConfigurationMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        AxleConfiguration axleConfiguration = null;
+
+        while (axleConfiguration == null) {
+            String menu = getMenuOptions(getAxleConfigurationOptions, "What is the axle configuration?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getAxleConfigurationOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getAxleConfigurationOptions.get(option));
+
+                switch (option) {
+                    case 0 -> axleConfiguration = AxleConfiguration.FOURBYTWO;
+                    case 1 -> axleConfiguration = AxleConfiguration.SIXBYTWO;
+                    case 2 -> axleConfiguration = AxleConfiguration.SIXBYFOUR;
+                    case 3 -> axleConfiguration = AxleConfiguration.EIGHTBYFOUR;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return axleConfiguration;
+    }
+
+    /**
+     * This is a sub-menu for editing the data on already existing vehicles.
+     * <p>
+     * This is merely a copy of the menuLoop() functions but with different text and different switch cases.
      */
     private static void editVehicleDataMenu() {
         int option = -1;
@@ -400,8 +541,9 @@ public class Menu {
     }
 
     /**
-     * This is a sub-menu for getting info on registered vehicles
-     * This is merely a copy of the menuLoop() functions but with different text and different switch cases
+     * This is a sub-menu for getting info on registered vehicles.
+     * <p>
+     * This is merely a copy of the menuLoop() functions but with different text and different switch cases.
      */
     private static void getVehicleInfoMenu() {
         int option = -1;
@@ -445,11 +587,46 @@ public class Menu {
     }
 
     /**
+     * Menu that allows users to save data to a file, or load data from a file.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     */
+    private static void saveLoadDataMenu() {
+        int option = -1;
+
+        while (option != 0) {
+            String menu = getMenuOptions(saveLoadDataOptions, "Save/Load Data");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option > 0 && option < saveLoadDataOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, saveLoadDataOptions.get(option));
+            }
+
+            switch (option) {
+                case 0 -> System.out.println("Returning to Main Menu...");
+                case 1 -> System.out.println("Saving data");
+                case 2 -> System.out.println("Loading data");
+                default -> System.out.printf("Option %d not recognized!%n", option);
+            }
+
+            if (option != 0) {
+                System.out.println("Press Enter to continue...");
+                scanner.nextLine();
+            }
+        }
+    }
+
+    /**
      * Allows a user to register a new vehicle (add its info to Vehicle.java) from the menu
      *
      * @param vehicleType A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
-    private static void registerNewVehicle(VehicleType vehicleType) {
+    private static void menuRegisterNewVehicle(VehicleType vehicleType) {
         String name = getNameInput(false);
         double price = getPriceInput(false);
         int horsepower = getHorsepowerInput(false);
@@ -459,13 +636,13 @@ public class Menu {
         Vehicle vehicle = null;
 
         switch (vehicleType) {
-            case CAR-> vehicle = registerNewCar(name, horsepower, mileage, manufacturingYear, price);
-            case MOTORCYCLE-> vehicle = registerNewMotorcycle(name,horsepower,mileage,manufacturingYear,price);
-            case TRUCK-> vehicle = registerNewTruck(name,horsepower,mileage,manufacturingYear,price);
+            case CAR -> vehicle = menuRegisterNewCar(name, horsepower, mileage, manufacturingYear, price);
+            case MOTORCYCLE -> vehicle = menuRegisterNewMotorcycle(name, horsepower, mileage, manufacturingYear, price);
+            case TRUCK -> vehicle = menuRegisterNewTruck(name, horsepower, mileage, manufacturingYear, price);
         }
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
         if (vehicle != null) { manager.addVehicle(vehicle); }
-        System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType.name(), name);
+        System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
     }
 
 
@@ -479,16 +656,16 @@ public class Menu {
      * @return A new class
      */
     // For Car
-    private static Car registerNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        String bodyStyle=getUserInputString("Body Style", false);
-        int numberOfDoors=getUserInputInt("Number of Doors", false);
-        int seatingCapacity=getUserInputInt("Seating Capacity",false);
-        int trunkCapacity=getUserInputInt("Trunk Capacity",false);
-        Transmission transmissionType=Transmission.valueOf(getUserInputString("Transmission Type",false));
-        return new Car(name, price, horsepower,mileage,manufacturingYear,bodyStyle,numberOfDoors,seatingCapacity,trunkCapacity,transmissionType);
+    private static Car menuRegisterNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+        String bodyStyle = getUserInputString("Body Style", false);
+        int numberOfDoors = getUserInputInt("Number of Doors", false);
+        int seatingCapacity = getUserInputInt("Seating Capacity",false);
+        int trunkCapacity = getUserInputInt("Trunk Capacity",false);
+        TransmissionType transmissionType = getTransmissionTypeMenu();
+        return new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
     }
     // For Motorcycle
-    private static Motorcycle registerNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+    private static Motorcycle menuRegisterNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         String handleBarStyle=getUserInputString("Handle Bar Style", false);
         int seatHeight=getUserInputInt("Seat Height",false);
         int wheelbase=getUserInputInt("Wheelbase", false);
@@ -496,12 +673,12 @@ public class Menu {
         return new Motorcycle(name, price, horsepower,mileage,manufacturingYear,handleBarStyle,seatHeight,wheelbase,fairingType);
     }
     // For Truck
-    private static Truck registerNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        int[] cargoBedSize=getUserInputIntArray("Cargo Bed Size", false);
-        int towingCapacity=getUserInputInt("Towing Capacity",false);
-        int payloadCapacity=getUserInputInt("Payload Capacity",false);
-        int[] axleConfiguration=getUserInputIntArray("Axle Configuration", false);
-        return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize,towingCapacity,payloadCapacity,axleConfiguration);
+    private static Truck menuRegisterNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+        BedSize cargoBedSize = getBedSizeMenu();
+        int towingCapacity = getUserInputInt("Towing Capacity",false);
+        int payloadCapacity = getUserInputInt("Payload Capacity",false);
+        AxleConfiguration axleConfiguration = getAxleConfigurationMenu();
+        return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
     }
 
     /**

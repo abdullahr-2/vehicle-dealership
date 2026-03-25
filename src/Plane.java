@@ -2,11 +2,11 @@ import enums.VehicleType;
 
 public class Plane extends Vehicle {
     /**
-     * Plane's wingspan
+     * Plane's wingspan in feet
      */
     private int wingspan = 0;
     /**
-     * Plane's cruisingAltitude
+     * Plane's cruisingAltitude in feet
      */
     private int cruisingAltitude = 0;
     /**
@@ -22,14 +22,13 @@ public class Plane extends Vehicle {
      */
     private String landingGearConfiguration = null;
 
-    public Plane(VehicleType type, String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity) {
-        super(type, name, price, horsepower, mileage, manufacturingYear);
+    public Plane(String name, Double price, int horsepower, int mileage, int manufacturingYear, int wingspan, int cruisingAltitude, int numberOfEngines, int passengerCapacity) {
+        super(VehicleType.PLANE, name, price, horsepower, mileage, manufacturingYear);
         this.wingspan = wingspan;
         this.cruisingAltitude = cruisingAltitude;
         this.numberOfEngines = numberOfEngines;
         this.passengerCapacity = passengerCapacity;
         this.landingGearConfiguration = getLandingGearConfiguration();
-
     }
 
     /**
@@ -120,5 +119,10 @@ public class Plane extends Vehicle {
      */
     public void setLandingGearConfiguration(String landingGearConfiguration) {
         this.landingGearConfiguration = landingGearConfiguration;
+    }
+
+    @Override
+    public String toString() {
+        return "";
     }
 }
