@@ -24,15 +24,16 @@ public class Main {
     public static File file;
     public static void main(String[] args) {
         if(args.length != 1){
-            System.out.println("There is no Given File. Exit and retry If you would like to enter a file. Otherwise one will be created for you");
             file = new File("save.txt");
         }
         else{
             file = new File(args[0]);
             if(file.exists()){
+                System.out.println("Loading file");
                 Reader.readFile(file, vehicleManager);
             }
         }
+        System.out.println("Current save file is "+Main.file);
         Menu.runMenu();
         Reader.saveFile(file, vehicleManager);
         System.out.println("Thanks for visiting the vehicle dealership!");

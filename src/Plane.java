@@ -128,7 +128,8 @@ public class Plane extends Vehicle {
         allFields[6]=String.valueOf(wingspan);
         allFields[7]=String.valueOf(cruisingAltitude);
         allFields[8]=String.valueOf(numberOfEngines);
-        allFields[9]=landingGearConfiguration.toString();
+        allFields[9]=String.valueOf(passengerCapacity);
+        allFields[10]=landingGearConfiguration.toString();
         return allFields;
     }
 

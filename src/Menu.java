@@ -109,10 +109,10 @@ public class Menu {
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
 
-        editVehicleDataOptions.add("Return to main menu");
-        editVehicleDataOptions.add("Save current data");
-        editVehicleDataOptions.add("Load data from file");
-        editVehicleDataOptions.add("Change save file");
+        saveLoadDataOptions.add("Return to main menu");
+        saveLoadDataOptions.add("Save current data");
+        saveLoadDataOptions.add("Load data from file");
+        saveLoadDataOptions.add("Change save file");
     }
 
     // Constants for displaying output
@@ -796,19 +796,11 @@ public class Menu {
     }
 
     private static void changeSaveFile(){
-        System.out.println("Enter file name to change save file");
-        try{
-            File file= new File(scanner.nextLine());
-            System.out.println("Changing file");
-            if(file.exists()){
-                Main.file = file;
-            }
-            else{
-                System.out.println("File does not exist");
-            }
-        }catch(RuntimeException e){
-            System.out.println("Problem with File");
-        }
+        System.out.println("Enter file name to change save file. If file does not Exist it will be created.");
+        File file= new File(scanner.nextLine());
+        System.out.println("Changing file");
+        Main.file = file;
+        saveData();
     }
 
     /**

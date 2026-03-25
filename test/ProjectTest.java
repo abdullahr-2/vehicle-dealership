@@ -169,6 +169,11 @@ class ProjectTest {
     }
 
 //    @Test
+//    void testEditVehicleMultipleInfo() {
+//        LandingGearConfig.valueOf("TANDEM");
+//    }
+
+//    @Test
 //    void testToString(){
 //        System.out.println(motor.toString());
 //    }

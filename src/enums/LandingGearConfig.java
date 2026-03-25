@@ -33,4 +33,13 @@ public enum LandingGearConfig {
     public String toString() {
         return stringName;
     }
+
+//    public static LandingGearConfig valueOf(String name) {
+//        for (LandingGearConfig landingGearConfig : LandingGearConfig.values()) {
+//            if (landingGearConfig.stringName.equals(name)) {
+//                return landingGearConfig;
+//            }
+//        }
+//        return null;
+//    }
 }

@@ -44,7 +44,7 @@ public class Reader {
                         HandleBarStyle handleBarStyle = HandleBarStyle.valueOf(values[6]);
                         int seatHeight = Integer.parseInt(values[7]);
                         int wheelBase = Integer.parseInt(values[8]);
-                        Fairing fairingType = Fairing.valueOf(values[9]);
+                        Fairing fairingType = Fairing.valueOf(values[9].toUpperCase());
                         vehicle = new Motorcycle(name, price, horsepower, mileage, manufacturingYear, handleBarStyle, seatHeight, wheelBase, fairingType);
                         break;
 
@@ -53,15 +53,15 @@ public class Reader {
                         int cruisingAltitude = Integer.parseInt(values[7]);
                         int numberOfEngines = Integer.parseInt(values[8]);
                         int passengerCapacity = Integer.parseInt(values[9]);
-                        LandingGearConfig landingGearConfig = LandingGearConfig.valueOf(values[10]);
+                        LandingGearConfig landingGearConfig = LandingGearConfig.valueOf(values[10].toUpperCase());
                         vehicle = new Plane(name, price, horsepower, mileage, manufacturingYear, wingspan, cruisingAltitude, numberOfEngines, passengerCapacity, landingGearConfig);
                         break;
 
                     case "TRUCK":
-                        BedSize cargoBedSize = BedSize.valueOf(values[6]);
+                        BedSize cargoBedSize = BedSize.valueOf(values[6].toUpperCase());
                         int towingCapacity = Integer.parseInt(values[7]);
                         int payloadCapacity = Integer.parseInt(values[8]);
-                        AxleConfiguration axleConfiguration = AxleConfiguration.valueOf(values[9]);
+                        AxleConfiguration axleConfiguration = AxleConfiguration.valueOf(values[9].toUpperCase());
                         vehicle = new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
                         break;
 
