@@ -31,6 +31,8 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     private int mileage;
     private int manufacturingYear;
 
+    private static final String TO_STRING_FORMAT = "%-10d %-12s %-12s %-12.2f %-10d %-14d %-21d";
+
     public Vehicle(VehicleType type, String name, Double price, int horsepower, int mileage, int manufacturingYear) {
         this.vehicleID = ++counter; // Pre-increment the counter for vehicleID
         this.type = type;
@@ -131,6 +133,7 @@ public abstract class Vehicle implements Comparable<Vehicle> {
      *
      * @return a formatted String containing this vehicle's information
      */
-    public abstract String toString();
-
+    public  String toString() {
+        return String.format(TO_STRING_FORMAT, this.getVehicleID(), this.getType(), this.getName(), this.getPrice(), this.getMileage(), this.getHorsepower(), this.getManufacturingYear());
+    }
 }
