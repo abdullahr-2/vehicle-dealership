@@ -405,4 +405,39 @@ class ProjectTest {
         assertEquals(expectedTopIDs, manager.getIDTopOrBottomPrice(3, true), "Price top 3 not equivalent to expected");
         assertEquals(expectedBottomIDs, manager.getIDTopOrBottomPrice(3, false), "Price bottom 3 not equivalent to expected");
     }
+
+    // TESTING AVERAGE METHODS
+    @Test
+    void testGetAveragePrice() {
+        Car car = createExampleCar();
+        Plane plane = createExamplePlane();
+
+        double expectedAveragePrice = (car.getPrice() + plane.getPrice()) / manager.getVehicleCount();
+
+        assertEquals(expectedAveragePrice, manager.getAveragePrice(), "Average price not calculated correctly");
+    }
+
+    @Test
+    void testGetAverageMileage() {
+        Car car = createExampleCar();
+        Plane plane = createExamplePlane();
+
+        double expectedAverageMileage = ((double) (car.getMileage() + plane.getMileage())) / manager.getVehicleCount();
+
+        assertEquals(expectedAverageMileage, manager.getAverageMileage(), "Average mileage not calculated correctly");
+    }
+
+    @Test
+    void testGetAveragePrice_NoVehicles() {
+        double expectedAveragePrice = 0;
+
+        assertEquals(expectedAveragePrice, manager.getAveragePrice(), "Average price without vehicles should be 0");
+    }
+
+    @Test
+    void testGetAverageMileage_NoVehicles() {
+        double expectedAverageMileage = 0;
+
+        assertEquals(expectedAverageMileage, manager.getAverageMileage(), "Average mileage without vehicles should be 0");
+    }
 }
