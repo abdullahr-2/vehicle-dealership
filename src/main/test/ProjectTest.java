@@ -1,12 +1,23 @@
+package main.test;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import ca.ucalgary.cpsc233w26project.*;
-import ca.ucalgary.cpsc233w26project.enums.*;
-import ca.ucalgary.cpsc233w26project.vehicles.*;
+import main.java.dealership.enums.*;
+import main.java.dealership.util.*;
+import main.java.dealership.vehicles.*;
 import java.io.File;
 import java.util.*;
+
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
 
 /**
  * March 25, 2025
