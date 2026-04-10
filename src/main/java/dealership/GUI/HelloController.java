@@ -2,7 +2,6 @@ package dealership.GUI;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import dealership.*;
 import dealership.vehicles.*;
 import dealership.enums.*;
 
