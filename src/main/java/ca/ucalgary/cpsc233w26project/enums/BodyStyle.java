@@ -8,39 +8,40 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package enums;
+package ca.ucalgary.cpsc233w26project.enums;
 
 /**
- * This is an enum outling all possible handle bar styles
+ * This is an enum outlining all possible body styles
  */
-public enum HandleBarStyle {
-    APES("Apes"),
-    MINI_APES("Mini Apes"),
-    DRAG("Drag Bars"),
-    MOTOCROSS("Motocross Bars");
+public enum BodyStyle {
+    SEDAN("Sedan"),
+    HATCHBACK("Hatchback"),
+    SUV("SUV"),
+    VAN("Van"),
+    SPORT("Sport");
 
     /**
-     * The display name of the HandleBarStyle used in string representations.
+     * The display name of the BodyStyle used in string representations.
      */
     private final String stringName;
 
     /**
-     * Constructs a HandleBarStyle with a specified display name.
+     * Constructs a BodyStyle with a specified display name.
      *
-     * @param stringName the String representation of the HandleBarStyle
+     * @param stringName the String representation of the BodyStyle
      */
-    HandleBarStyle(String stringName) {
+    BodyStyle(String stringName) {
         this.stringName = stringName;
     }
 
 
     /**
-     * Returns the display name of this HandleBarStyle.
+     * Returns the display name of this BodyStyle.
      * <p>
      * Overrides the default toString() method to provide a more
      * user-friendly representation instead of the enum constant name.
      *
-     * @return the formatted name of the handle bar style
+     * @return the formatted name of the body style
      */
     @Override
     public String toString() {
@@ -57,12 +58,12 @@ public enum HandleBarStyle {
     }
 
     /**
-     * Converts saved String data into the corresponding HandleBarStyle
+     * Converts saved String data into the corresponding BodyStyle
      *
      * @param dataName the name being converted into an enum
-     * @return the converted HandleBarStyle
+     * @return the converted BodyStyle
      */
-    public static HandleBarStyle fromDataName(String dataName) {
-        return HandleBarStyle.valueOf(dataName);
+    public static BodyStyle fromDataName(String dataName) {
+        return BodyStyle.valueOf(dataName);
     }
 }

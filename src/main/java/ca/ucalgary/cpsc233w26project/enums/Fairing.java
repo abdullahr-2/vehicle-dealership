@@ -8,7 +8,7 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package enums;
+package ca.ucalgary.cpsc233w26project.enums;
 
 /**
  * This is an enum outlining all possible fairing types

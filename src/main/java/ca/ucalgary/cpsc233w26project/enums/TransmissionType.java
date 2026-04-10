@@ -8,15 +8,14 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package enums;
+package ca.ucalgary.cpsc233w26project.enums;
 
 /**
- * This is an enum outlining all possible cargo bed sizes
+ * This is an enum outlining all possible transmission types
  */
-public enum BedSize {
-    SHORT("Short"),
-    STANDARD("Standard"),
-    LONG("Long");
+public enum TransmissionType {
+    MANUAL("Manual"),
+    AUTOMATIC("Automatic");
 
     /**
      * The display name of the Transmission enum used in string representations.
@@ -24,22 +23,22 @@ public enum BedSize {
     private final String stringName;
 
     /**
-     * Constructs a BedSize with a specified display name.
+     * Constructs a TransmissionType with a specified display name.
      *
-     * @param stringName the String representation of the BedSize
+     * @param stringName the String representation of the TransmissionType
      */
-    BedSize(String stringName) {
+    TransmissionType(String stringName) {
         this.stringName = stringName;
     }
 
 
     /**
-     * Returns the display name of this BedSize enum.
+     * Returns the display name of this TransmissionType enum.
      * <p>
      * Overrides the default toString() method to provide a more
      * user-friendly representation instead of the enum constant name.
      *
-     * @return the formatted name of the bed size
+     * @return the formatted name of the transmission type
      */
     @Override
     public String toString() {
@@ -56,12 +55,12 @@ public enum BedSize {
     }
 
     /**
-     * Converts saved String data into the corresponding BedSize
+     * Converts saved String data into the corresponding TransmissionType
      *
      * @param dataName the name being converted into an enum
-     * @return the converted BedSize
+     * @return the converted TransmissionType
      */
-    public static BedSize fromDataName(String dataName) {
-        return BedSize.valueOf(dataName);
+    public static TransmissionType fromDataName(String dataName) {
+        return TransmissionType.valueOf(dataName);
     }
 }

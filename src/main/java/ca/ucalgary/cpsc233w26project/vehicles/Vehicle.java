@@ -1,4 +1,4 @@
-package vehicles;
+package ca.ucalgary.cpsc233w26project.vehicles;
 
 /*
  * March 25, 2025
@@ -10,7 +10,8 @@ package vehicles;
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-import enums.VehicleType;
+import ca.ucalgary.cpsc233w26project.*;
+import ca.ucalgary.cpsc233w26project.enums.*;
 
 /**
  * CPSC 233 Project Data file.

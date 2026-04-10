@@ -8,39 +8,38 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package enums;
+package ca.ucalgary.cpsc233w26project.enums;
 
 /**
- * This is an enum outlining all possible vehicle types
+ * This is an enum outlining all possible cargo bed sizes
  */
-public enum VehicleType {
-    CAR("Car"),
-    TRUCK("Truck"),
-    MOTORCYCLE("Motorcycle"),
-    PLANE("Plane");
+public enum BedSize {
+    SHORT("Short"),
+    STANDARD("Standard"),
+    LONG("Long");
 
     /**
-     * The display name of the VehicleType used in string representations.
+     * The display name of the Transmission enum used in string representations.
      */
     private final String stringName;
 
     /**
-     * Constructs a VehicleType with a specified display name.
+     * Constructs a BedSize with a specified display name.
      *
-     * @param stringName the String representation of the VehicleType
+     * @param stringName the String representation of the BedSize
      */
-    VehicleType(String stringName) {
+    BedSize(String stringName) {
         this.stringName = stringName;
     }
 
 
     /**
-     * Returns the display name of this VehicleType.
+     * Returns the display name of this BedSize enum.
      * <p>
      * Overrides the default toString() method to provide a more
      * user-friendly representation instead of the enum constant name.
      *
-     * @return the formatted name of the vehicle type
+     * @return the formatted name of the bed size
      */
     @Override
     public String toString() {
@@ -57,12 +56,12 @@ public enum VehicleType {
     }
 
     /**
-     * Converts saved String data into the corresponding VehicleType
+     * Converts saved String data into the corresponding BedSize
      *
      * @param dataName the name being converted into an enum
-     * @return the converted VehicleType
+     * @return the converted BedSize
      */
-    public static VehicleType fromDataName(String dataName) {
-        return VehicleType.valueOf(dataName);
+    public static BedSize fromDataName(String dataName) {
+        return BedSize.valueOf(dataName);
     }
 }

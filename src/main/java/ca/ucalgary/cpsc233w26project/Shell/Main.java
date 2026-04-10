@@ -1,4 +1,4 @@
-/**
+package ca.ucalgary.cpsc233w26project.Shell; /**
  * March 4, 2025
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
@@ -7,6 +7,9 @@
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
+
+import ca.ucalgary.cpsc233w26project.Reader;
+import ca.ucalgary.cpsc233w26project.VehicleManager;
 
 import java.io.File;
 
@@ -17,7 +20,7 @@ import java.io.File;
  */
 public class Main {
     /**
-     * Main program starts the menu loop
+     * ca.ucalgary.cpsc233w26project.Shell.Main program starts the menu loop
      *
      * @param args Files to load
      */

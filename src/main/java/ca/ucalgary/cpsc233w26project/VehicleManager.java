@@ -8,8 +8,10 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-import enums.VehicleType;
-import vehicles.Vehicle;
+package ca.ucalgary.cpsc233w26project;
+
+import ca.ucalgary.cpsc233w26project.enums.*;
+import ca.ucalgary.cpsc233w26project.vehicles.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
