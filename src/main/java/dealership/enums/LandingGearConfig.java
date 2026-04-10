@@ -8,7 +8,7 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package ca.ucalgary.cpsc233w26project.enums;
+package main.java.dealership.enums;
 
 /**
  * This is an enum outlining all possible landing gear configurations

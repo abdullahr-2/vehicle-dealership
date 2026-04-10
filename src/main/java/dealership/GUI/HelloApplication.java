@@ -1,4 +1,4 @@
-package ca.ucalgary.cpsc233w26project.GUI;
+package main.java.dealership.GUI;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

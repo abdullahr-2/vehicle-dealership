@@ -7,11 +7,12 @@
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-package ca.ucalgary.cpsc233w26project;
+package main.java.dealership.util;
 
 
 import ca.ucalgary.cpsc233w26project.enums.*;
 import ca.ucalgary.cpsc233w26project.vehicles.*;
+import main.java.dealership.vehicles.VehicleManager;
 
 import java.io.*;
 import java.util.Scanner;

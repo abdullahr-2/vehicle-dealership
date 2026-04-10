@@ -1,4 +1,4 @@
-package ca.ucalgary.cpsc233w26project.vehicles;
+package main.java.dealership.vehicles;
 
 /*
  * March 25, 2025

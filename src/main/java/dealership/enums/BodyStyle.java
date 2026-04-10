@@ -8,37 +8,40 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package ca.ucalgary.cpsc233w26project.enums;
+package main.java.dealership.enums;
 
 /**
- * This is an enum outlining all possible transmission types
+ * This is an enum outlining all possible body styles
  */
-public enum TransmissionType {
-    MANUAL("Manual"),
-    AUTOMATIC("Automatic");
+public enum BodyStyle {
+    SEDAN("Sedan"),
+    HATCHBACK("Hatchback"),
+    SUV("SUV"),
+    VAN("Van"),
+    SPORT("Sport");
 
     /**
-     * The display name of the Transmission enum used in string representations.
+     * The display name of the BodyStyle used in string representations.
      */
     private final String stringName;
 
     /**
-     * Constructs a TransmissionType with a specified display name.
+     * Constructs a BodyStyle with a specified display name.
      *
-     * @param stringName the String representation of the TransmissionType
+     * @param stringName the String representation of the BodyStyle
      */
-    TransmissionType(String stringName) {
+    BodyStyle(String stringName) {
         this.stringName = stringName;
     }
 
 
     /**
-     * Returns the display name of this TransmissionType enum.
+     * Returns the display name of this BodyStyle.
      * <p>
      * Overrides the default toString() method to provide a more
      * user-friendly representation instead of the enum constant name.
      *
-     * @return the formatted name of the transmission type
+     * @return the formatted name of the body style
      */
     @Override
     public String toString() {
@@ -55,12 +58,12 @@ public enum TransmissionType {
     }
 
     /**
-     * Converts saved String data into the corresponding TransmissionType
+     * Converts saved String data into the corresponding BodyStyle
      *
      * @param dataName the name being converted into an enum
-     * @return the converted TransmissionType
+     * @return the converted BodyStyle
      */
-    public static TransmissionType fromDataName(String dataName) {
-        return TransmissionType.valueOf(dataName);
+    public static BodyStyle fromDataName(String dataName) {
+        return BodyStyle.valueOf(dataName);
     }
 }

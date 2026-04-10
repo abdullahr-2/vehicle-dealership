@@ -1,4 +1,4 @@
-package ca.ucalgary.cpsc233w26project.Shell;/*
+package main.java.dealership.shell;/*
  * March 25, 2025
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08

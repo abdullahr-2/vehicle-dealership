@@ -8,39 +8,39 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package ca.ucalgary.cpsc233w26project.enums;
+package main.java.dealership.enums;
 
 /**
- * This is an enum outlining all possible fairing types
+ * This is an enum outlining all possible vehicle types
  */
-public enum Fairing {
-    FULL("Full Fairing"),
-    HALF("Half Fairing"),
-    QUARTER("Quarter Fairing"),
-    BELLY("Belly Pan");
+public enum VehicleType {
+    CAR("Car"),
+    TRUCK("Truck"),
+    MOTORCYCLE("Motorcycle"),
+    PLANE("Plane");
 
     /**
-     * The display name of the Fairing used in string representations.
+     * The display name of the VehicleType used in string representations.
      */
     private final String stringName;
 
     /**
-     * Constructs a Fairing with a specified display name.
+     * Constructs a VehicleType with a specified display name.
      *
-     * @param stringName the String representation of the Fairing
+     * @param stringName the String representation of the VehicleType
      */
-    Fairing(String stringName) {
+    VehicleType(String stringName) {
         this.stringName = stringName;
     }
 
 
     /**
-     * Returns the display name of this Fairing.
+     * Returns the display name of this VehicleType.
      * <p>
      * Overrides the default toString() method to provide a more
      * user-friendly representation instead of the enum constant name.
      *
-     * @return the formatted name of the fairing
+     * @return the formatted name of the vehicle type
      */
     @Override
     public String toString() {
@@ -57,12 +57,12 @@ public enum Fairing {
     }
 
     /**
-     * Converts saved String data into the corresponding Fairing
+     * Converts saved String data into the corresponding VehicleType
      *
      * @param dataName the name being converted into an enum
-     * @return the converted Fairing
+     * @return the converted VehicleType
      */
-    public static Fairing fromDataName(String dataName) {
-        return Fairing.valueOf(dataName);
+    public static VehicleType fromDataName(String dataName) {
+        return VehicleType.valueOf(dataName);
     }
 }

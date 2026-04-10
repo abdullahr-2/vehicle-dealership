@@ -62,7 +62,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                ca.ucalgary.cpsc233w26projectfx/ca.ucalgary.cpsc233w26project.GUI.HelloApplication
+                                ca.ucalgary.cpsc233w26projectfx/GUI.main.java.dealership.HelloApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
