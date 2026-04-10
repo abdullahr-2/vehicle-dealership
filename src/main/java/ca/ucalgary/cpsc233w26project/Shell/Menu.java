@@ -1,4 +1,4 @@
-/*
+package ca.ucalgary.cpsc233w26project.Shell;/*
  * March 25, 2025
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
@@ -11,9 +11,9 @@
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
-
-import enums.*;
-import vehicles.*;
+import ca.ucalgary.cpsc233w26project.*;
+import ca.ucalgary.cpsc233w26project.enums.*;
+import ca.ucalgary.cpsc233w26project.vehicles.*;
 
 /**
  * CPSC 233 Project Menu file.
@@ -144,11 +144,11 @@ public class Menu {
     private static final int INDEX_MANUFACTURING_YEAR = 5;
 
     /**
-     * This function is what runs the menuLoop() function and is called from Main.java
+     * This function is what runs the menuLoop() function and is called from ca.ucalgary.cpsc233w26project.Shell.Main.java
      */
     public static void runMenu() {
         menuLoop(initialOptions, "Welcome to the vehicle dealership! What would you like to do?");
-        //When loop is done, it will return to Main
+        //When loop is done, it will return to ca.ucalgary.cpsc233w26project.Shell.Main
     }
 
     /**
@@ -369,7 +369,7 @@ public class Menu {
             }
 
             switch (option) {
-                case 0 -> System.out.println("Returning to Main Menu...");
+                case 0 -> System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
                 case 1 -> menuRegisterNewVehicle(VehicleType.CAR);
                 case 2 -> menuRegisterNewVehicle(VehicleType.MOTORCYCLE);
                 case 3 -> menuRegisterNewVehicle(VehicleType.TRUCK);
@@ -682,7 +682,7 @@ public class Menu {
             }
 
             switch (option) {
-                case 0 -> System.out.println("Returning to Main Menu...");
+                case 0 -> System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
                 case 1 -> menuEditVehicleName();
                 case 2 -> menuEditVehiclePrice();
                 case 3 -> menuEditVehicleHorsepower();
@@ -720,7 +720,7 @@ public class Menu {
             }
 
             switch (option) {
-                case 0 -> System.out.println("Returning to Main Menu...");
+                case 0 -> System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
                 case 1 -> displayVehicleInfo();
                 case 2 -> displayAllVehicleInfo();
                 case 3 -> displayAllVehicleInfoSpecificType();
@@ -766,7 +766,7 @@ public class Menu {
             }
 
             switch (option) {
-                case 0 -> System.out.println("Returning to Main Menu...");
+                case 0 -> System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
                 case 1 -> saveData();
                 case 2 -> loadData();
                 case 3 -> changeSaveFile();
@@ -1029,7 +1029,7 @@ public class Menu {
         else {
             System.out.println("No vehicles have been deleted!");
         }
-        System.out.println("Returning to Main Menu...");
+        System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
     }
 
     /**
@@ -1130,7 +1130,7 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
+        System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
     }
 
     /**

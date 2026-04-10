@@ -8,37 +8,39 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package enums;
+package ca.ucalgary.cpsc233w26project.enums;
 
 /**
- * This is an enum outlining all possible transmission types
+ * This is an enum outlining all possible vehicle types
  */
-public enum TransmissionType {
-    MANUAL("Manual"),
-    AUTOMATIC("Automatic");
+public enum VehicleType {
+    CAR("Car"),
+    TRUCK("Truck"),
+    MOTORCYCLE("Motorcycle"),
+    PLANE("Plane");
 
     /**
-     * The display name of the Transmission enum used in string representations.
+     * The display name of the VehicleType used in string representations.
      */
     private final String stringName;
 
     /**
-     * Constructs a TransmissionType with a specified display name.
+     * Constructs a VehicleType with a specified display name.
      *
-     * @param stringName the String representation of the TransmissionType
+     * @param stringName the String representation of the VehicleType
      */
-    TransmissionType(String stringName) {
+    VehicleType(String stringName) {
         this.stringName = stringName;
     }
 
 
     /**
-     * Returns the display name of this TransmissionType enum.
+     * Returns the display name of this VehicleType.
      * <p>
      * Overrides the default toString() method to provide a more
      * user-friendly representation instead of the enum constant name.
      *
-     * @return the formatted name of the transmission type
+     * @return the formatted name of the vehicle type
      */
     @Override
     public String toString() {
@@ -55,12 +57,12 @@ public enum TransmissionType {
     }
 
     /**
-     * Converts saved String data into the corresponding TransmissionType
+     * Converts saved String data into the corresponding VehicleType
      *
      * @param dataName the name being converted into an enum
-     * @return the converted TransmissionType
+     * @return the converted VehicleType
      */
-    public static TransmissionType fromDataName(String dataName) {
-        return TransmissionType.valueOf(dataName);
+    public static VehicleType fromDataName(String dataName) {
+        return VehicleType.valueOf(dataName);
     }
 }

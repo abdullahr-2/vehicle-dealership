@@ -1,8 +1,10 @@
-import enums.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import vehicles.*;
+import ca.ucalgary.cpsc233w26project.*;
+import ca.ucalgary.cpsc233w26project.enums.*;
+import ca.ucalgary.cpsc233w26project.vehicles.*;
 import java.io.File;
 import java.util.*;
 

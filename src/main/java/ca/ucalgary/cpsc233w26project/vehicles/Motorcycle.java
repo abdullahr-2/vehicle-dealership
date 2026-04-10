@@ -1,4 +1,4 @@
-package vehicles;
+package ca.ucalgary.cpsc233w26project.vehicles;
 
 /*
  * March 25, 2025
@@ -9,10 +9,8 @@ package vehicles;
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-
-import enums.Fairing;
-import enums.VehicleType;
-import enums.HandleBarStyle;
+import ca.ucalgary.cpsc233w26project.*;
+import ca.ucalgary.cpsc233w26project.enums.*;
 
 import java.util.Arrays;
 
