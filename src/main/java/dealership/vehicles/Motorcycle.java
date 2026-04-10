@@ -1,5 +1,8 @@
 package main.java.dealership.vehicles;
 
+import main.java.dealership.enums.*;
+import java.util.Arrays;
+
 /*
  * March 25, 2025
  *
@@ -9,10 +12,6 @@ package main.java.dealership.vehicles;
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-import ca.ucalgary.cpsc233w26project.*;
-import ca.ucalgary.cpsc233w26project.enums.*;
-
-import java.util.Arrays;
 
 /**
  * CPSC 233 Project Data file.

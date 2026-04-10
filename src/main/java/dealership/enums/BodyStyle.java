@@ -1,3 +1,5 @@
+package main.java.dealership.enums;
+
 /*
  * March 25, 2025
  *
@@ -7,8 +9,6 @@
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-
-package main.java.dealership.enums;
 
 /**
  * This is an enum outlining all possible body styles

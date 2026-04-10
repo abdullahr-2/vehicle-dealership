@@ -1,4 +1,11 @@
-package main.java.dealership.shell; /**
+package main.java.dealership.shell;
+
+import main.java.dealership.util.*;
+import main.java.dealership.vehicles.VehicleManager;
+
+import java.io.File;
+
+/*
  * March 4, 2025
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
@@ -7,11 +14,6 @@ package main.java.dealership.shell; /**
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-
-import main.java.dealership.util.Reader;
-import main.java.dealership.vehicles.VehicleManager;
-
-import java.io.File;
 
 /**
  * CPSC 233 Project Menu file.

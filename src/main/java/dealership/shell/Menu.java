@@ -1,4 +1,13 @@
-package main.java.dealership.shell;/*
+package main.java.dealership.shell;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
+import main.java.dealership.enums.*;
+import main.java.dealership.vehicles.*;
+import main.java.dealership.util.*;
+
+/*
  * March 25, 2025
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
@@ -7,13 +16,6 @@ package main.java.dealership.shell;/*
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-
-import java.io.File;
-import java.io.IOException;
-import java.util.*;
-import ca.ucalgary.cpsc233w26project.*;
-import ca.ucalgary.cpsc233w26project.enums.*;
-import ca.ucalgary.cpsc233w26project.vehicles.*;
 
 /**
  * CPSC 233 Project Menu file.
