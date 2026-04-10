@@ -1,6 +1,6 @@
-package main.java.dealership.vehicles;
+package dealership.vehicles;
 
-import main.java.dealership.enums.*;
+import dealership.enums.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;

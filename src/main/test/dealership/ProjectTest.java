@@ -1,11 +1,11 @@
-package main.test;
+package dealership;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import main.java.dealership.enums.*;
-import main.java.dealership.util.*;
-import main.java.dealership.vehicles.*;
+import dealership.enums.*;
+import dealership.util.*;
+import dealership.vehicles.*;
 import java.io.File;
 import java.util.*;
 

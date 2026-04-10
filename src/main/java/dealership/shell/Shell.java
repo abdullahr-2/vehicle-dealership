@@ -1,6 +1,6 @@
-package main.java.dealership.shell;
+package dealership.shell;
 
-import main.java.dealership.util.*;
+import dealership.util.*;
 import main.java.dealership.vehicles.VehicleManager;
 
 import java.io.File;

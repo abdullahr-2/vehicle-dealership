@@ -1,4 +1,4 @@
-package main.java.dealership.enums;
+package dealership.enums;
 
 /*
  * March 25, 2025

@@ -1,10 +1,10 @@
-package main.java.dealership.GUI;
+package dealership.GUI;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import ca.ucalgary.cpsc233w26project.*;
-import ca.ucalgary.cpsc233w26project.vehicles.*;
-import ca.ucalgary.cpsc233w26project.enums.*;
+import dealership.*;
+import dealership.vehicles.*;
+import dealership.enums.*;
 
 public class HelloController {
     @FXML

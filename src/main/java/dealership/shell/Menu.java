@@ -1,11 +1,11 @@
-package main.java.dealership.shell;
+package dealership.shell;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
-import main.java.dealership.enums.*;
-import main.java.dealership.vehicles.*;
-import main.java.dealership.util.*;
+import dealership.*;
+import dealership.vehicles.*;
+import dealership.enums.*;
 
 /*
  * March 25, 2025

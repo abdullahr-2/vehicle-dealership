@@ -1,7 +1,7 @@
-package main.java.dealership.util;
+package dealership.util;
 
-import main.java.dealership.vehicles.*;
-import main.java.dealership.enums.*;
+import dealership.vehicles.*;
+import dealership.enums.*;
 import java.io.*;
 import java.util.Scanner;
 

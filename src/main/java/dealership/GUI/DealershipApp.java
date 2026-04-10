@@ -1,4 +1,4 @@
-package main.java.dealership.GUI;
+package dealership.GUI;
 
 import javafx.application.Application;
 
