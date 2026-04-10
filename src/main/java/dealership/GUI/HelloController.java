@@ -1,4 +1,4 @@
-package ca.ucalgary.cpsc233w26project.GUI;
+package main.java.dealership.GUI;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

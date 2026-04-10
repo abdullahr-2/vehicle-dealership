@@ -1,3 +1,5 @@
+package main.java.dealership.enums;
+
 /*
  * March 25, 2025
  *
@@ -8,38 +10,37 @@
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-package ca.ucalgary.cpsc233w26project.enums;
-
 /**
- * This is an enum outlining all possible cargo bed sizes
+ * This is an enum outlining all possible fairing types
  */
-public enum BedSize {
-    SHORT("Short"),
-    STANDARD("Standard"),
-    LONG("Long");
+public enum Fairing {
+    FULL("Full Fairing"),
+    HALF("Half Fairing"),
+    QUARTER("Quarter Fairing"),
+    BELLY("Belly Pan");
 
     /**
-     * The display name of the Transmission enum used in string representations.
+     * The display name of the Fairing used in string representations.
      */
     private final String stringName;
 
     /**
-     * Constructs a BedSize with a specified display name.
+     * Constructs a Fairing with a specified display name.
      *
-     * @param stringName the String representation of the BedSize
+     * @param stringName the String representation of the Fairing
      */
-    BedSize(String stringName) {
+    Fairing(String stringName) {
         this.stringName = stringName;
     }
 
 
     /**
-     * Returns the display name of this BedSize enum.
+     * Returns the display name of this Fairing.
      * <p>
      * Overrides the default toString() method to provide a more
      * user-friendly representation instead of the enum constant name.
      *
-     * @return the formatted name of the bed size
+     * @return the formatted name of the fairing
      */
     @Override
     public String toString() {
@@ -56,12 +57,12 @@ public enum BedSize {
     }
 
     /**
-     * Converts saved String data into the corresponding BedSize
+     * Converts saved String data into the corresponding Fairing
      *
      * @param dataName the name being converted into an enum
-     * @return the converted BedSize
+     * @return the converted Fairing
      */
-    public static BedSize fromDataName(String dataName) {
-        return BedSize.valueOf(dataName);
+    public static Fairing fromDataName(String dataName) {
+        return Fairing.valueOf(dataName);
     }
 }

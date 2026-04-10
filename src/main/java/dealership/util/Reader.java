@@ -1,3 +1,10 @@
+package main.java.dealership.util;
+
+import main.java.dealership.vehicles.*;
+import main.java.dealership.enums.*;
+import java.io.*;
+import java.util.Scanner;
+
 /*
  * March 25, 2025
  *
@@ -7,14 +14,6 @@
  *
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-package ca.ucalgary.cpsc233w26project;
-
-
-import ca.ucalgary.cpsc233w26project.enums.*;
-import ca.ucalgary.cpsc233w26project.vehicles.*;
-
-import java.io.*;
-import java.util.Scanner;
 
 /**
  * CPSC 233 Project Data file.

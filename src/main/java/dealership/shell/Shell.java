@@ -1,4 +1,11 @@
-package ca.ucalgary.cpsc233w26project.Shell; /**
+package main.java.dealership.shell;
+
+import main.java.dealership.util.*;
+import main.java.dealership.vehicles.VehicleManager;
+
+import java.io.File;
+
+/*
  * March 4, 2025
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
@@ -8,17 +15,12 @@ package ca.ucalgary.cpsc233w26project.Shell; /**
  * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
 
-import ca.ucalgary.cpsc233w26project.Reader;
-import ca.ucalgary.cpsc233w26project.VehicleManager;
-
-import java.io.File;
-
 /**
  * CPSC 233 Project Menu file.
  * <p>
  * This file is the entry-point of the program
  */
-public class Main {
+public class Shell {
     /**
      * ca.ucalgary.cpsc233w26project.Shell.Main program starts the menu loop
      *
