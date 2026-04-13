@@ -1,6 +1,7 @@
 package CPSC233W26Project.GUI;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
@@ -30,17 +31,29 @@ public class HelloController {
     private ChoiceBox<String> searchByDropDown;
 
     @FXML
-    private Font x3;
-
-    @FXML
-    private Color x4;
-
-
-    @FXML
     public void initialize() {
         searchByDropDown.getItems().addAll("ID", "Name");
         searchByDropDown.setOnAction(event -> {
 
         });
+    }
+
+    /**
+     * Opens the About pop-up window when called
+     */
+    @FXML
+    private void openAbout() {
+        // Information string to display
+        String aboutString = """
+                Authors: blah blah
+                Email: blah@ucalgary.ca
+                This is a GUI application of a Vehicle Dealership
+                """;
+
+        // Create a new Information Alert popup window
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, aboutString);
+        alert.setTitle("About");
+
+        alert.show();
     }
 }
