@@ -1,10 +1,8 @@
 package CPSC233W26Project.GUI;
 
+import CPSC233W26Project.vehicles.VehicleManager;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 public class DealershipAppController {
@@ -15,7 +13,6 @@ public class DealershipAppController {
     @FXML
     private Button editVehicle;
 
-    //Has HBox inside for each vehicle.
     @FXML
     private VBox infoTable;
 
@@ -26,14 +23,21 @@ public class DealershipAppController {
     private TextField searchBar;
 
     @FXML
-    private ChoiceBox<String> searchByDropDown;
+    private ComboBox<String> searchDropdown;
 
     @FXML
     public void initialize() {
-        searchByDropDown.getItems().addAll("ID", "Name");
-        searchByDropDown.setOnAction(event -> {
+        String[] searchOptions = { "All Vehicles", "Car", "Motorcycle", "Truck", "Plane", "Specific" };
+        searchDropdown.getItems().addAll(searchOptions);
 
-        });
+        // Set search bar invisible at the start
+        searchBar.setManaged(false);
+        searchBar.setVisible(false);
+    }
+
+    @FXML
+    public void handleAddVehicle() {
+
     }
 
     /**
