@@ -134,9 +134,12 @@ public class Motorcycle extends Vehicle {
      *         handle bar style, seat height, wheelbase, and fairing type
      */
     @Override
-    public String[] getAllFields(){
-        //Get array of inherited fields from Vehicle and add 4 spots for the 4 more fields
-        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 4);
+    public String[] exportFields(){
+        // Base fields inherited from the base Vehicle class
+        String[] baseFields = exportBaseFields();
+
+        // Create a copy of the base fields and add length required for additional fields
+        String[] allFields = Arrays.copyOf(baseFields,  baseFields.length + 4);
 
         allFields[6] = this.getHandleBarStyle().getDataName();
         allFields[7] = String.valueOf(this.getSeatHeight());

@@ -156,9 +156,12 @@ public class Plane extends Vehicle {
      *         passenger capacity, and landing gear configuration
      */
     @Override
-    public String[] getAllFields(){
-        //Get array of inherited fields from Vehicle and add 5 spots for the 5 more fields
-        String[] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
+    public String[] exportFields(){
+        // Base fields inherited from the base Vehicle class
+        String[] baseFields = exportBaseFields();
+
+        // Create a copy of the base fields and add length required for additional fields
+        String[] allFields = Arrays.copyOf(baseFields,  baseFields.length + 5);
 
         allFields[6] = String.valueOf(this.getWingspan());
         allFields[7] = String.valueOf(this.getCruisingAltitude());
