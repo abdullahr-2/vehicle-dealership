@@ -60,7 +60,7 @@
         <Menu mnemonicParsing="false" text="File">
           <items>
             <MenuItem mnemonicParsing="false" text="New" />
-            <MenuItem mnemonicParsing="false" text="Open…" />
+            <MenuItem mnemonicParsing="false" onAction="#openFileAction" text="Open…" />
             <Menu mnemonicParsing="false" text="Open Recent" />
             <SeparatorMenuItem mnemonicParsing="false" />
             <MenuItem mnemonicParsing="false" text="Close" />
@@ -128,7 +128,7 @@
                                       <content>
                                         <AnchorPane fx:id="gird" minHeight="0.0" minWidth="0.0" prefHeight="492.0" prefWidth="335.0">
                                              <children>
-                                                <GridPane layoutX="-1.0" layoutY="3.0" prefHeight="58.0" prefWidth="323.0">
+                                                <GridPane fx:id="grid" layoutX="-1.0" layoutY="3.0" prefHeight="58.0" prefWidth="323.0">
                                                   <columnConstraints>
                                                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />

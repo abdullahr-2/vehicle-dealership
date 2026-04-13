@@ -6,6 +6,7 @@ import dealership.vehicles.VehicleManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -57,13 +58,19 @@ public class HelloController {
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
+    //Definitely Not finished. Will have individual labels still. This is just to work as a basis. Can be edited.
     @FXML
     private void createTable() {
         ArrayList<Vehicle> list = manager.getVehiclesList();
+        StringBuilder sb = new StringBuilder();
         grid.getChildren().clear();
-        for(ArrayList<Vehicle> something:list){
 
+        for(Vehicle vehicle:list){
+            sb.append(vehicle.toString());
+            sb.append("\n");
         }
+        Label label = new Label(sb.toString());
+        grid.add(label, 0, 0);
     }
 
     @FXML
@@ -73,5 +80,6 @@ public class HelloController {
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
         File file = fileChooser.showOpenDialog(null);
         Reader.readFile(file,manager);
+        createTable();
     }
 }
