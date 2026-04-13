@@ -1,5 +1,7 @@
 package dealership.GUI;
 
+import dealership.util.Reader;
+import dealership.vehicles.Vehicle;
 import dealership.vehicles.VehicleManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -9,6 +11,10 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.stage.FileChooser;
+
+import java.io.File;
+import java.util.ArrayList;
 
 public class HelloController {
 
@@ -53,8 +59,19 @@ public class HelloController {
 
     @FXML
     private void createTable() {
-        manager.getVehiclesList();
+        ArrayList<Vehicle> list = manager.getVehiclesList();
         grid.getChildren().clear();
+        for(ArrayList<Vehicle> something:list){
 
+        }
+    }
+
+    @FXML
+    private void openFileAction(){
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Open File");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
+        File file = fileChooser.showOpenDialog(null);
+        Reader.readFile(file,manager);
     }
 }
