@@ -79,51 +79,31 @@
     </MenuBar>
       <AnchorPane prefHeight="552.0" prefWidth="1920.0">
           <children>
-              <SplitPane dividerPositions="0.18, 0.78"
-                         prefHeight="544.0"
-                         prefWidth="1283.0">
+              <SplitPane dividerPositions="0.18, 0.78" prefHeight="544.0" prefWidth="1283.0">
 
                   <items>
-
-                      <AnchorPane minHeight="0.0"
-                                  minWidth="0.0"
-                                  prefHeight="542.0"
-                                  prefWidth="90.0"
-                                  SplitPane.resizableWithParent="false">
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="542.0" prefWidth="90.0" SplitPane.resizableWithParent="false">
                           <children>
-                              <Label layoutX="20.0" layoutY="40.0" text="Input Options" />
-                              <Button fx:id="addVehicleButton" layoutX="20.0" layoutY="99.0" text="Add Vehicle" />
-                              <Button fx:id="editVehicle" layoutX="20.0" layoutY="160.0" text="Edit Vehicle" />
-                              <Button fx:id="removeVehicle" layoutX="20.0" layoutY="208.0" text="Remove Vehicle" />
+                              <Label layoutX="20.0" layoutY="40.0" text="Input Options" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0" />
+                              <Button fx:id="addVehicleButton" layoutX="20.0" layoutY="99.0" text="Add Vehicle" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
+                              <Button fx:id="editVehicle" layoutX="20.0" layoutY="160.0" text="Edit Vehicle" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="120.0" />
+                              <Button fx:id="removeVehicle" layoutX="20.0" layoutY="208.0" text="Remove Vehicle" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="180.0" />
                           </children>
                       </AnchorPane>
 
-                      <ScrollPane prefHeight="200.0"
-                                  prefWidth="788.0">
+                      <ScrollPane prefHeight="200.0" prefWidth="788.0">
                           <content>
-                              <AnchorPane minHeight="0.0"
-                                          minWidth="0.0"
-                                          prefHeight="544.0"
-                                          prefWidth="418.0">
+                              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="544.0" prefWidth="418.0">
                                   <children>
                                       <Label layoutX="20.0" layoutY="10.0" text="Vehicles" />
                                       <TextField fx:id="searchBar" layoutX="20.0" layoutY="55.0" text="Search" />
                                       <ChoiceBox fx:id="searchByDropDown" layoutX="180.0" layoutY="55.0" />
 
-                                      <VBox fx:id="infoTable"
-                                            layoutX="10.0"
-                                            layoutY="96.0"
-                                            prefWidth="385.0">
+                                      <VBox fx:id="infoTable" layoutX="10.0" layoutY="96.0" prefHeight="424.0" prefWidth="727.0" spacing="5.0">
                                           <children>
-                                              <HBox>
-                                                  <children>
-                                                      <Label text="ID" style="-fx-border-color: black;" />
-                                                      <Label text="Type" style="-fx-border-color: black;" />
-                                                      <Label text="Name" style="-fx-border-color: black;" />
-                                                      <Label text="Price" style="-fx-border-color: black;" />
-                                                      <Label text="Mileage" style="-fx-border-color: black;" />
-                                                  </children>
-                                              </HBox>
+
+                                              <!--Header-->
+                                              <fx:include source="VehicleRow.fxml"/>
                                           </children>
                                       </VBox>
                                   </children>
@@ -131,15 +111,9 @@
                           </content>
                       </ScrollPane>
 
-                      <ScrollPane prefHeight="200.0"
-                                  prefWidth="200.0"
-                                  fitToWidth="true"
-                                  hbarPolicy="NEVER">
+                      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0">
                           <content>
-                              <AnchorPane minHeight="0.0"
-                                          minWidth="0.0"
-                                          prefHeight="685.0"
-                                          prefWidth="430.0">
+                              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="685.0" prefWidth="430.0">
                                   <children>
                                       <Label layoutX="54.0" layoutY="52.0" text="Output Options" />
                                   </children>
