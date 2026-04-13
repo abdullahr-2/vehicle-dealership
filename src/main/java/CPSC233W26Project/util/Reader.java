@@ -18,12 +18,12 @@ import java.util.Scanner;
 /**
  * CPSC 233 Project Data file.
  * <p>
- * Handles reading from and writing to files for Vehicle data.
+ * Handles reading from files for Vehicle data.
  * <p>
- * Provides static methods to load vehicle data from a CSV file into VehicleManager,
- * and to save current VehicleManager data to a CSV file.
+ * Provides static methods to load vehicle data from a CSV file into VehicleManager.
  */
 public class Reader {
+
     /**
      * Loads vehicle data from a CSV file into the VehicleManager.
      *
@@ -93,29 +93,6 @@ public class Reader {
            System.out.println("File Loaded");
         } catch (IOException e) {
             System.out.println("Could not read file. File not Loaded!");
-        }
-    }
-
-    /**
-     * Saves all vehicles in the given VehicleManager to a CSV file.
-     * Each vehicle is written on a separate line, and fields are separated by commas.
-     *
-     * @param file The file to which the files will be saved
-     * @param manager The VehicleManager containing all registered vehicles
-     */
-    public static void saveFile(File file, VehicleManager manager) {
-        try (PrintWriter pw = new PrintWriter(file)) {
-            String separator = ",";
-
-            for(Vehicle vehicle : manager.getVehiclesList()){
-                // Get all fields as Strings
-                String[] allInfo = vehicle.getAllFields();
-
-                // Join fields with separated and write the line
-                pw.println(String.join(separator, allInfo));
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
     }
 }

@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.*;
 
 import CPSC233W26Project.enums.*;
-import CPSC233W26Project.util.Reader;
+import CPSC233W26Project.util.*;
 import CPSC233W26Project.vehicles.*;
 
 /*
@@ -823,7 +823,7 @@ public class Menu {
                 }
 
                 // Save the data
-                Reader.saveFile(saveFile, manager);
+                Writer.saveFile(saveFile, manager);
                 System.out.printf("Current data saved to %s. %n", saveFile.getAbsolutePath());
                 success = true;
             } catch (IOException e) {
