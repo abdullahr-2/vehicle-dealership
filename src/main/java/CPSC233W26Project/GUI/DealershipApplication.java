@@ -7,12 +7,12 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class DealershipApplication extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
         getParameters().getRaw();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(DealershipApplication.class.getResource("DealershipApp.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 870, 580);
         primaryStage.setTitle("Hello!");
         primaryStage.setScene(scene);

@@ -65,7 +65,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                CPSC233W26Project/CPSC233W26Project.GUI.HelloApplication
+                                CPSC233W26Project/CPSC233W26Project.GUI.DealershipApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
