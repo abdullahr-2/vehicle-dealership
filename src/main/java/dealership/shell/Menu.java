@@ -1,34 +1,43 @@
-import java.util.*;
+package dealership.shell;
 
-import enums.AxleConfiguration;
-import enums.BedSize;
-import enums.TransmissionType;
-import enums.VehicleType;
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
+import dealership.util.*;
+import dealership.vehicles.*;
+import dealership.enums.*;
+
+
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
 
 /**
  * CPSC 233 Project Menu file.
  * <p>
  * This file displays the menu to the terminal, allows user input to store data and retrieve data.
  * This data is stored and retrieved from Vehicle.java, Menu.java simply does the display.
- * <p>
- * March 4, 2025
- * <p>
- * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
- * <p>
- * Kian Natividad kian.natividad@ucalgary.ca TUT 03
- * <p>
- * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
  */
-
 public class Menu {
     private static final Scanner scanner = new Scanner(System.in);
+    private static final VehicleManager manager = VehicleManager.getInstance();
 
     // ArrayList containing all menu options available to user
     private static final ArrayList<String> initialOptions = new ArrayList<>();
     private static final ArrayList<String> addVehicleOptions = new ArrayList<>();
+    private static final ArrayList<String> getBodyStyleOptions = new ArrayList<>();
     private static final ArrayList<String> getTransmissionTypeOptions = new ArrayList<>();
+    private static final ArrayList<String> getHandleBarStyleOptions = new ArrayList<>();
+    private static final ArrayList<String> getFairingOptions = new ArrayList<>();
     private static final ArrayList<String> getBedSizeOptions = new ArrayList<>();
     private static final ArrayList<String> getAxleConfigurationOptions = new ArrayList<>();
+    private static final ArrayList<String> getLandingGearConfigurationOptions = new ArrayList<>();
     private static final ArrayList<String> editVehicleDataOptions = new ArrayList<>();
     private static final ArrayList<String> outputDataOptions = new ArrayList<>();
 
@@ -42,6 +51,7 @@ public class Menu {
         initialOptions.add("Edit Vehicle data");
         initialOptions.add("Delete a Vehicle");
         initialOptions.add("Output vehicle information from currently registered vehicles");
+        initialOptions.add("Save/Load data");
 
         addVehicleOptions.add("Return to main menu");
         addVehicleOptions.add("Add a new Car");
@@ -49,8 +59,24 @@ public class Menu {
         addVehicleOptions.add("Add a new Truck");
         addVehicleOptions.add("Add a new Plane");
 
+        getBodyStyleOptions.add("Sedan");
+        getBodyStyleOptions.add("Hatchback");
+        getBodyStyleOptions.add("SUV");
+        getBodyStyleOptions.add("Van");
+        getBodyStyleOptions.add("Sport");
+
         getTransmissionTypeOptions.add("Manual transmission");
         getTransmissionTypeOptions.add("Automatic transmission");
+
+        getHandleBarStyleOptions.add("Apes");
+        getHandleBarStyleOptions.add("Mini Apes");
+        getHandleBarStyleOptions.add("Drag Bars");
+        getHandleBarStyleOptions.add("Motocross Bars");
+
+        getFairingOptions.add("Full Fairing");
+        getFairingOptions.add("Half Fairing");
+        getFairingOptions.add("Quarter Fairing");
+        getFairingOptions.add("Belly Pan");
 
         getBedSizeOptions.add("Short bed (5.5-5.8ft)");
         getBedSizeOptions.add("Standard bed (6.5ft)");
@@ -60,6 +86,11 @@ public class Menu {
         getAxleConfigurationOptions.add("6x2");
         getAxleConfigurationOptions.add("6x4");
         getAxleConfigurationOptions.add("8x4");
+
+        getLandingGearConfigurationOptions.add("Tricycle");
+        getLandingGearConfigurationOptions.add("Tailwheel");
+        getLandingGearConfigurationOptions.add("Tandem");
+        getLandingGearConfigurationOptions.add("Bicycle");
 
         editVehicleDataOptions.add("Return to main menu");
         editVehicleDataOptions.add("Edit Vehicle name");
@@ -83,14 +114,15 @@ public class Menu {
         outputDataOptions.add("Get average price of all Vehicles");
         outputDataOptions.add("Compare statistics of two Vehicles");
 
-        editVehicleDataOptions.add("Return to main menu");
-        editVehicleDataOptions.add("Save current data to file");
-        editVehicleDataOptions.add("Load data from file");
+        saveLoadDataOptions.add("Return to main menu");
+        saveLoadDataOptions.add("Save current data");
+        saveLoadDataOptions.add("Add data from file to current data");
+        saveLoadDataOptions.add("Change save file");
     }
 
     // Constants for displaying output
-    private static final String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s %n";
-    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR");
+    private static final String VEHICLE_FORMAT = "%-10s %-12s %-12s %-12s %-10s %-14s %-20s %-60s %n";
+    private static final String VEHICLE_HEADER = String.format(VEHICLE_FORMAT, "ID", "TYPE", "NAME", "PRICE", "MILEAGE", "HORSEPOWER", "MANUFACTURING YEAR", "TYPE SPECIFIC INFO");
     private static String VEHICLE_SEP = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER.length(); i++){
@@ -114,15 +146,12 @@ public class Menu {
     private static final int INDEX_HORSEPOWER = 4;
     private static final int INDEX_MANUFACTURING_YEAR = 5;
 
-    private static VehicleManager manager = null;
-
     /**
-     * This function is what runs the menuLoop() function and is called from Main.java
+     * This function is what runs the menuLoop() function and is called from ca.ucalgary.cpsc233w26project.Shell.Main.java
      */
-    public static void runMenu(VehicleManager givenManager) {
-        manager = givenManager;
+    public static void runMenu() {
         menuLoop(initialOptions, "Welcome to the vehicle dealership! What would you like to do?");
-        //When loop is done, it will return to Main
+        //When loop is done, it will return to ca.ucalgary.cpsc233w26project.Shell.Main
     }
 
     /**
@@ -233,32 +262,6 @@ public class Menu {
     }
 
     /**
-     *
-     * @param quantityName String representing the quantity name of which we are asking an integer for
-     * @param editingInt A boolean for if the quantity is being assigned to an already registered vehicle
-     * @return an integer array
-     */
-    private static int[] getUserInputIntArray(String quantityName, boolean editingInt) {
-        String input;
-        //Creates an array with the size of 2
-        int[] values=new int[2];
-        do {
-            //gets a string
-            input = getUserInputString(quantityName+" (Enter with an x in the middle of two numbers. Eg, 2x2", editingInt);
-            try{
-                //Creates a String array from input and
-                String[] inputSplit=(input.split("x"));
-                values[0] = Integer.parseInt(inputSplit[0]);
-                values[1] = Integer.parseInt(inputSplit[1]);
-        } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
-                System.out.print("Not correct format");
-                input="";
-            }
-        }while (input.length()!=3);
-        return values;
-    }
-
-    /**
      * Gets input string from user and parses it into a double
      * Also handles errors in input
      *
@@ -290,11 +293,11 @@ public class Menu {
     }
 
     /**
-     * Given an inputted ID and name, checks if there exists such a vehicle in the data structures of Vehicle.java.
+     * Given an inputted ID and name, checks if there exists such a vehicle in VehicleManager.
      *
      * @param id An inputted int representing a vehicle's registered ID
      * @param name An inputted String which is the vehicle's registered name
-     * @return True if there exists a vehicle with the inputted name and ID in Vehicle.java, false otherwise
+     * @return True if there exists a vehicle with the inputted name and ID in VehicleManager, false otherwise
      */
     private static boolean checkRegisteredVehicle(int id, String name) {
         for (Vehicle registeredVehicle : manager.getVehiclesList()) {
@@ -369,7 +372,7 @@ public class Menu {
             }
 
             switch (option) {
-                case 0 -> System.out.println("Returning to Main Menu...");
+                case 0 -> System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
                 case 1 -> menuRegisterNewVehicle(VehicleType.CAR);
                 case 2 -> menuRegisterNewVehicle(VehicleType.MOTORCYCLE);
                 case 3 -> menuRegisterNewVehicle(VehicleType.TRUCK);
@@ -382,6 +385,47 @@ public class Menu {
                 scanner.nextLine();
             }
         }
+    }
+
+    /**
+     * Opens a sub-menu which allows the user to choose a car body style.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the body style size the user chooses
+     */
+    private static BodyStyle getBodyStyleMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        BodyStyle bodyStyle = null;
+
+        while (bodyStyle == null) {
+            String menu = getMenuOptions(getBodyStyleOptions, "What is the cargo bed size?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getBodyStyleOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getBodyStyleOptions.get(option));
+
+                switch (option) {
+                    case 0 -> bodyStyle = BodyStyle.SEDAN;
+                    case 1 -> bodyStyle = BodyStyle.HATCHBACK;
+                    case 2 -> bodyStyle = BodyStyle.SUV;
+                    case 3 -> bodyStyle = BodyStyle.VAN;
+                    case 4 -> bodyStyle = BodyStyle.SPORT;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return bodyStyle;
     }
 
     /**
@@ -420,6 +464,86 @@ public class Menu {
         }
         
         return transmissionType;
+    }
+
+    /**
+     * Opens a sub-menu which allows the user to choose a handle style.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the handle bar style size the user chooses
+     */
+    private static HandleBarStyle getHandleBarStyleMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        HandleBarStyle handleBarStyle = null;
+
+        while (handleBarStyle == null) {
+            String menu = getMenuOptions(getHandleBarStyleOptions, "What is the cargo bed size?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getHandleBarStyleOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getHandleBarStyleOptions.get(option));
+
+                switch (option) {
+                    case 0 -> handleBarStyle = HandleBarStyle.APES;
+                    case 1 -> handleBarStyle = HandleBarStyle.MINI_APES;
+                    case 2 -> handleBarStyle = HandleBarStyle.DRAG;
+                    case 3 -> handleBarStyle = HandleBarStyle.MOTOCROSS;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return handleBarStyle;
+    }
+
+    /**
+     * Opens a sub-menu which allows the user to choose a handle style.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the handle bar style size the user chooses
+     */
+    private static Fairing getFairingMenu() {
+        int option = -1;
+
+        // Transmission type we are returning
+        Fairing fairing = null;
+
+        while (fairing == null) {
+            String menu = getMenuOptions(getFairingOptions, "What is the cargo bed size?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getFairingOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getFairingOptions.get(option));
+
+                switch (option) {
+                    case 0 -> fairing = Fairing.FULL;
+                    case 1 -> fairing = Fairing.HALF;
+                    case 2 -> fairing = Fairing.QUARTER;
+                    case 3 -> fairing = Fairing.BELLY;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return fairing;
     }
 
     /**
@@ -466,12 +590,11 @@ public class Menu {
      * <p>
      * This is merely a copy of the runMenu() functions but with different text and switch cases.
      *
-     * @return the axle configuration size the user chooses
+     * @return the axle configuration the user chooses
      */
     private static AxleConfiguration getAxleConfigurationMenu() {
         int option = -1;
 
-        // Transmission type we are returning
         AxleConfiguration axleConfiguration = null;
 
         while (axleConfiguration == null) {
@@ -502,6 +625,45 @@ public class Menu {
     }
 
     /**
+     * Opens a sub-menu which allows the user to choose a landing gear configuration.
+     * <p>
+     * This is merely a copy of the runMenu() functions but with different text and switch cases.
+     *
+     * @return the landing gear configuration the user chooses
+     */
+    private static LandingGearConfig getLandingGearConfigurationMenu() {
+        int option = -1;
+
+        LandingGearConfig landingGearConfig = null;
+
+        while (landingGearConfig == null) {
+            String menu = getMenuOptions(getLandingGearConfigurationOptions, "What is the axle configuration?");
+
+            System.out.println(menu);
+
+            // Get user input
+            option = getChoice();
+
+            if (option >= 0 && option < getLandingGearConfigurationOptions.size()) {
+                System.out.printf("Selected option %d. %s%n",
+                        option, getLandingGearConfigurationOptions.get(option));
+
+                switch (option) {
+                    case 0 -> landingGearConfig = LandingGearConfig.TRICYCLE;
+                    case 1 -> landingGearConfig = LandingGearConfig.TAILWHEEL;
+                    case 2 -> landingGearConfig = LandingGearConfig.TANDEM;
+                    case 3 -> landingGearConfig = LandingGearConfig.BICYCLE;
+                    default -> System.out.printf("Option %d not recognized!%n", option);
+                }
+            } else {
+                System.out.printf("Option %d not recognized!%n", option);
+            }
+        }
+
+        return landingGearConfig;
+    }
+
+    /**
      * This is a sub-menu for editing the data on already existing vehicles.
      * <p>
      * This is merely a copy of the menuLoop() functions but with different text and different switch cases.
@@ -523,7 +685,7 @@ public class Menu {
             }
 
             switch (option) {
-                case 0 -> System.out.println("Returning to Main Menu...");
+                case 0 -> System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
                 case 1 -> menuEditVehicleName();
                 case 2 -> menuEditVehiclePrice();
                 case 3 -> menuEditVehicleHorsepower();
@@ -561,7 +723,7 @@ public class Menu {
             }
 
             switch (option) {
-                case 0 -> System.out.println("Returning to Main Menu...");
+                case 0 -> System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
                 case 1 -> displayVehicleInfo();
                 case 2 -> displayAllVehicleInfo();
                 case 3 -> displayAllVehicleInfoSpecificType();
@@ -607,9 +769,10 @@ public class Menu {
             }
 
             switch (option) {
-                case 0 -> System.out.println("Returning to Main Menu...");
-                case 1 -> System.out.println("Saving data");
-                case 2 -> System.out.println("Loading data");
+                case 0 -> System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
+                case 1 -> saveData();
+                case 2 -> loadData();
+                case 3 -> changeSaveFile();
                 default -> System.out.printf("Option %d not recognized!%n", option);
             }
 
@@ -621,7 +784,142 @@ public class Menu {
     }
 
     /**
-     * Allows a user to register a new vehicle (add its info to Vehicle.java) from the menu
+     * Allows user to save current data into a file.
+     */
+    private static void saveData(){
+        System.out.print("Where will you store the data (Enter 'exit' to cancel)? ");
+
+        String input;
+        boolean success = false;
+
+        do {
+            input = scanner.nextLine().trim();
+
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
+            if (input.isEmpty()) {
+                System.out.print("Please enter a valid file path: ");
+                continue;
+            }
+
+            File saveFile = new File(input);
+
+            try {
+                // Check if the save file already exits
+                if (saveFile.exists()) {
+                    System.out.printf("File %s already exists. Overwrite? (y/n): ", saveFile.getName());
+                    String overwrite = scanner.nextLine().trim().toLowerCase();
+
+                    if (!overwrite.equals("y")) {
+                        System.out.println("Choose a different file path.");
+                        continue; // Go back to original prompt
+                    }
+                } else {
+                    // Create the file if it doesn't exist
+                    saveFile.createNewFile();
+                }
+
+                // Save the data
+                Reader.saveFile(saveFile, manager);
+                System.out.printf("Current data saved to %s. %n", saveFile.getAbsolutePath());
+                success = true;
+            } catch (IOException e) {
+                System.out.println("Error saving file: " + e.getMessage());
+                System.out.print("Please enter a valid file path: ");
+            }
+        } while(!success);
+    }
+
+    /**
+     * Allows user to load data from an existing file and add that data to current data.
+     */
+    private static void loadData(){
+        System.out.print("Enter file name to load data from (Enter 'exit' to cancel): ");
+
+        boolean success = false;
+
+        do {
+            String input = scanner.nextLine().trim();
+
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
+            if (input.isEmpty()) {
+                System.out.print("Please enter a valid file path: ");
+                continue;
+            }
+
+            File file = new File(input);
+
+            if (!file.exists()) {
+                System.out.print("File does not exist. Enter a valid file path: ");
+                continue;
+            }
+
+            try {
+                System.out.println("Loading data...");
+                Reader.readFile(file, manager);
+
+                System.out.println("Data successfully loaded from " + file.getAbsolutePath());
+                success = true;
+            } catch (Exception e) {
+                System.out.println("Error loading data: " + e.getMessage());
+                System.out.print("Please enter a valid file path: ");
+            }
+        } while (!success);
+    }
+
+    /**
+     * Allows users to wipe all current data and replace that data with data from an existing file.
+     */
+    private static void changeSaveFile() {
+        System.out.print("Enter file name to load data from and replace current data (Enter 'exit' to cancel): ");
+
+        boolean success = false;
+
+        do {
+            String input = scanner.nextLine().trim();
+
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("Save cancelled");
+                return; // Exit out of function
+            }
+
+            if (input.isEmpty()) {
+                System.out.print("Please enter a valid file path: ");
+                continue;
+            }
+
+            File file = new File(input);
+
+            if (!file.exists()) {
+                System.out.print("File does not exist. Enter a valid file path: ");
+                continue;
+            }
+
+            try {
+                // Delete current data
+                manager.resetData();
+
+                System.out.println("Loading data...");
+                Reader.readFile(file, manager);
+
+                System.out.println("Current data cleared and new data successfully loaded from " + file.getAbsolutePath());
+                success = true;
+            } catch (Exception e) {
+                System.out.println("Error loading data: " + e.getMessage());
+                System.out.print("Please enter a valid file path: ");
+            }
+        } while (!success);
+    }
+
+    /**
+     * Allows a user to register a new vehicle from the menu
      *
      * @param vehicleType A String representing the type of vehicle being registered (Car/Motorcycle/Truck/Plane)
      */
@@ -638,46 +936,85 @@ public class Menu {
             case CAR -> vehicle = menuRegisterNewCar(name, horsepower, mileage, manufacturingYear, price);
             case MOTORCYCLE -> vehicle = menuRegisterNewMotorcycle(name, horsepower, mileage, manufacturingYear, price);
             case TRUCK -> vehicle = menuRegisterNewTruck(name, horsepower, mileage, manufacturingYear, price);
+            case PLANE -> vehicle = menuRegisterNewPlane(name, horsepower, mileage, manufacturingYear, price);
         }
         // Get the last element of an ArrayList of IDs with the same name (last ID is always the newest)
         if (vehicle != null) { manager.addVehicle(vehicle); }
         System.out.printf("%nNew %s has been registered with the name: %s %n", vehicleType, name);
     }
 
-
     /**
-     * Function to register all vehicle classes Specifically
-     * @param name the given name
+     * Function to register a new car from the menu
+     *
+     * @param name the name
      * @param horsepower the horsepower
      * @param mileage the mileage
      * @param manufacturingYear the manufacturing year
      * @param price the price
-     * @return A new class
+     * @return The new Car object
      */
-    // For Car
     private static Car menuRegisterNewCar(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        String bodyStyle = getUserInputString("Body Style", false);
+        BodyStyle bodyStyle = getBodyStyleMenu();
         int numberOfDoors = getUserInputInt("Number of Doors", false);
         int seatingCapacity = getUserInputInt("Seating Capacity",false);
-        int trunkCapacity = getUserInputInt("Trunk Capacity",false);
+        int trunkCapacity = getUserInputInt("Trunk Capacity (in liters)",false);
         TransmissionType transmissionType = getTransmissionTypeMenu();
         return new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numberOfDoors, seatingCapacity, trunkCapacity, transmissionType);
     }
-    // For Motorcycle
+
+    /**
+     * Function to register a new motorcycle from the menu
+     *
+     * @param name the name
+     * @param horsepower the horsepower
+     * @param mileage the mileage
+     * @param manufacturingYear the manufacturing year
+     * @param price the price
+     * @return The new Motorcycle object
+     */
     private static Motorcycle menuRegisterNewMotorcycle(String name, int horsepower, int mileage, int manufacturingYear, double price) {
-        String handleBarStyle=getUserInputString("Handle Bar Style", false);
-        int seatHeight=getUserInputInt("Seat Height",false);
-        int wheelbase=getUserInputInt("Wheelbase", false);
-        String fairingType=getUserInputString("Fairing Type",false);
-        return new Motorcycle(name, price, horsepower,mileage,manufacturingYear,handleBarStyle,seatHeight,wheelbase,fairingType);
+        HandleBarStyle handleBarStyle = getHandleBarStyleMenu();
+        int seatHeight = getUserInputInt("Seat Height (in inches)",false);
+        int wheelbase = getUserInputInt("Wheelbase (in inches)", false);
+        Fairing fairingType = getFairingMenu();
+        return new Motorcycle(name, price, horsepower,mileage,manufacturingYear, handleBarStyle, seatHeight, wheelbase, fairingType);
     }
-    // For Truck
+
+    /**
+     * Function to register a new truck from the menu
+     *
+     * @param name the name
+     * @param horsepower the horsepower
+     * @param mileage the mileage
+     * @param manufacturingYear the manufacturing year
+     * @param price the price
+     * @return The new Truck object
+     */
     private static Truck menuRegisterNewTruck(String name, int horsepower, int mileage, int manufacturingYear, double price) {
         BedSize cargoBedSize = getBedSizeMenu();
-        int towingCapacity = getUserInputInt("Towing Capacity",false);
-        int payloadCapacity = getUserInputInt("Payload Capacity",false);
+        int towingCapacity = getUserInputInt("Towing Capacity (in pounds)",false);
+        int payloadCapacity = getUserInputInt("Payload Capacity (in pounds)",false);
         AxleConfiguration axleConfiguration = getAxleConfigurationMenu();
         return new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
+    }
+
+    /**
+     * Function to register a new plane from the menu
+     *
+     * @param name the name
+     * @param horsepower the horsepower
+     * @param mileage the mileage
+     * @param manufacturingYear the manufacturing year
+     * @param price the price
+     * @return The new Plane object
+     */
+    private static Plane menuRegisterNewPlane(String name, int horsepower, int mileage, int manufacturingYear, double price) {
+        int wingspan = getUserInputInt("Wingspan (in feet)",false);
+        int cruisingAltitude = getUserInputInt("Cruising Altitude (in feet)",false);
+        int numOfEngines = getUserInputInt("Number of Engines",false);
+        int passengerCapacity = getUserInputInt("Passenger Capacity",false);
+        LandingGearConfig landingGearConfig = getLandingGearConfigurationMenu();
+        return new Plane(name, price, horsepower, mileage, manufacturingYear, wingspan, cruisingAltitude, numOfEngines, passengerCapacity, landingGearConfig);
     }
 
     /**
@@ -687,6 +1024,7 @@ public class Menu {
         System.out.println("Please enter the vehicle info you would like to delete");
         String name = getNameInput(false);
         int id = getVehicleIDInput();
+
         if (checkRegisteredVehicle(id, name)) {
             manager.deleteVehicle(id);
             System.out.printf("%nDeleted the vehicle with name %s and vehicle ID of %d ! %n", name, id);
@@ -694,7 +1032,7 @@ public class Menu {
         else {
             System.out.println("No vehicles have been deleted!");
         }
-        System.out.println("Returning to Main Menu...");
+        System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
     }
 
     /**
@@ -795,7 +1133,7 @@ public class Menu {
             System.out.println("There is no vehicle here with that vehicle ID!");
             System.out.println("No vehicles have been edited!");
         }
-        System.out.println("Returning to Main Menu...");
+        System.out.println("Returning to ca.ucalgary.cpsc233w26project.Shell.Main Menu...");
     }
 
     /**
@@ -807,7 +1145,7 @@ public class Menu {
     }
 
     /**
-     * Prompts the user for the name they will give assign vehicle
+     * Prompts the user for the name they will assign a vehicle
      *
      * @param editingName A boolean for if the name is being assigned to an already registered vehicle
      * @return The inputted name String
@@ -888,7 +1226,9 @@ public class Menu {
      * @param vehicleID the ID of the vehicle whose information will be displayed
      */
     private static void displayFormattedInfo(int vehicleID) {
-        String infoString = manager.getVehicle(vehicleID).toString();
+        Vehicle vehicle = manager.getVehicle(vehicleID);
+
+        String infoString = vehicle.toString();
         System.out.print(infoString);
     }
 
@@ -952,6 +1292,11 @@ public class Menu {
 
             for (Vehicle vehicle : manager.getVehiclesList()) {
                 if (vehicle.getType() == neededType) {
+                    // Print header ONLY the first time
+                    if (!found) {
+                        displayHeader();
+                    }
+
                     displayFormattedInfo(vehicle.getVehicleID());
                     found = true;
                 }

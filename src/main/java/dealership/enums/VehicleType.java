@@ -1,5 +1,18 @@
-package enums;
+package dealership.enums;
 
+/*
+ * March 25, 2025
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
+/**
+ * This is an enum outlining all possible vehicle types
+ */
 public enum VehicleType {
     CAR("Car"),
     TRUCK("Truck"),
@@ -32,5 +45,24 @@ public enum VehicleType {
     @Override
     public String toString() {
         return stringName;
+    }
+
+    /**
+     * Returns the name for saving/loading
+     *
+     * @return name for saving/loading
+     */
+    public String getDataName() {
+        return name();
+    }
+
+    /**
+     * Converts saved String data into the corresponding VehicleType
+     *
+     * @param dataName the name being converted into an enum
+     * @return the converted VehicleType
+     */
+    public static VehicleType fromDataName(String dataName) {
+        return VehicleType.valueOf(dataName);
     }
 }
