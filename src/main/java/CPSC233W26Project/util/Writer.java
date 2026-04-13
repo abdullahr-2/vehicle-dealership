@@ -39,7 +39,7 @@ public class Writer {
 
             for(Vehicle vehicle : manager.getVehiclesList()){
                 // Get all fields as Strings
-                String[] allInfo = vehicle.getAllFields();
+                String[] allInfo = vehicle.exportFields();
 
                 // Join fields with separated and write the line
                 pw.println(String.join(separator, allInfo));
