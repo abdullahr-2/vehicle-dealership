@@ -16,17 +16,18 @@ public class HelloController {
     @FXML
     private Button editVehicle;
 
+    //Has HBox inside for each vehicle.
     @FXML
     private VBox infoTable;
 
     @FXML
-    private Button revomeVehicle;
+    private Button removeVehicle;
 
     @FXML
     private TextField searchBar;
 
     @FXML
-    private ChoiceBox<?> searchByDropDown;
+    private ChoiceBox<String> searchByDropDown;
 
     @FXML
     private Font x3;
@@ -34,4 +35,12 @@ public class HelloController {
     @FXML
     private Color x4;
 
+
+    @FXML
+    public void initialize() {
+        searchByDropDown.getItems().addAll("ID", "Name");
+        searchByDropDown.setOnAction(event -> {
+
+        });
+    }
 }

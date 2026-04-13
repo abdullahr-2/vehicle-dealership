@@ -100,7 +100,7 @@
                         <Label layoutX="53.0" layoutY="40.0" prefHeight="26.0" prefWidth="114.0" text="Input Options" />
                         <Button fx:id="addVehicleButton" layoutX="84.0" layoutY="99.0" mnemonicParsing="false" text="Add Vehicle" />
                         <Button fx:id="editVehicle" layoutX="84.0" layoutY="160.0" mnemonicParsing="false" text="Edit Vehicle" />
-                        <Button fx:id="revomeVehicle" layoutX="91.0" layoutY="271.0" mnemonicParsing="false" text="Remove Vehicle" />
+                        <Button fx:id="removeVehicle" layoutX="91.0" layoutY="271.0" mnemonicParsing="false" text="Remove Vehicle" />
                      </children>
                   </AnchorPane>
                   <ScrollPane prefHeight="200.0" prefWidth="200.0">
