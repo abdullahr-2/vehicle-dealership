@@ -24,7 +24,7 @@ import java.util.Arrays;
  * number of engines, passenger capacity, and landing gear configuration
  */
 public class Plane extends Vehicle {
-     // Plane's wingspan in feet
+     // Plane's wingspan (in feet)
     private int wingspan;
 
      // Plane's cruisingAltitude (in feet)

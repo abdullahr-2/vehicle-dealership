@@ -86,6 +86,25 @@ public class AddController {
     @FXML
     private ComboBox<String> axleConfigDropdown;
 
+    // Plane fields
+    @FXML
+    private Group planeFieldsGroup;
+
+    @FXML
+    private TextField wingspanField;
+
+    @FXML
+    private TextField altitudeField;
+
+    @FXML
+    private TextField numOfEnginesField;
+
+    @FXML
+    private TextField passengerCapField;
+
+    @FXML
+    private ComboBox<String> landingGearConfigDropdown;
+
     // Reference to current stage
     private Stage stage;
 
@@ -116,6 +135,9 @@ public class AddController {
         truckFieldsGroup.setManaged(false);
         truckFieldsGroup.setVisible(false);
 
+        planeFieldsGroup.setManaged(false);
+        planeFieldsGroup.setVisible(false);
+
         String[] vehicleTypeOptions = { "Car", "Motorcycle", "Truck", "Plane" };
         vehicleTypeDropdown.getItems().addAll(vehicleTypeOptions);
 
@@ -136,6 +158,9 @@ public class AddController {
 
         String[] axleConfigOptions = { "Four By Two", "Six By Two", "Six By Four", "Eight By Four" };
         axleConfigDropdown.getItems().addAll(axleConfigOptions);
+
+        String[] landingGearConfigOptions = { "Tricycle", "Tailwheel", "Tandem", "Bicycle" };
+        landingGearConfigDropdown.getItems().addAll(landingGearConfigOptions);
     }
 
     /**
@@ -292,7 +317,50 @@ public class AddController {
                     vehicle = new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
                 }
                 case VehicleType.PLANE -> {
-                    System.out.println("Creating plane");
+                    int wingspan = Integer.parseInt(wingspanField.getText().strip());
+                    int cruisingAltitude = Integer.parseInt(altitudeField.getText().strip());
+                    int numOfEngines = Integer.parseInt(numOfEnginesField.getText().strip());
+                    int passengerCapacity = Integer.parseInt(passengerCapField.getText().strip());
+                    LandingGearConfig landingGearConfig = LandingGearConfig.fromDataName(landingGearConfigDropdown.getValue().strip().toUpperCase());
+
+                    if (wingspan <= 0) {
+                        String errorMessage = "Wingspan must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+                    if (cruisingAltitude <= 0) {
+                        String errorMessage = "Cruising Altitude must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+                    if (numOfEngines <= 0) {
+                        String errorMessage = "Number of engines must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+                    if (passengerCapacity <= 0) {
+                        String errorMessage = "Passenger capacity must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+
+                    vehicle = new Plane(name, price, horsepower, mileage, manufacturingYear, wingspan, cruisingAltitude, numOfEngines, passengerCapacity, landingGearConfig);
                 }
             }
 
@@ -306,7 +374,6 @@ public class AddController {
                 stage.close();
             }
 
-            System.out.println("Vehicle created!");
             manager.addVehicle(vehicle);
             dealershipAppController.refreshVehiclesList();
 
@@ -337,6 +404,9 @@ public class AddController {
                 truckFieldsGroup.setManaged(false);
                 truckFieldsGroup.setVisible(false);
 
+                planeFieldsGroup.setManaged(false);
+                planeFieldsGroup.setVisible(false);
+
                 carFieldsGroup.setManaged(true);
                 carFieldsGroup.setVisible(true);
             }
@@ -346,6 +416,9 @@ public class AddController {
 
                 truckFieldsGroup.setManaged(false);
                 truckFieldsGroup.setVisible(false);
+
+                planeFieldsGroup.setManaged(false);
+                planeFieldsGroup.setVisible(false);
 
                 motorcycleFieldsGroup.setManaged(true);
                 motorcycleFieldsGroup.setVisible(true);
@@ -357,11 +430,24 @@ public class AddController {
                 motorcycleFieldsGroup.setManaged(false);
                 motorcycleFieldsGroup.setVisible(false);
 
+                planeFieldsGroup.setManaged(false);
+                planeFieldsGroup.setVisible(false);
+
                 truckFieldsGroup.setManaged(true);
                 truckFieldsGroup.setVisible(true);
             }
             case PLANE -> {
-                System.out.println("Chosen" + selectedType);
+                carFieldsGroup.setManaged(false);
+                carFieldsGroup.setVisible(false);
+
+                motorcycleFieldsGroup.setManaged(false);
+                motorcycleFieldsGroup.setVisible(false);
+
+                truckFieldsGroup.setManaged(false);
+                truckFieldsGroup.setVisible(false);
+
+                planeFieldsGroup.setManaged(true);
+                planeFieldsGroup.setVisible(true);
             }
         }
     }
