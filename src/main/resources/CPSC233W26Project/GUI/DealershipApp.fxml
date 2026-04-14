@@ -150,7 +150,7 @@
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="averagePriceButton" layoutY="120.0" text="Get Average Price">
+                                    <Button fx:id="averagePriceButton" onAction="#displayAveragePrice" layoutY="120.0" text="Get Average Price">
                                        <font>
                                           <Font size="20.0" />
                                        </font>

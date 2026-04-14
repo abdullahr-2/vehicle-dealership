@@ -322,6 +322,13 @@ public class DealershipAppController {
         detailsTextArea.setText(String.format("Average Mileage: %.0f", averageMileage));
     }
 
+    @FXML
+    private void displayAveragePrice() {
+        double averagePrice = manager.getAveragePrice();
+
+        detailsTextArea.setText(String.format("Average Price: $%.2f", averagePrice));
+    }
+
     /**
      * Opens the About pop-up window when called
      */
