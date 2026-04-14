@@ -25,10 +25,10 @@ public class DealershipAppController {
     private Button addVehicleButton;
 
     @FXML
-    private Button editVehicleButton;
+    private Button editVehicleRadio;
 
     @FXML
-    private Button removeVehicleButton;
+    private Button removeVehicleRadio;
 
     @FXML
     private TextField searchBar;

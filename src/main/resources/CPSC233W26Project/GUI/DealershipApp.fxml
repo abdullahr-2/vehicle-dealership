@@ -32,19 +32,23 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <VBox prefHeight="720.0" prefWidth="1283.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CPSC233W26Project.GUI.DealershipAppController">
   <children>
@@ -74,10 +78,34 @@
                   <items>
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="542.0" prefWidth="90.0" SplitPane.resizableWithParent="false">
                           <children>
-                              <Label layoutX="20.0" layoutY="40.0" text="Vehicle Manager" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0" />
-                              <Button fx:id="addVehicleButton" layoutX="20.0" layoutY="99.0" onAction="#openAddWindow" text="Add Vehicle" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
-                              <Button fx:id="editVehicleButton" layoutX="20.0" layoutY="160.0" text="Edit Vehicle" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="120.0" />
-                              <Button fx:id="removeVehicleButton" layoutX="20.0" layoutY="208.0" text="Remove Vehicle" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="180.0" />
+                              <Label layoutX="20.0" layoutY="40.0" text="Vehicle Manager" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font></Label>
+                              <Button fx:id="addVehicleButton" layoutX="28.0" layoutY="100.0" onAction="#openAddWindow" text="Add Vehicle" AnchorPane.leftAnchor="30.0" AnchorPane.topAnchor="100.0">
+                           <font>
+                              <Font size="24.0" />
+                           </font></Button>
+                        <Group AnchorPane.leftAnchor="30.0" AnchorPane.topAnchor="200.0">
+                           <children>
+                              <RadioButton fx:id="editVehicleRadio" mnemonicParsing="false" text="Edit Vehicle">
+                                 <font>
+                                    <Font size="15.0" />
+                                 </font>
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="managerGroup" />
+                                 </toggleGroup>
+                              </RadioButton>
+                              <RadioButton fx:id="removeVehicleRadio" layoutY="40.0" mnemonicParsing="false" text="Remove Vehicle">
+                                 <font>
+                                    <Font size="15.0" />
+                                 </font>
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="managerGroup1" />
+                                 </toggleGroup>
+                              </RadioButton>
+                           </children>
+                        </Group>
                           </children>
                       </AnchorPane>
 
@@ -86,7 +114,10 @@
                               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="544.0" prefWidth="418.0">
                                   <children>
                               <ComboBox fx:id="searchDropdown" layoutX="95.0" onAction="#handleSearchDropdown" prefHeight="26.0" prefWidth="117.0" promptText="Search Type" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="55.0" />
-                                      <Label layoutX="20.0" layoutY="10.0" text="Vehicles" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="15.0" />
+                                      <Label layoutX="20.0" layoutY="10.0" text="Vehicles" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="15.0">
+                                 <font>
+                                    <Font name="System Bold Italic" size="24.0" />
+                                 </font></Label>
                                       <TextField fx:id="searchBar" layoutX="20.0" layoutY="55.0" promptText="ID:Name (exactly)" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="55.0" />
 
                                       <VBox fx:id="infoTable" layoutX="10.0" layoutY="96.0" prefHeight="424.0" prefWidth="727.0" spacing="5.0">
@@ -105,8 +136,11 @@
                           <content>
                               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="685.0" prefWidth="430.0">
                                   <children>
-                                      <Label layoutX="54.0" layoutY="52.0" text="Statistics" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0" />
-                              <TextArea fx:id="detailsTextArea" layoutX="20.0" layoutY="52.0" prefHeight="200.0" prefWidth="200.0" promptText="This is where the stats will be" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="50.0" />
+                                      <Label layoutX="54.0" layoutY="52.0" text="Statistics" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0">
+                                 <font>
+                                    <Font name="System Bold" size="24.0" />
+                                 </font></Label>
+                              <TextArea fx:id="detailsTextArea" layoutX="20.0" layoutY="52.0" prefHeight="200.0" prefWidth="200.0" promptText="This is where the stats will be" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
                                   </children>
                               </AnchorPane>
                           </content>
