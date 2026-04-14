@@ -137,7 +137,36 @@
                                  <font>
                                     <Font name="System Bold" size="24.0" />
                                  </font></Label>
-                              <TextArea fx:id="detailsTextArea" layoutX="20.0" layoutY="52.0" prefHeight="200.0" prefWidth="200.0" promptText="This is where the stats will be" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
+                              <TextArea fx:id="detailsTextArea" layoutX="20.0" layoutY="52.0" prefHeight="200.0" prefWidth="235.0" promptText="This is where the stats will be." AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
+                              <Group fx:id="statisticsGroup" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="300.0">
+                                 <children>
+                                    <Button fx:id="displayCountButton" text="Display Vehicle Count">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="averageMileageButton" layoutY="60.0" text="Get Average Mileage">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="averagePriceButton" layoutY="120.0" text="Get Average Price">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="top3ExpensiveButton" layoutY="180.0" text="Top 3 Most Expensive">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="top3CheapestButton" layoutY="240.0" text="Top 3 Cheapest">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                 </children>
+                              </Group>
                                   </children>
                               </AnchorPane>
                           </content>

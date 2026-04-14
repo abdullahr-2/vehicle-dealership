@@ -6,11 +6,12 @@ import CPSC233W26Project.vehicles.*;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -43,6 +44,9 @@ public class DealershipAppController {
     @FXML
     private TextArea detailsTextArea;
 
+    @FXML
+    private Group statisticsGroup;
+
     private static final VehicleManager manager = VehicleManager.getInstance();
 
     // Filter chosen in the search dropdown options
@@ -55,7 +59,10 @@ public class DealershipAppController {
         String[] searchOptions = { "All Vehicles", "Car", "Motorcycle", "Truck", "Plane", "Specific" };
         searchDropdown.getItems().addAll(searchOptions);
 
-        // Set search bar invisible at the start
+        // Set unnecessary nodes as invisible at the start, and make sure they don't occupy space when invisible
+        statisticsGroup.setVisible(false);
+        statisticsGroup.setManaged(false);
+
         searchBar.setManaged(false);
         searchBar.setVisible(false);
 
@@ -107,6 +114,9 @@ public class DealershipAppController {
             stage.initModality(Modality.APPLICATION_MODAL); // User cannot click on other windows until add view is closed
             stage.showAndWait(); // Window stays open until user closes
 
+            // Upon success in adding, make statistics buttons visible
+            statisticsGroup.setVisible(true);
+            statisticsGroup.setManaged(true);
         } catch (IOException e) {
             return;
         }
