@@ -120,4 +120,9 @@ public class DealershipAppController {
         }
     }
 
+    @FXML
+    private void AddVehicleAction(){
+
+    }
+
 }

@@ -57,6 +57,7 @@ public class AddController {
         this.stage = stage;
     }
 
+
     /**
      * Handles the add vehicle logic
      */
@@ -134,4 +135,7 @@ public class AddController {
             alert.show();
         }
     }
+
+
+
 }
