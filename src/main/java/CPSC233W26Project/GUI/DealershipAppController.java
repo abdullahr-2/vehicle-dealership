@@ -1,6 +1,7 @@
 package CPSC233W26Project.GUI;
 
 import CPSC233W26Project.vehicles.VehicleManager;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -81,5 +82,13 @@ public class DealershipAppController {
         alert.setTitle("About");
 
         alert.show();
+    }
+
+    /**
+     * Exits the entire application when called
+     */
+    @FXML
+    private void handleQuit() {
+        Platform.exit();
     }
 }
