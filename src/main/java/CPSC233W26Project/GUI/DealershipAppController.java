@@ -1,8 +1,7 @@
 package CPSC233W26Project.GUI;
 
-import CPSC233W26Project.util.Reader;
-import CPSC233W26Project.vehicles.Vehicle;
-import CPSC233W26Project.vehicles.VehicleManager;
+import CPSC233W26Project.util.*;
+import CPSC233W26Project.vehicles.*;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -17,6 +16,7 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class DealershipAppController {
 
@@ -46,7 +46,7 @@ public class DealershipAppController {
 
     @FXML
     public void initialize() {
-        refreshVehiclesList();
+        refreshVehiclesList(manager.getVehiclesList());
 
         String[] searchOptions = { "All Vehicles", "Car", "Motorcycle", "Truck", "Plane", "Specific" };
         searchDropdown.getItems().addAll(searchOptions);
@@ -57,9 +57,9 @@ public class DealershipAppController {
     }
 
     /**
-     * Clears the current vehicle lists and creates a new list with all available vehicle info
+     * Clears the current vehicle lists and creates a new list with the passed vehicles list
      */
-    public void refreshVehiclesList() {
+    public void refreshVehiclesList(ArrayList<Vehicle> vehiclesList) {
         // Clear old rows
         infoTable.getChildren().clear();
 
@@ -67,7 +67,7 @@ public class DealershipAppController {
         infoTable.getChildren().add(VehicleRowUI.createHeader());
 
         // Add all vehicles
-        for (Vehicle vehicle : manager.getVehiclesList()) {
+        for (Vehicle vehicle : vehiclesList) {
             infoTable.getChildren().add(VehicleRowUI.createRow(vehicle, this));
         }
     }
@@ -108,6 +108,66 @@ public class DealershipAppController {
     }
 
     /**
+     * Handles behaviour when a search dropdown option is chosen.
+     */
+    @FXML
+    public void handleSearchDropdown() {
+        String selected = searchDropdown.getValue();
+
+        if (selected == null) {
+            return;
+        }
+
+        // Clear current UI
+        infoTable.getChildren().clear();
+
+        // Re-add header
+        infoTable.getChildren().add(VehicleRowUI.createHeader());
+
+        ArrayList<Vehicle> allVehicles = manager.getVehiclesList();
+        ArrayList<Vehicle> filtered = new ArrayList<>();
+
+        switch (selected.toUpperCase()) {
+            case "ALL VEHICLES" -> {
+                filtered.addAll(allVehicles);
+            }
+            case "CAR" -> {
+                for (Vehicle vehicle : allVehicles) {
+                    if (vehicle instanceof Car) {
+                        filtered.add(vehicle);
+                    }
+                }
+            }
+            case "MOTORCYCLE" -> {
+                for (Vehicle vehicle : allVehicles) {
+                    if (vehicle instanceof Motorcycle) {
+                        filtered.add(vehicle);
+                    }
+                }
+            }
+            case "TRUCK" -> {
+                for (Vehicle vehicle : allVehicles) {
+                    if (vehicle instanceof Truck) {
+                        filtered.add(vehicle);
+                    }
+                }
+            }
+            case "PLANE" -> {
+                for (Vehicle vehicle : allVehicles) {
+                    if (vehicle instanceof Plane) {
+                        filtered.add(vehicle);
+                    }
+                }
+            }
+            case "SPECIFIC" -> {
+                System.out.println("Specific");
+            }
+        }
+
+        refreshVehiclesList(filtered);
+    }
+
+    /**
      * Opens the About pop-up window when called
      */
     @FXML
@@ -142,14 +202,10 @@ public class DealershipAppController {
             fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
             File file = fileChooser.showOpenDialog(null);
             Reader.readFile(file,manager);
-            refreshVehiclesList();
+            refreshVehiclesList(manager.getVehiclesList());
         }catch(Exception e){
             return;
         }
 
     }
-
-
-
-
 }

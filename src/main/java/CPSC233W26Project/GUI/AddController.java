@@ -375,7 +375,7 @@ public class AddController {
             }
 
             manager.addVehicle(vehicle);
-            dealershipAppController.refreshVehiclesList();
+            dealershipAppController.refreshVehiclesList(manager.getVehiclesList());
 
             stage.close();
 
