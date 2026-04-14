@@ -1,8 +1,8 @@
 package CPSC233W26Project.GUI;
 
-import dealership.util.Reader;
-import dealership.vehicles.Vehicle;
-import dealership.vehicles.VehicleManager;
+import CPSC233W26Project.enums.*;
+import CPSC233W26Project.util.*;
+import CPSC233W26Project.vehicles.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -52,6 +52,11 @@ public class DealershipAppController {
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
+
+    /**
+     * Used to create table to display information. Everytime there is a change this function should be run.
+     * This is a basis. It can also be changed gfrom table to grid or whatever works. This sis just to hav eit working right now.
+     */
     //Definitely Not finished. Will have individual labels still. This is just to work as a basis. Can be edited.
     @FXML
     private void createTable() {
@@ -67,6 +72,9 @@ public class DealershipAppController {
         grid.add(label, 0, 0);
     }
 
+    /**
+     * Menu open file action. 
+     */
     @FXML
     private void openFileAction(){
         FileChooser fileChooser = new FileChooser();
