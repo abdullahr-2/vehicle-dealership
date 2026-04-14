@@ -1,13 +1,16 @@
 package CPSC233W26Project.GUI;
 
+import CPSC233W26Project.enums.BodyStyle;
+import CPSC233W26Project.enums.TransmissionType;
 import CPSC233W26Project.enums.VehicleType;
+import CPSC233W26Project.vehicles.Car;
+import CPSC233W26Project.vehicles.Vehicle;
+import CPSC233W26Project.vehicles.VehicleManager;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 /**
@@ -17,9 +20,6 @@ import javafx.stage.Stage;
  * and it constructs a vehicle with the corresponding input
  */
 public class AddController {
-    @FXML
-    private Group carFieldsGroup;
-
     @FXML
     private TextField horsepowerField;
 
@@ -38,26 +38,57 @@ public class AddController {
     @FXML
     private ComboBox<String> vehicleTypeDropdown;
 
+    // Car fields
+    @FXML
+    private Group carFieldsGroup;
+
+    @FXML
+    private ComboBox<String> bodyStyleDropdown;
+
+    @FXML
+    private TextField numOfDoorsField;
+
+    @FXML
+    private TextField seatCapacityField;
+
+    @FXML
+    private TextField trunkCapacityField;
+
+    @FXML
+    private ComboBox<String> transmissionDropdown;
+
     // Reference to current stage
     private Stage stage;
 
-    private ComboBox<String> bodyStyleDropdown;
+    private DealershipAppController dealershipAppController;
 
-    private ComboBox<String> transmissionTypeDropdown;
+    private static final VehicleManager manager = VehicleManager.getInstance();
 
     /**
-     * Initialize vehicle field dropdown values
+     * Sets the reference to the dealership app controller.
+     *
+     * @param controller the dealership app controller
+     */
+    public void setDealershipAppController(DealershipAppController controller) {
+        this.dealershipAppController = controller;
+    }
+
+    /**
+     * Initialize vehicle field dropdown values and set all unnecessary groups invisible
      */
     @FXML
     public void initialize() {
+        carFieldsGroup.setManaged(false);
+        carFieldsGroup.setVisible(false);
+
         String[] vehicleTypeOptions = { "Car", "Motorcycle", "Truck", "Plane" };
         vehicleTypeDropdown.getItems().addAll(vehicleTypeOptions);
-        vehicleTypeDropdown.setOnAction(event -> {addSpecialFields(vehicleTypeDropdown.getValue());});
-        resetSpecial();
-        bodyStyleDropdown=new ComboBox<>();
-        transmissionTypeDropdown=new ComboBox<>();
-        bodyStyleDropdown.getItems().addAll("Sedan", "Hatchback", "SUV", "Van", "Sport");
-        transmissionTypeDropdown.getItems().addAll("Manual", "Automatic");
+
+        String[] bodyStyleOptions = { "Sedan", "Hatchback", "SUV", "Van", "Sport" };
+        bodyStyleDropdown.getItems().addAll(bodyStyleOptions);
+
+        String[] transmissionOptions = { "Manual", "Automatic" };
+        transmissionDropdown.getItems().addAll(transmissionOptions);
     }
 
     /**
@@ -69,15 +100,16 @@ public class AddController {
         this.stage = stage;
     }
 
-
     /**
      * Handles the add vehicle logic
      */
     @FXML
     public void handleAddVehicle() {
+        Vehicle vehicle = null;
+
         try {
             String name = nameField.getText();
-            int price = Integer.parseInt(priceField.getText());
+            double price = Double.parseDouble(priceField.getText());
             int horsepower = Integer.parseInt(horsepowerField.getText());
             int mileage = Integer.parseInt(mileageField.getText());
             int manufacturingYear = Integer.parseInt(yearField.getText());
@@ -90,7 +122,6 @@ public class AddController {
                 alert.setTitle("Error");
 
                 alert.show();
-//                priceField.setStyle("-fx-text-fill: red;");
                 return;
             }
             if (horsepower <= 0) {
@@ -123,7 +154,41 @@ public class AddController {
 
             switch (vehicleType) {
                 case VehicleType.CAR -> {
-                    System.out.println("Creating car");
+                    BodyStyle bodyStyle = BodyStyle.fromDataName(bodyStyleDropdown.getValue().toUpperCase());
+                    int numOfDoors = Integer.parseInt(numOfDoorsField.getText());
+                    int seatCapacity = Integer.parseInt(seatCapacityField.getText());
+                    int trunkCapacity = Integer.parseInt(trunkCapacityField.getText());
+                    TransmissionType transmissionType = TransmissionType.fromDataName(transmissionDropdown.getValue().toUpperCase());
+
+                    if (numOfDoors <= 0) {
+                        String errorMessage = "Number of doors must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+                    if (seatCapacity <= 0) {
+                        String errorMessage = "Seating capacity must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+                    if (trunkCapacity <= 0) {
+                        String errorMessage = "Trunk capacity must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+
+                    vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numOfDoors, seatCapacity, trunkCapacity, transmissionType);
                 }
                 case VehicleType.MOTORCYCLE -> {
                     System.out.println("Creating motorcycle");
@@ -135,6 +200,20 @@ public class AddController {
                     System.out.println("Creating plane");
                 }
             }
+
+            if (vehicle == null) {
+                String errorMessage = "Vehicle could not be added!";
+
+                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                alert.setTitle("Error");
+
+                alert.show();
+                stage.close();
+            }
+
+            System.out.println("Vehicle created!");
+            manager.addVehicle(vehicle);
+            dealershipAppController.refreshVehiclesList();
 
             stage.close();
 
@@ -148,88 +227,27 @@ public class AddController {
         }
     }
 
+    /**
+     * Shows the fields for specific vehicle types when a vehicle type is chosen
+     */
+    @FXML
+    public void showTypeSpecificFields() {
+        VehicleType selectedType = VehicleType.fromDataName(vehicleTypeDropdown.getValue().toUpperCase());
 
-    void addSpecialFields(String type) {
-        switch (type) {
-            case "Car"->{
-                carSpecial();
+        switch (selectedType) {
+            case CAR -> {
+                carFieldsGroup.setManaged(true);
+                carFieldsGroup.setVisible(true);
             }
-            case "Motorcycle"->{motorcycleSpecial();}
-            case "Truck"->{truckSpecial();}
-            case "Plane"->{planeSpecial();}
-            default -> {resetSpecial();}
+            case MOTORCYCLE -> {
+                System.out.println("Chosen" + selectedType);
+            }
+            case TRUCK -> {
+                System.out.println("Chosen" + selectedType);
+            }
+            case PLANE -> {
+                System.out.println("Chosen" + selectedType);
+            }
         }
     }
-
-
-    @FXML
-    private HBox hbox;
-    @FXML
-    private Label specialLabelOne;
-    @FXML
-    private Label specialLabelTwo;
-    @FXML
-    private Label specialLabelThree;
-    @FXML
-    private Label specialLabelFour;
-    @FXML
-    private Label specialLabelFive;
-
-    private void resetSpecial(){
-        specialLabelOne.setVisible(false);
-        specialLabelTwo.setVisible(false);
-        specialLabelThree.setVisible(false);
-        specialLabelFour.setVisible(false);
-        specialLabelFive.setVisible(false);
-    }
-
-    private void carSpecial(){
-        setFiveSpecial();
-        specialLabelOne.setText("Body Style");
-        specialLabelTwo.setText("Number of Doors");
-        specialLabelThree.setText("Seating Capacity");
-        specialLabelFour.setText("Trunk Capacity");
-        specialLabelFive.setText("Transmission Type");
-        hbox.getChildren().add(bodyStyleDropdown);
-    }
-
-    void setFourSpecial(){
-        specialLabelOne.setVisible(true);
-        specialLabelTwo.setVisible(true);
-        specialLabelThree.setVisible(true);
-        specialLabelFour.setVisible(true);
-        specialLabelFive.setVisible(false);
-    }
-
-    void setFiveSpecial(){
-        setFourSpecial();
-        specialLabelFive.setVisible(true);
-    }
-
-    private void motorcycleSpecial(){
-        setFourSpecial();
-        specialLabelOne.setText("Handle Bar Style");
-        specialLabelTwo.setText("Seat Height");
-        specialLabelThree.setText("Wheel Base");
-        specialLabelFour.setText("Fairing Type");
-    }
-
-    private void planeSpecial(){
-        setFiveSpecial();
-        specialLabelOne.setText("Wingspan");
-        specialLabelTwo.setText("Cruising altitude");
-        specialLabelThree.setText("Number of engines");
-        specialLabelFour.setText("Passenger Capacity");
-        specialLabelFive.setText("Landing Gear Configuration");
-    }
-
-    private void truckSpecial(){
-        setFiveSpecial();
-        specialLabelOne.setText("Cargo bed size");
-        specialLabelTwo.setText("Towing capacity");
-        specialLabelThree.setText("Payload Capacity");
-        specialLabelFour.setText("Axle configuration");
-    }
-
-
 }

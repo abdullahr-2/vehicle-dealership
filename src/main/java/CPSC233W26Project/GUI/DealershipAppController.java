@@ -1,20 +1,17 @@
 package CPSC233W26Project.GUI;
 
-import CPSC233W26Project.util.*;
-import CPSC233W26Project.vehicles.*;
+import CPSC233W26Project.vehicles.Vehicle;
+import CPSC233W26Project.vehicles.VehicleManager;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.io.IOException;
 
 public class DealershipAppController {
@@ -41,12 +38,30 @@ public class DealershipAppController {
 
     @FXML
     public void initialize() {
+        refreshVehiclesList();
+
         String[] searchOptions = { "All Vehicles", "Car", "Motorcycle", "Truck", "Plane", "Specific" };
         searchDropdown.getItems().addAll(searchOptions);
 
         // Set search bar invisible at the start
         searchBar.setManaged(false);
         searchBar.setVisible(false);
+    }
+
+    /**
+     * Clears the current vehicle lists and creates a new list with all available vehicle info
+     */
+    public void refreshVehiclesList() {
+        // Clear old rows
+        infoTable.getChildren().clear();
+
+        // Re-add header row
+        infoTable.getChildren().add(VehicleRowCreator.createHeader());
+
+        // Add all vehicles
+        for (Vehicle vehicle : manager.getVehiclesList()) {
+            infoTable.getChildren().add(VehicleRowCreator.createRow(vehicle.getVehicleID(), vehicle.exportFields()));
+        }
     }
 
     @FXML
@@ -60,9 +75,13 @@ public class DealershipAppController {
             AddController controller = loader.getController();
 
             Stage stage = new Stage();
+
             controller.setStage(stage); // Sends a reference of the current stage to the controller;
+            controller.setDealershipAppController(this); // Pass reference of this controller to the add controller
+
             stage.setTitle("Add Vehicle");
             stage.setScene(new Scene(root));
+
             stage.initModality(Modality.APPLICATION_MODAL); // User cannot click on other windows until add view is closed
             stage.showAndWait(); // Window stays open until user closes
 
@@ -97,32 +116,4 @@ public class DealershipAppController {
     private void handleQuit() {
         Platform.exit();
     }
-
-    @FXML
-    private void openFileAction(){
-        try{
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open File");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
-        File file = fileChooser.showOpenDialog(null);
-        Reader.readFile(file,manager);
-        showInfo();
-        }catch(Exception e){
-            return;
-        }
-
-    }
-
-    private void showInfo(){
-        for(Vehicle vehicle: manager.getVehiclesList()){
-            Node node=VehicleRowCreator.createRow(vehicle.getVehicleID(),vehicle.exportFields());
-            infoTable.getChildren().add(node);
-        }
-    }
-
-    @FXML
-    private void AddVehicleAction(){
-
-    }
-
 }

@@ -11,8 +11,8 @@
             fx:controller="CPSC233W26Project.GUI.VehicleRowController">
 
     <children>
-        <Label fx:id="idLabel" prefHeight="19.0" prefWidth="43.0" style="-fx-border-color: black;" text="ID" />
-        <Label fx:id="typeLabel" prefHeight="19.0" prefWidth="71.0" style="-fx-border-color: black;" text="Type" />
+        <Label fx:id="idLabel" prefHeight="19.0" prefWidth="35.0" style="-fx-border-color: black;" text="ID" />
+        <Label fx:id="typeLabel" prefHeight="19.0" prefWidth="80.0" style="-fx-border-color: black;" text="Type" />
         <Label fx:id="nameLabel" prefHeight="19.0" prefWidth="132.0" style="-fx-border-color: black;" text="Name" />
         <Label fx:id="priceLabel" prefHeight="19.0" prefWidth="99.0" style="-fx-border-color: black;" text="Price" />
         <Label fx:id="horsepowerLabel" prefHeight="19.0" prefWidth="94.0" style="-fx-border-color: black;" text="Horsepower" />
