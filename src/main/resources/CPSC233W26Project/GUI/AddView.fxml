@@ -70,7 +70,7 @@
                   <ComboBox fx:id="axleConfigDropdown" layoutX="120.0" layoutY="90.0" prefWidth="150.0" />
                </children>
             </Group>
-            <Group fx:id="planeFieldsGroup" layoutX="10.0" layoutY="65.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
+            <Group fx:id="planeFieldsGroup" layoutX="10.0" layoutY="65.0" visible="false" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
                <children>
                   <Label layoutX="14.0" layoutY="5.0" text="Wingspan" textAlignment="CENTER" />
                   <Label layoutX="14.0" layoutY="35.0" text="Crusing Altitude" textAlignment="CENTER" />
