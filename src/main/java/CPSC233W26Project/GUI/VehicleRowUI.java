@@ -38,10 +38,11 @@ public class VehicleRowUI {
                     appController.setDetailsArea(details);
                 });
 
-                // Reset details text area
+                /* Reset details text area
                 row.setOnMouseExited(mouseEvent -> {
                     appController.setDetailsArea("");
                 });
+                 */
             }
 
             return row;

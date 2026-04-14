@@ -38,7 +38,7 @@ public class VehicleRowController {
         idLabel.setText(String.valueOf(vehicle.getVehicleID()));
         typeLabel.setText(vehicle.getType().toString());
         nameLabel.setText(vehicle.getName());
-        priceLabel.setText(String.valueOf(vehicle.getPrice()));
+        priceLabel.setText(String.format("$%.2f", vehicle.getPrice()));
         horsepowerLabel.setText(String.valueOf(vehicle.getHorsepower()));
         mileageLabel.setText(String.valueOf(vehicle.getMileage()));
         yearLabel.setText(String.valueOf(vehicle.getManufacturingYear()));
@@ -84,7 +84,7 @@ public class VehicleRowController {
                         Body Style: %s
                         Number of Doors: %d
                         Seating Capacity: %d
-                        Trunk Capacity (in liters): %d
+                        Trunk Capacity: %d L
                         Transmission: %s
                         """;
 
@@ -102,8 +102,8 @@ public class VehicleRowController {
                 Motorcycle motorcycle = (Motorcycle) vehicle;
                 stringFormat = """
                         Handle Bar Style: %s
-                        Seat Height (in inches): %d
-                        Wheelbase (in inches): %d
+                        Seat Height: %d in
+                        Wheelbase: %d in
                         Fairing Type: %s
                         """;
 
@@ -116,7 +116,46 @@ public class VehicleRowController {
 
                 return result;
             }
+            case TRUCK -> {
+                Truck truck = (Truck) vehicle;
+                stringFormat = """
+                        Cargo Bed Size: %s
+                        Towing Capacity: %d lbs
+                        Payload Capacity (in lbs): %d lbs
+                        Axle Configuration: %s
+                        """;
+
+                BedSize bedSize = truck.getCargoBedSize();
+                int towingCapacity = truck.getTowingCapacity();
+                int payloadCapacity = truck.getPayloadCapacity();
+                AxleConfiguration axleConfiguration = truck.getAxleConfiguration();
+
+                String result = String.format(stringFormat, bedSize, towingCapacity, payloadCapacity, axleConfiguration);
+
+                return result;
+            }
+            case PLANE -> {
+                Plane plane = (Plane) vehicle;
+                stringFormat = """
+                        Wingspan: %d ft
+                        Cruising Altitude: %d ft
+                        Number of Engines: %d
+                        Passenger Capacity: %d
+                        Landing Gear Configuration: %s
+                        """;
+
+                int wingspan = plane.getWingspan();
+                int cruisingAltitude = plane.getCruisingAltitude();
+                int numOfEngines = plane.getNumberOfEngines();
+                int passengerCapacity = plane.getPassengerCapacity();
+                LandingGearConfig landingGearConfig = plane.getLandingGearConfiguration();
+
+                String result = String.format(stringFormat, wingspan, cruisingAltitude, numOfEngines, passengerCapacity, landingGearConfig);
+
+                return result;
+            }
         }
+
         return "";
     }
 }
