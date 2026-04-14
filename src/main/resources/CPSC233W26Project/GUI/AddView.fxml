@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.SplitPane?>
@@ -28,11 +29,12 @@
             <TextField fx:id="horsepowerField" layoutX="95.0" layoutY="116.0" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="116.0" />
             <TextField fx:id="mileageField" layoutX="68.0" layoutY="146.0" AnchorPane.leftAnchor="68.0" AnchorPane.topAnchor="146.0" />
             <TextField fx:id="yearField" layoutX="128.0" layoutY="176.0" AnchorPane.leftAnchor="128.0" AnchorPane.topAnchor="176.0" />
-            <ComboBox layoutX="95.0" layoutY="206.0" prefWidth="150.0" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="206.0" />
+            <ComboBox fx:id="vehicleTypeDropdown" layoutX="95.0" layoutY="206.0" prefWidth="150.0" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="206.0" />
          </children></AnchorPane>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
          <children>
             <Group fx:id="carFieldsGroup" />
+            <Button fx:id="addVehicleButton" layoutX="198.0" layoutY="358.0" mnemonicParsing="false" onAction="#handleAddVehicle" text="Add Vehicle" AnchorPane.bottomAnchor="14.0" AnchorPane.rightAnchor="14.0" />
          </children></AnchorPane>
   </items>
 </SplitPane>

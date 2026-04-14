@@ -58,6 +58,7 @@ public class DealershipAppController {
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL); // User cannot click on other windows until add view is closed
             stage.showAndWait(); // Window stays open until user closes
+
         } catch (IOException e) {
             return;
         }
