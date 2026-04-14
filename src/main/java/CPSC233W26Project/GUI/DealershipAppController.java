@@ -130,19 +130,13 @@ public class DealershipAppController {
             fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
             File file = fileChooser.showOpenDialog(null);
             Reader.readFile(file,manager);
-            showInfo();
+            refreshVehiclesList();
         }catch(Exception e){
             return;
         }
 
     }
 
-    private void showInfo(){
-        for(Vehicle vehicle: manager.getVehiclesList()){
-            Node node=VehicleRowCreator.createRow(vehicle.getVehicleID(),vehicle.exportFields());
-            infoTable.getChildren().add(node);
-        }
-    }
 
 
 
