@@ -1,22 +1,17 @@
 package CPSC233W26Project.GUI;
 
-import CPSC233W26Project.enums.*;
-import CPSC233W26Project.util.*;
-import CPSC233W26Project.vehicles.*;
+import CPSC233W26Project.vehicles.VehicleManager;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.GridPane;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.stage.FileChooser;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
-import java.io.File;
-import java.util.ArrayList;
+import java.io.IOException;
 
 public class DealershipAppController {
 
@@ -24,65 +19,50 @@ public class DealershipAppController {
     private Button addVehicleButton;
 
     @FXML
-    private Button editVehicle;
-
-    //Has HBox inside for each vehicle.
-    @FXML
-    private VBox infoTable;
+    private Button editVehicleButton;
 
     @FXML
-    private Button removeVehicle;
+    private Button removeVehicleButton;
 
     @FXML
     private TextField searchBar;
 
     @FXML
-    private ChoiceBox<String> searchByDropDown;
+    private ComboBox<String> searchDropdown;
+
+    @FXML
+    private VBox infoTable;
 
     @FXML
     public void initialize() {
-        searchByDropDown.getItems().addAll("ID", "Name");
-        searchByDropDown.setOnAction(event -> {
+        String[] searchOptions = { "All Vehicles", "Car", "Motorcycle", "Truck", "Plane", "Specific" };
+        searchDropdown.getItems().addAll(searchOptions);
 
-        });
+        // Set search bar invisible at the start
+        searchBar.setManaged(false);
+        searchBar.setVisible(false);
     }
 
     @FXML
-    GridPane grid;
+    public void openAddWindow() {
+        try {
+            FXMLLoader loader = new FXMLLoader(AddController.class.getResource("AddView.fxml"));
 
-    private static final VehicleManager manager = VehicleManager.getInstance();
+            Parent root = loader.load();
 
+            // Find AddController and set the entity type to the selected
+            AddController controller = loader.getController();
 
-    /**
-     * Used to create table to display information. Everytime there is a change this function should be run.
-     * This is a basis. It can also be changed gfrom table to grid or whatever works. This sis just to hav eit working right now.
-     */
-    //Definitely Not finished. Will have individual labels still. This is just to work as a basis. Can be edited.
-    @FXML
-    private void createTable() {
-        ArrayList<Vehicle> list = manager.getVehiclesList();
-        StringBuilder sb = new StringBuilder();
-        grid.getChildren().clear();
+            Stage stage = new Stage();
+            controller.setStage(stage); // Sends a reference of the current stage to the controller;
+            stage.setTitle("Add Vehicle");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL); // User cannot click on other windows until add view is closed
+            stage.showAndWait(); // Window stays open until user closes
 
-        for(Vehicle vehicle:list){
-            sb.append(vehicle.toString());
-            sb.append("\n");
+        } catch (IOException e) {
+            return;
         }
-        Label label = new Label(sb.toString());
-        grid.add(label, 0, 0);
-    }
-
-    /**
-     * Menu open file action. 
-     */
-    @FXML
-    private void openFileAction(){
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open File");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
-        File file = fileChooser.showOpenDialog(null);
-        Reader.readFile(file,manager);
-        createTable();
     }
 
     /**
@@ -102,5 +82,13 @@ public class DealershipAppController {
         alert.setTitle("About");
 
         alert.show();
+    }
+
+    /**
+     * Exits the entire application when called
+     */
+    @FXML
+    private void handleQuit() {
+        Platform.exit();
     }
 }

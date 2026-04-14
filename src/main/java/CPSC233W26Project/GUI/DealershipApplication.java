@@ -13,8 +13,8 @@ public class DealershipApplication extends Application {
         getParameters().getRaw();
 
         FXMLLoader fxmlLoader = new FXMLLoader(DealershipApplication.class.getResource("DealershipApp.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 870, 580);
-        primaryStage.setTitle("Hello!");
+        Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
+        primaryStage.setTitle("Vehicle Dealership");
         primaryStage.setScene(scene);
         primaryStage.show();
     }

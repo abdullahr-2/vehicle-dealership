@@ -143,13 +143,13 @@ public class Car extends Vehicle {
     }
 
     /**
-     * Returns all fields of the Car as an array of Strings
+     * Returns all fields of the Car as an array of Strings.
      * <p>
      * This method extends the base getAllFields method by including
-     * the subclass specific fields in addition to the base fields
+     * the subclass specific fields in addition to the base fields.
      * <p>
      * All values are converted to their String representations, making this method
-     * suitable for tasks such as CSV file writing
+     * suitable for tasks such as CSV file writing.
      *
      * @return a String array containing, in order:
      *         type, name, price, horsepower, mileage, manufacturing year,
@@ -157,9 +157,12 @@ public class Car extends Vehicle {
      *         and transmission type
      */
     @Override
-    public String[] getAllFields(){
-        //Get array of inherited fields from Vehicle and add 5 spots for the 5 more fields
-        String [] allFields = Arrays.copyOf(super.getAllFields(),  super.getAllFields().length + 5);
+    public String[] exportFields(){
+        // Base fields inherited from the base Vehicle class
+        String[] baseFields = exportBaseFields();
+
+        // Create a copy of the base fields and add length required for additional fields
+        String[] allFields = Arrays.copyOf(baseFields,  baseFields.length + 5);
 
         allFields[6] = this.getBodyStyle().getDataName();
         allFields[7] = String.valueOf(this.getNumberOfDoors());

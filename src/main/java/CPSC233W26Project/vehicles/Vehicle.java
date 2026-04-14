@@ -1,6 +1,7 @@
 package CPSC233W26Project.vehicles;
 
 import CPSC233W26Project.enums.VehicleType;
+import CPSC233W26Project.interfaces.Exportable;
 
 /*
  * March 25, 2025
@@ -21,7 +22,7 @@ import CPSC233W26Project.enums.VehicleType;
  * (e.g., Car, Truck, Motorcycle, Plane) inherit. It has common attributes such as:
  * name, price, horsepower, mileage, manufacturing year, and type.
  */
-public abstract class Vehicle implements Comparable<Vehicle> {
+public abstract class Vehicle implements Comparable<Vehicle>, Exportable {
 
     // Initialize ID for vehicle's
     private static int counter = 0;
@@ -46,7 +47,7 @@ public abstract class Vehicle implements Comparable<Vehicle> {
         this.manufacturingYear = manufacturingYear;
     }
 
-    // Getters
+    // **----------Getters----------**
 
     /**
      * Get the vehicle's vehicle id.
@@ -90,7 +91,7 @@ public abstract class Vehicle implements Comparable<Vehicle> {
      */
     public int getManufacturingYear() { return manufacturingYear; }
 
-    // Setters (edit methods)
+    // **----------Setters (edit methods)----------**
 
     /**
      * Sets the vehicle's new name.
@@ -191,7 +192,7 @@ public abstract class Vehicle implements Comparable<Vehicle> {
      * @return a String array containing, in order:
      *         type, name, price, horsepower, mileage, and manufacturing year
      */
-    public String[] getAllFields() {
+    protected String[] exportBaseFields() {
         return new String[]{
                 this.getType().getDataName(),
                 this.getName(),
@@ -201,6 +202,16 @@ public abstract class Vehicle implements Comparable<Vehicle> {
                 Integer.toString(this.getManufacturingYear())
         };
     }
+
+    /**
+     * Abstract method implementation from the Exportable interface.
+     * Exports all fields relevant to the specific vehicle,
+     * with each vehicle type having their own specific fields.
+     *
+     * @return all the fields connected to the vehicle
+     */
+    @Override
+    public abstract String[] exportFields();
 
     /**
      * Returns the vehicle's info in a formatted style
