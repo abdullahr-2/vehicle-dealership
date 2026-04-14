@@ -87,7 +87,7 @@
                                   <children>
                               <ComboBox fx:id="searchDropdown" layoutX="95.0" onAction="#handleSearchDropdown" prefHeight="26.0" prefWidth="117.0" promptText="Search Type" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="55.0" />
                                       <Label layoutX="20.0" layoutY="10.0" text="Vehicles" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="15.0" />
-                                      <TextField fx:id="searchBar" layoutX="20.0" layoutY="55.0" promptText="ID: Name" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="55.0" />
+                                      <TextField fx:id="searchBar" layoutX="20.0" layoutY="55.0" promptText="ID:Name (exactly)" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="55.0" />
 
                                       <VBox fx:id="infoTable" layoutX="10.0" layoutY="96.0" prefHeight="424.0" prefWidth="727.0" spacing="5.0">
                                           <children>

@@ -57,6 +57,13 @@ public class DealershipAppController {
         // Set search bar invisible at the start
         searchBar.setManaged(false);
         searchBar.setVisible(false);
+
+        // Always make sure the current filter is applied when 'Specific' is selected
+        searchBar.setOnAction(event -> {
+            if (currentFilter.equals("SPECIFIC")) {
+                applyCurrentFilter();
+            }
+        });
     }
 
     /**
@@ -137,9 +144,17 @@ public class DealershipAppController {
 
         switch (currentFilter) {
             case "ALL VEHICLES" -> {
+                // Make search bar invisible
+                searchBar.setVisible(false);
+                searchBar.setManaged(false);
+
                 filtered.addAll(allVehicles);
             }
             case "CAR" -> {
+                // Make search bar invisible
+                searchBar.setVisible(false);
+                searchBar.setManaged(false);
+
                 for (Vehicle vehicle : allVehicles) {
                     if (vehicle instanceof Car) {
                         filtered.add(vehicle);
@@ -147,6 +162,10 @@ public class DealershipAppController {
                 }
             }
             case "MOTORCYCLE" -> {
+                // Make search bar invisible
+                searchBar.setVisible(false);
+                searchBar.setManaged(false);
+
                 for (Vehicle vehicle : allVehicles) {
                     if (vehicle instanceof Motorcycle) {
                         filtered.add(vehicle);
@@ -154,6 +173,10 @@ public class DealershipAppController {
                 }
             }
             case "TRUCK" -> {
+                // Make search bar invisible
+                searchBar.setVisible(false);
+                searchBar.setManaged(false);
+
                 for (Vehicle vehicle : allVehicles) {
                     if (vehicle instanceof Truck) {
                         filtered.add(vehicle);
@@ -161,6 +184,10 @@ public class DealershipAppController {
                 }
             }
             case "PLANE" -> {
+                // Make search bar invisible
+                searchBar.setVisible(false);
+                searchBar.setManaged(false);
+
                 for (Vehicle vehicle : allVehicles) {
                     if (vehicle instanceof Plane) {
                         filtered.add(vehicle);
@@ -168,11 +195,68 @@ public class DealershipAppController {
                 }
             }
             case "SPECIFIC" -> {
-                System.out.println("Specific");
+                // Make search bar visible
+                searchBar.setVisible(true);
+                searchBar.setManaged(true);
+
+                Vehicle foundVehicle = handleSpecificSearch(allVehicles);
+
+                if (foundVehicle != null) {
+                    filtered.add(foundVehicle);
+                }
             }
         }
 
         refreshVehiclesList(filtered);
+    }
+
+    /**
+     * Handles the vehicle search when a specific search input is inputted.
+     *
+     * @param allVehicles the list of all currently registered vehicles
+     */
+    private Vehicle handleSpecificSearch(ArrayList<Vehicle> allVehicles) {
+        String input = searchBar.getText();
+
+        if (input == null) {
+            return null;
+        }
+
+        // Removes leading/trailing space
+        input = input.trim();
+
+        // Validate format
+        if (!input.contains(":")) {
+            return null;
+        }
+
+        // Splits only into 2 parts, in case the name has colon in it
+        String[] parts = input.split(":", 2);
+
+        if (parts.length != 2) {
+            return null;
+        }
+
+        String idPart = parts[0].trim();
+        String namePart = parts[1].trim();
+
+        // Validate ID
+        int id;
+        try {
+            id = Integer.parseInt(idPart);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+
+        // Find vehicle
+        for (Vehicle vehicle : allVehicles) {
+            if (vehicle.getVehicleID() == id && vehicle.getName().trim().equalsIgnoreCase(namePart.trim())) {
+                System.out.printf("%d:%s", id, namePart);
+                return vehicle;
+            }
+        }
+
+        return null;
     }
 
     /**
