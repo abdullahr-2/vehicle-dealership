@@ -113,6 +113,21 @@ public class DealershipAppController {
     }
 
     /**
+     * Handles behaviour when a row is clicked while a radio button (edit or remove) is selected.
+     * <p>
+     * Changes/deletes vehicles in the system and refreshes the current list.
+     *
+     * @param vehicle the Vehicle that the row click is affecting
+     */
+    public void handleRowClick(Vehicle vehicle) {
+        if (removeVehicleRadio.isSelected()) {
+            manager.deleteVehicle(vehicle.getVehicleID());
+        }
+
+        applyCurrentFilter();
+    }
+
+    /**
      * Changes the text in the details area.
      *
      * @param text the text being put in the details area

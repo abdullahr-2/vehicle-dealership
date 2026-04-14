@@ -47,6 +47,10 @@ public class VehicleRowUI {
                 row.setOnMouseExited(mouseEvent -> {
                     row.setStyle("-fx-background-color: transparent;");
                 });
+
+                row.setOnMouseClicked(mouseEvent -> {
+                    appController.handleRowClick(vehicle);
+                });
             }
 
             return row;
