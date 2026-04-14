@@ -1,11 +1,8 @@
 package CPSC233W26Project.GUI;
 
-import CPSC233W26Project.enums.BodyStyle;
-import CPSC233W26Project.enums.TransmissionType;
-import CPSC233W26Project.enums.VehicleType;
-import CPSC233W26Project.vehicles.Car;
-import CPSC233W26Project.vehicles.Vehicle;
-import CPSC233W26Project.vehicles.VehicleManager;
+import CPSC233W26Project.enums.*;
+import CPSC233W26Project.vehicles.*;
+
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Alert;
@@ -57,6 +54,22 @@ public class AddController {
     @FXML
     private ComboBox<String> transmissionDropdown;
 
+    // Motorcycle fields
+    @FXML
+    private Group motorcycleFieldsGroup;
+
+    @FXML
+    private ComboBox<String> handleBarDropdown;
+
+    @FXML
+    private TextField seatHeightField;
+
+    @FXML
+    private TextField wheelbaseField;
+
+    @FXML
+    private ComboBox<String> fairingDropdown;
+
     // Reference to current stage
     private Stage stage;
 
@@ -81,6 +94,9 @@ public class AddController {
         carFieldsGroup.setManaged(false);
         carFieldsGroup.setVisible(false);
 
+        motorcycleFieldsGroup.setManaged(false);
+        motorcycleFieldsGroup.setVisible(false);
+
         String[] vehicleTypeOptions = { "Car", "Motorcycle", "Truck", "Plane" };
         vehicleTypeDropdown.getItems().addAll(vehicleTypeOptions);
 
@@ -89,6 +105,12 @@ public class AddController {
 
         String[] transmissionOptions = { "Manual", "Automatic" };
         transmissionDropdown.getItems().addAll(transmissionOptions);
+
+        String[] handleBarStyleOptions = { "Apes", "Mini_Apes", "Drag", "Motocross" };
+        handleBarDropdown.getItems().addAll(handleBarStyleOptions);
+
+        String[] fairingOptions = { "Full", "Half", "Quarter", "Belly" };
+        fairingDropdown.getItems().addAll(fairingOptions);
     }
 
     /**
@@ -191,7 +213,31 @@ public class AddController {
                     vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numOfDoors, seatCapacity, trunkCapacity, transmissionType);
                 }
                 case VehicleType.MOTORCYCLE -> {
-                    System.out.println("Creating motorcycle");
+                    HandleBarStyle handleBarStyle = HandleBarStyle.fromDataName(handleBarDropdown.getValue().toUpperCase());
+                    int seatHeight = Integer.parseInt(seatHeightField.getText());
+                    int wheelbase = Integer.parseInt(wheelbaseField.getText());
+                    Fairing fairingType = Fairing.fromDataName(fairingDropdown.getValue().toUpperCase());
+
+                    if (seatHeight <= 0) {
+                        String errorMessage = "Seat height must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+                    if (wheelbase <= 0) {
+                        String errorMessage = "Wheelbase must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+
+                    vehicle = new Motorcycle(name, price, horsepower,mileage,manufacturingYear, handleBarStyle, seatHeight, wheelbase, fairingType);
                 }
                 case VehicleType.TRUCK -> {
                     System.out.println("Creating truck");
@@ -240,7 +286,8 @@ public class AddController {
                 carFieldsGroup.setVisible(true);
             }
             case MOTORCYCLE -> {
-                System.out.println("Chosen" + selectedType);
+                motorcycleFieldsGroup.setManaged(true);
+                motorcycleFieldsGroup.setVisible(true);
             }
             case TRUCK -> {
                 System.out.println("Chosen" + selectedType);

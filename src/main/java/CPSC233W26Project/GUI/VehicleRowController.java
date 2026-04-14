@@ -32,6 +32,7 @@ public class VehicleRowController {
         horsepowerLabel.setText(vehicleInfo[3]);
         mileageLabel.setText(vehicleInfo[4]);
         yearLabel.setText(vehicleInfo[5]);
+        specialLabel.setText("Hover to see");
     }
 
     /**
