@@ -34,4 +34,27 @@ public class VehicleRowCreator {
             throw new RuntimeException(e);
         }
     }
+
+    /**
+     * Creates the vehicle info header
+     *
+     * @return the info header node
+     */
+    public static Node createHeader() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    VehicleRowCreator.class.getResource("VehicleRow.fxml")
+            );
+
+            Node row = loader.load();
+
+            VehicleRowController controller = loader.getController();
+            controller.setHeader();
+
+            return row;
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

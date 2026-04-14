@@ -22,7 +22,7 @@ public class VehicleRowController {
     @FXML
     private Label yearLabel;
     @FXML
-    private Label speialLabel;
+    private Label specialLabel;
 
     public void setData(int id, String[] vehicleInfo) {
         idLabel.setText(String.valueOf(id));
@@ -32,5 +32,19 @@ public class VehicleRowController {
         horsepowerLabel.setText(vehicleInfo[3]);
         mileageLabel.setText(vehicleInfo[4]);
         yearLabel.setText(vehicleInfo[5]);
+    }
+
+    /**
+     * Change the text labels for info header
+     */
+    public void setHeader() {
+        idLabel.setText("ID");
+        typeLabel.setText("Type");
+        nameLabel.setText("Name");
+        priceLabel.setText("Price");
+        horsepowerLabel.setText("Horsepower");
+        mileageLabel.setText("Mileage");
+        yearLabel.setText("Year");
+        specialLabel.setText("Special");
     }
 }

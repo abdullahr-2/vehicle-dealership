@@ -60,7 +60,18 @@ public class AddController {
     // Reference to current stage
     private Stage stage;
 
+    private DealershipAppController dealershipAppController;
+
     private static final VehicleManager manager = VehicleManager.getInstance();
+
+    /**
+     * Sets the reference to the dealership app controller.
+     *
+     * @param controller the dealership app controller
+     */
+    public void setDealershipAppController(DealershipAppController controller) {
+        this.dealershipAppController = controller;
+    }
 
     /**
      * Initialize vehicle field dropdown values and set all unnecessary groups invisible
@@ -202,6 +213,8 @@ public class AddController {
 
             System.out.println("Vehicle created!");
             manager.addVehicle(vehicle);
+            dealershipAppController.refreshVehiclesList();
+
             stage.close();
 
         } catch (Exception e) {
