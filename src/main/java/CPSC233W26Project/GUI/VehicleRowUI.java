@@ -23,6 +23,10 @@ public class VehicleRowUI {
      */
     public static Node createRow(Vehicle vehicle, DealershipAppController appController) {
         try {
+            if (vehicle == null) {
+                return null;
+            }
+
             FXMLLoader loader = new FXMLLoader(
                     VehicleRowUI.class.getResource("VehicleRow.fxml")
             );
@@ -32,17 +36,17 @@ public class VehicleRowUI {
             VehicleRowController rowController = loader.getController();
             rowController.setData(vehicle);
 
-            if (vehicle != null && appController != null) {
+            if (appController != null) {
                 row.setOnMouseEntered(mouseEvent -> {
+                    row.setStyle("-fx-background-color: #e0e0e0;");
+
                     String details = rowController.getSpecialInfo(vehicle);
                     appController.setDetailsArea(details);
                 });
 
-                /* Reset details text area
                 row.setOnMouseExited(mouseEvent -> {
-                    appController.setDetailsArea("");
+                    row.setStyle("-fx-background-color: transparent;");
                 });
-                 */
             }
 
             return row;

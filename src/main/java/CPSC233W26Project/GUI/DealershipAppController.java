@@ -6,6 +6,7 @@ import CPSC233W26Project.vehicles.*;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -78,7 +79,10 @@ public class DealershipAppController {
 
         // Add all vehicles
         for (Vehicle vehicle : vehiclesList) {
-            infoTable.getChildren().add(VehicleRowUI.createRow(vehicle, this));
+            Node createdRow = VehicleRowUI.createRow(vehicle, this);
+            if (createdRow != null) {
+                infoTable.getChildren().add(createdRow);
+            }
         }
     }
 
