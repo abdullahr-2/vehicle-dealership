@@ -284,7 +284,6 @@ public class DealershipAppController {
         // Find vehicle
         for (Vehicle vehicle : allVehicles) {
             if (vehicle.getVehicleID() == id && vehicle.getName().trim().equalsIgnoreCase(namePart.trim())) {
-                System.out.printf("%d:%s", id, namePart);
                 return vehicle;
             }
         }
@@ -327,6 +326,31 @@ public class DealershipAppController {
         double averagePrice = manager.getAveragePrice();
 
         detailsTextArea.setText(String.format("Average Price: $%.2f", averagePrice));
+    }
+
+    @FXML
+    private void displayTop3Expensive() {
+        String displayString = "";
+
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, true);
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            double price = vehicle.getPrice();
+
+            String line = String.format("%d. %s(%d): $%.2f %n", ++counter, name, id, price);
+
+            displayString = displayString + line;
+        }
+
+        detailsTextArea.setText(displayString);
     }
 
     /**

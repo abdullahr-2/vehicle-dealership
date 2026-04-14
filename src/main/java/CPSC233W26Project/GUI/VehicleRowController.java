@@ -84,7 +84,7 @@ public class VehicleRowController {
             case CAR -> {
                 Car car = (Car) vehicle;
                 stringFormat = """
-                        %d: %s Special Attributes
+                        %s(%d) Special Attributes
                         Body Style: %s
                         Number of Doors: %d
                         Seating Capacity: %d
@@ -98,14 +98,14 @@ public class VehicleRowController {
                 int trunkCapacity = car.getTrunkCapacity();
                 TransmissionType transmissionType = car.getTransmissionType();
 
-                String result = String.format(stringFormat, id, name, bodyStyle, numOfDoors, seatingCapacity, trunkCapacity, transmissionType);
+                String result = String.format(stringFormat, name, id, bodyStyle, numOfDoors, seatingCapacity, trunkCapacity, transmissionType);
 
                 return result;
             }
             case MOTORCYCLE -> {
                 Motorcycle motorcycle = (Motorcycle) vehicle;
                 stringFormat = """
-                        %d: %s Special Attributes
+                        %s(%d) Special Attributes
                         Handle Bar Style: %s
                         Seat Height: %d in
                         Wheelbase: %d in
@@ -117,14 +117,14 @@ public class VehicleRowController {
                 int wheelbase = motorcycle.getWheelbase();
                 Fairing fairingType = motorcycle.getFairingType();
 
-                String result = String.format(stringFormat, id, name, handleBarStyle, seatHeight, wheelbase, fairingType);
+                String result = String.format(stringFormat, name, id, handleBarStyle, seatHeight, wheelbase, fairingType);
 
                 return result;
             }
             case TRUCK -> {
                 Truck truck = (Truck) vehicle;
                 stringFormat = """
-                        %d: %s Special Attributes
+                        %s(%d) Special Attributes
                         Cargo Bed Size: %s
                         Towing Capacity: %d lbs
                         Payload Capacity (in lbs): %d lbs
@@ -136,14 +136,14 @@ public class VehicleRowController {
                 int payloadCapacity = truck.getPayloadCapacity();
                 AxleConfiguration axleConfiguration = truck.getAxleConfiguration();
 
-                String result = String.format(stringFormat, id, name, bedSize, towingCapacity, payloadCapacity, axleConfiguration);
+                String result = String.format(stringFormat, name, id, bedSize, towingCapacity, payloadCapacity, axleConfiguration);
 
                 return result;
             }
             case PLANE -> {
                 Plane plane = (Plane) vehicle;
                 stringFormat = """
-                        %d: %s Special Attributes
+                        %s(%d) Special Attributes
                         Wingspan: %d ft
                         Cruising Altitude: %d ft
                         Number of Engines: %d
@@ -157,7 +157,7 @@ public class VehicleRowController {
                 int passengerCapacity = plane.getPassengerCapacity();
                 LandingGearConfig landingGearConfig = plane.getLandingGearConfiguration();
 
-                String result = String.format(stringFormat, id, name, wingspan, cruisingAltitude, numOfEngines, passengerCapacity, landingGearConfig);
+                String result = String.format(stringFormat, name, id, wingspan, cruisingAltitude, numOfEngines, passengerCapacity, landingGearConfig);
 
                 return result;
             }
