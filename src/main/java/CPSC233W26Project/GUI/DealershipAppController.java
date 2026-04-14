@@ -1,5 +1,6 @@
 package CPSC233W26Project.GUI;
 
+import CPSC233W26Project.enums.VehicleType;
 import CPSC233W26Project.util.*;
 import CPSC233W26Project.vehicles.*;
 
@@ -286,6 +287,29 @@ public class DealershipAppController {
         }
 
         return null;
+    }
+
+    // **---------- STATISTICS BUTTONS ----------**
+
+    @FXML
+    private void displayVehicleCount() {
+        String displayFormat = """
+                Total: %d
+                Car: %d
+                Motorcycle: %d
+                Truck: %d
+                Plane: %d
+                """;
+
+        int totalCount = manager.getVehicleCount();
+        int carCount = manager.getVehicleCountByType(VehicleType.CAR);
+        int motorcycleCount = manager.getVehicleCountByType(VehicleType.MOTORCYCLE);
+        int truckCount = manager.getVehicleCountByType(VehicleType.TRUCK);
+        int planeCount = manager.getVehicleCountByType(VehicleType.PLANE);
+
+        String result = String.format(displayFormat, totalCount, carCount, motorcycleCount, truckCount, planeCount);
+
+        detailsTextArea.setText(result);
     }
 
     /**

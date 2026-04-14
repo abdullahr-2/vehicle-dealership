@@ -140,7 +140,7 @@
                               <TextArea fx:id="detailsTextArea" layoutX="20.0" layoutY="52.0" prefHeight="200.0" prefWidth="235.0" promptText="This is where the stats will be." AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
                               <Group fx:id="statisticsGroup" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="300.0">
                                  <children>
-                                    <Button fx:id="displayCountButton" text="Display Vehicle Count">
+                                    <Button fx:id="displayCountButton" onAction="#displayVehicleCount" text="Display Vehicle Count">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
