@@ -39,12 +39,20 @@ public class VehicleRowController {
      */
     public void setHeader() {
         idLabel.setText("ID");
+        idLabel.setStyle("-fx-font-weight: bold;");
         typeLabel.setText("Type");
+        typeLabel.setStyle("-fx-font-weight: bold;");
         nameLabel.setText("Name");
+        nameLabel.setStyle("-fx-font-weight: bold;");
         priceLabel.setText("Price");
+        priceLabel.setStyle("-fx-font-weight: bold;");
         horsepowerLabel.setText("Horsepower");
+        horsepowerLabel.setStyle("-fx-font-weight: bold;");
         mileageLabel.setText("Mileage");
+        mileageLabel.setStyle("-fx-font-weight: bold;");
         yearLabel.setText("Year");
+        yearLabel.setStyle("-fx-font-weight: bold;");
         specialLabel.setText("Special");
+        specialLabel.setStyle("-fx-font-weight: bold;");
     }
 }
