@@ -3,10 +3,10 @@ package CPSC233W26Project.GUI;
 import CPSC233W26Project.util.Reader;
 import CPSC233W26Project.vehicles.Vehicle;
 import CPSC233W26Project.vehicles.VehicleManager;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -38,6 +38,10 @@ public class DealershipAppController {
     @FXML
     private VBox infoTable;
 
+    // Statistics
+    @FXML
+    private TextArea detailsTextArea;
+
     private static final VehicleManager manager = VehicleManager.getInstance();
 
     @FXML
@@ -60,11 +64,11 @@ public class DealershipAppController {
         infoTable.getChildren().clear();
 
         // Re-add header row
-        infoTable.getChildren().add(VehicleRowCreator.createHeader());
+        infoTable.getChildren().add(VehicleRowUI.createHeader());
 
         // Add all vehicles
         for (Vehicle vehicle : manager.getVehiclesList()) {
-            infoTable.getChildren().add(VehicleRowCreator.createRow(vehicle.getVehicleID(), vehicle.exportFields()));
+            infoTable.getChildren().add(VehicleRowUI.createRow(vehicle, this));
         }
     }
 
@@ -95,6 +99,15 @@ public class DealershipAppController {
     }
 
     /**
+     * Changes the text in the details area.
+     *
+     * @param text the text being put in the details area
+     */
+    public void setDetailsArea(String text) {
+        detailsTextArea.setText(text);
+    }
+
+    /**
      * Opens the About pop-up window when called
      */
     @FXML
@@ -120,7 +133,6 @@ public class DealershipAppController {
     private void handleQuit() {
         Platform.exit();
     }
-
 
     @FXML
     private void openFileAction(){

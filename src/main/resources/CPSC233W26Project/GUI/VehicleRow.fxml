@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
 
-<HBox xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CPSC233W26Project.GUI.VehicleRowController">
+<HBox fx:id="rootRow" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CPSC233W26Project.GUI.VehicleRowController">
 
     <children>
         <Label fx:id="idLabel" prefHeight="25.0" prefWidth="35.0" style="-fx-border-color: black;" text="ID" />

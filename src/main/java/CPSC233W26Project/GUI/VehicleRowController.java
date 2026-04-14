@@ -1,12 +1,17 @@
 package CPSC233W26Project.GUI;
 
+import CPSC233W26Project.enums.*;
+import CPSC233W26Project.vehicles.*;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 
 /**
  * Controller for vehicle info rows
  */
 public class VehicleRowController {
+
     @FXML
     private Label idLabel;
     @FXML
@@ -24,14 +29,19 @@ public class VehicleRowController {
     @FXML
     private Label specialLabel;
 
-    public void setData(int id, String[] vehicleInfo) {
-        idLabel.setText(String.valueOf(id));
-        typeLabel.setText(vehicleInfo[0]);
-        nameLabel.setText(vehicleInfo[1]);
-        priceLabel.setText(vehicleInfo[2]);
-        horsepowerLabel.setText(vehicleInfo[3]);
-        mileageLabel.setText(vehicleInfo[4]);
-        yearLabel.setText(vehicleInfo[5]);
+    /**
+     * Set each label to a vehicle's corresponding attribute.
+     *
+     * @param vehicle the Vehicle having its info stored
+     */
+    public void setData(Vehicle vehicle) {
+        idLabel.setText(String.valueOf(vehicle.getVehicleID()));
+        typeLabel.setText(vehicle.getType().toString());
+        nameLabel.setText(vehicle.getName());
+        priceLabel.setText(String.valueOf(vehicle.getPrice()));
+        horsepowerLabel.setText(String.valueOf(vehicle.getHorsepower()));
+        mileageLabel.setText(String.valueOf(vehicle.getMileage()));
+        yearLabel.setText(String.valueOf(vehicle.getManufacturingYear()));
         specialLabel.setText("Hover to see");
     }
 
@@ -55,5 +65,58 @@ public class VehicleRowController {
         yearLabel.setStyle("-fx-font-weight: bold;");
         specialLabel.setText("Special");
         specialLabel.setStyle("-fx-font-weight: bold;");
+    }
+
+    /**
+     * Gets the special attributes of a vehicle formatted into a String.
+     *
+     * @param vehicle the Vehicle that is having its data printed
+     * @return the String containing the special attributes
+     */
+    public String getSpecialInfo(Vehicle vehicle) {
+        VehicleType vehicleType = vehicle.getType();
+        String stringFormat;
+
+        switch (vehicleType) {
+            case CAR -> {
+                Car car = (Car) vehicle;
+                stringFormat = """
+                        Body Style: %s
+                        Number of Doors: %d
+                        Seating Capacity: %d
+                        Trunk Capacity (in liters): %d
+                        Transmission: %s
+                        """;
+
+                BodyStyle bodyStyle = car.getBodyStyle();
+                int numOfDoors = car.getNumberOfDoors();
+                int seatingCapacity = car.getSeatingCapacity();
+                int trunkCapacity = car.getTrunkCapacity();
+                TransmissionType transmissionType = car.getTransmissionType();
+
+                String result = String.format(stringFormat, bodyStyle, numOfDoors, seatingCapacity, trunkCapacity, transmissionType);
+
+                return result;
+            }
+            case MOTORCYCLE -> {
+                Motorcycle motorcycle = (Motorcycle) vehicle;
+                stringFormat = """
+                        Handle Bar Style: %s
+                        Seat Height (in inches): %d
+                        Wheelbase (in inches): %d
+                        Fairing Type: %s
+                        """;
+
+                HandleBarStyle handleBarStyle = motorcycle.getHandleBarStyle();
+                int seatHeight = motorcycle.getSeatHeight();;
+                int wheelbase = motorcycle.getWheelbase();
+                Fairing fairingType = motorcycle.getFairingType();
+
+                String result = String.format(stringFormat, handleBarStyle, seatHeight, wheelbase, fairingType);
+
+                return result;
+            }
+        }
+        return "";
     }
 }
