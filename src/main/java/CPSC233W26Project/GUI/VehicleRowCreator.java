@@ -27,7 +27,8 @@ public class VehicleRowCreator {
 
             VehicleRowController controller = loader.getController();
             controller.setData(vehicleID, vehicleInfo);
-
+            row.setOnMouseEntered(event -> row.setStyle("-fx-background-color: #e0e0e0;"));
+            row.setOnMouseExited(event -> row.setStyle("-fx-background-color: transparent;"));
             return row;
 
         } catch (IOException e) {
