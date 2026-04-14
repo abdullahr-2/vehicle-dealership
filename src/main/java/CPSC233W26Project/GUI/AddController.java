@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
@@ -46,6 +47,12 @@ public class AddController {
     public void initialize() {
         String[] vehicleTypeOptions = { "Car", "Motorcycle", "Truck", "Plane" };
         vehicleTypeDropdown.getItems().addAll(vehicleTypeOptions);
+        vehicleTypeDropdown.setOnAction(event -> {addSpecialFields(vehicleTypeDropdown.getValue());});
+        specialLabelOne.setVisible(false);
+        specialLabelTwo.setVisible(false);
+        specialLabelThree.setVisible(false);
+        specialLabelFour.setVisible(false);
+        specialLabelFive.setVisible(false);
     }
 
     /**
@@ -136,6 +143,57 @@ public class AddController {
         }
     }
 
+
+    void addSpecialFields(String type) {
+        switch (type) {
+            case "Car"->{
+                carSpecial();
+            }
+            case "Motorcycle"->{}
+            default -> {}
+        }
+    }
+
+
+    @FXML
+    private Label specialLabelOne;
+    @FXML
+    private Label specialLabelTwo;
+    @FXML
+    private Label specialLabelThree;
+    @FXML
+    private Label specialLabelFour;
+    @FXML
+    private Label specialLabelFive;
+
+    private void carSpecial(){
+        specialLabelOne.setVisible(true);
+        specialLabelTwo.setVisible(true);
+        specialLabelThree.setVisible(true);
+        specialLabelFour.setVisible(true);
+        specialLabelFive.setVisible(true);
+        specialLabelOne.setText("Body Style");
+        specialLabelTwo.setText("Number of Doors");
+        specialLabelThree.setText("Seating Capacity");
+        specialLabelFour.setText("Trunk Capacity");
+        specialLabelFive.setText("Transmission Type");
+    }
+
+    void setFourSpecial(){
+        specialLabelOne.setVisible(true);
+        specialLabelTwo.setVisible(true);
+        specialLabelThree.setVisible(true);
+        specialLabelFour.setVisible(true);
+    }
+
+    void setFiveSpecial(){
+        setFourSpecial();
+        specialLabelFive.setVisible(true);
+    }
+
+    private void motorcycleSpecial(){
+
+    }
 
 
 }
