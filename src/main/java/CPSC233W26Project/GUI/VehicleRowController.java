@@ -22,7 +22,7 @@ public class VehicleRowController {
     @FXML
     private Label yearLabel;
     @FXML
-    private Label speialLabel;
+    private Label specialLabel;
 
     public void setData(int id, String[] vehicleInfo) {
         idLabel.setText(String.valueOf(id));

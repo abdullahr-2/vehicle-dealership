@@ -77,6 +77,7 @@ public class AddController {
                 alert.setTitle("Error");
 
                 alert.show();
+//                priceField.setStyle("-fx-text-fill: red;");
                 return;
             }
             if (horsepower <= 0) {
