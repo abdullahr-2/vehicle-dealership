@@ -314,6 +314,9 @@ public class DealershipAppController {
         detailsTextArea.setText(result);
     }
 
+    /**
+     * Displays the average mileage in the details text area
+     */
     @FXML
     private void displayAverageMileage() {
         double averageMileage = manager.getAverageMileage();
@@ -321,6 +324,9 @@ public class DealershipAppController {
         detailsTextArea.setText(String.format("Average Mileage: %.0f", averageMileage));
     }
 
+    /**
+     * Displays the average price in the details text area
+     */
     @FXML
     private void displayAveragePrice() {
         double averagePrice = manager.getAveragePrice();
@@ -328,11 +334,42 @@ public class DealershipAppController {
         detailsTextArea.setText(String.format("Average Price: $%.2f", averagePrice));
     }
 
+    /**
+     * Displays the top three most expensive vehicles in the details text area
+     */
     @FXML
     private void displayTop3Expensive() {
         String displayString = "";
 
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, true);
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            double price = vehicle.getPrice();
+
+            String line = String.format("%d. %s(%d): $%.2f %n", ++counter, name, id, price);
+
+            displayString = displayString + line;
+        }
+
+        detailsTextArea.setText(displayString);
+    }
+
+    /**
+     * Displays the top three cheapest vehicles in the details text area
+     */
+    @FXML
+    private void displayTop3Cheapest() {
+        String displayString = "";
+
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, false);
 
         if (top3IDs.isEmpty()) {
             return;
