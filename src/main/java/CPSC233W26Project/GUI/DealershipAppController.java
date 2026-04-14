@@ -118,6 +118,9 @@ public class DealershipAppController {
             // Upon success in adding, make statistics buttons visible
             statisticsGroup.setVisible(true);
             statisticsGroup.setManaged(true);
+
+            // Clear details field after adding
+            detailsTextArea.clear();
         } catch (IOException e) {
             return;
         }
@@ -310,6 +313,13 @@ public class DealershipAppController {
         String result = String.format(displayFormat, totalCount, carCount, motorcycleCount, truckCount, planeCount);
 
         detailsTextArea.setText(result);
+    }
+
+    @FXML
+    private void displayAverageMileage() {
+        double averageMileage = manager.getAverageMileage();
+
+        detailsTextArea.setText(String.format("Average Mileage: %.0f", averageMileage));
     }
 
     /**
