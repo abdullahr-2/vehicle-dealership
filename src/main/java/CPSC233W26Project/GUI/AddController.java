@@ -70,6 +70,22 @@ public class AddController {
     @FXML
     private ComboBox<String> fairingDropdown;
 
+    // Truck fields
+    @FXML
+    private Group truckFieldsGroup;
+
+    @FXML
+    private ComboBox<String> bedSizeDropdown;
+
+    @FXML
+    private TextField towingCapField;
+
+    @FXML
+    private TextField payloadCapField;
+
+    @FXML
+    private ComboBox<String> axleConfigDropdown;
+
     // Reference to current stage
     private Stage stage;
 
@@ -97,6 +113,9 @@ public class AddController {
         motorcycleFieldsGroup.setManaged(false);
         motorcycleFieldsGroup.setVisible(false);
 
+        truckFieldsGroup.setManaged(false);
+        truckFieldsGroup.setVisible(false);
+
         String[] vehicleTypeOptions = { "Car", "Motorcycle", "Truck", "Plane" };
         vehicleTypeDropdown.getItems().addAll(vehicleTypeOptions);
 
@@ -111,6 +130,12 @@ public class AddController {
 
         String[] fairingOptions = { "Full", "Half", "Quarter", "Belly" };
         fairingDropdown.getItems().addAll(fairingOptions);
+
+        String[] bedSizeOptions = { "Short", "Standard", "Long"};
+        bedSizeDropdown.getItems().addAll(bedSizeOptions);
+
+        String[] axleConfigOptions = { "Four By Two", "Six By Two", "Six By Four", "Eight By Four" };
+        axleConfigDropdown.getItems().addAll(axleConfigOptions);
     }
 
     /**
@@ -176,11 +201,11 @@ public class AddController {
 
             switch (vehicleType) {
                 case VehicleType.CAR -> {
-                    BodyStyle bodyStyle = BodyStyle.fromDataName(bodyStyleDropdown.getValue().toUpperCase());
-                    int numOfDoors = Integer.parseInt(numOfDoorsField.getText());
-                    int seatCapacity = Integer.parseInt(seatCapacityField.getText());
-                    int trunkCapacity = Integer.parseInt(trunkCapacityField.getText());
-                    TransmissionType transmissionType = TransmissionType.fromDataName(transmissionDropdown.getValue().toUpperCase());
+                    BodyStyle bodyStyle = BodyStyle.fromDataName(bodyStyleDropdown.getValue().strip().toUpperCase());
+                    int numOfDoors = Integer.parseInt(numOfDoorsField.getText().strip());
+                    int seatCapacity = Integer.parseInt(seatCapacityField.getText().strip());
+                    int trunkCapacity = Integer.parseInt(trunkCapacityField.getText().strip());
+                    TransmissionType transmissionType = TransmissionType.fromDataName(transmissionDropdown.getValue().strip().toUpperCase());
 
                     if (numOfDoors <= 0) {
                         String errorMessage = "Number of doors must be greater than 0!";
@@ -213,10 +238,10 @@ public class AddController {
                     vehicle = new Car(name, price, horsepower, mileage, manufacturingYear, bodyStyle, numOfDoors, seatCapacity, trunkCapacity, transmissionType);
                 }
                 case VehicleType.MOTORCYCLE -> {
-                    HandleBarStyle handleBarStyle = HandleBarStyle.fromDataName(handleBarDropdown.getValue().toUpperCase());
-                    int seatHeight = Integer.parseInt(seatHeightField.getText());
-                    int wheelbase = Integer.parseInt(wheelbaseField.getText());
-                    Fairing fairingType = Fairing.fromDataName(fairingDropdown.getValue().toUpperCase());
+                    HandleBarStyle handleBarStyle = HandleBarStyle.fromDataName(handleBarDropdown.getValue().strip().toUpperCase());
+                    int seatHeight = Integer.parseInt(seatHeightField.getText().strip());
+                    int wheelbase = Integer.parseInt(wheelbaseField.getText().strip());
+                    Fairing fairingType = Fairing.fromDataName(fairingDropdown.getValue().strip().toUpperCase());
 
                     if (seatHeight <= 0) {
                         String errorMessage = "Seat height must be greater than 0!";
@@ -240,7 +265,31 @@ public class AddController {
                     vehicle = new Motorcycle(name, price, horsepower,mileage,manufacturingYear, handleBarStyle, seatHeight, wheelbase, fairingType);
                 }
                 case VehicleType.TRUCK -> {
-                    System.out.println("Creating truck");
+                    BedSize cargoBedSize = BedSize.fromDataName(bedSizeDropdown.getValue().strip().toUpperCase());
+                    int towingCapacity = Integer.parseInt(towingCapField.getText().strip());
+                    int payloadCapacity = Integer.parseInt(payloadCapField.getText().strip());
+                    AxleConfiguration axleConfiguration = AxleConfiguration.fromDataName(axleConfigDropdown.getValue().replace(" ", "").toUpperCase());
+
+                    if (towingCapacity <= 0) {
+                        String errorMessage = "Towing capacity must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+                    if (payloadCapacity <= 0) {
+                        String errorMessage = "Payload capacity must be greater than 0!";
+
+                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                        alert.setTitle("Error");
+
+                        alert.show();
+                        return;
+                    }
+
+                    vehicle = new Truck(name, price, horsepower, mileage, manufacturingYear, cargoBedSize, towingCapacity, payloadCapacity, axleConfiguration);
                 }
                 case VehicleType.PLANE -> {
                     System.out.println("Creating plane");
@@ -282,15 +331,34 @@ public class AddController {
 
         switch (selectedType) {
             case CAR -> {
+                motorcycleFieldsGroup.setManaged(false);
+                motorcycleFieldsGroup.setVisible(false);
+
+                truckFieldsGroup.setManaged(false);
+                truckFieldsGroup.setVisible(false);
+
                 carFieldsGroup.setManaged(true);
                 carFieldsGroup.setVisible(true);
             }
             case MOTORCYCLE -> {
+                carFieldsGroup.setManaged(false);
+                carFieldsGroup.setVisible(false);
+
+                truckFieldsGroup.setManaged(false);
+                truckFieldsGroup.setVisible(false);
+
                 motorcycleFieldsGroup.setManaged(true);
                 motorcycleFieldsGroup.setVisible(true);
             }
             case TRUCK -> {
-                System.out.println("Chosen" + selectedType);
+                carFieldsGroup.setManaged(false);
+                carFieldsGroup.setVisible(false);
+
+                motorcycleFieldsGroup.setManaged(false);
+                motorcycleFieldsGroup.setVisible(false);
+
+                truckFieldsGroup.setManaged(true);
+                truckFieldsGroup.setVisible(true);
             }
             case PLANE -> {
                 System.out.println("Chosen" + selectedType);

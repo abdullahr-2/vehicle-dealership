@@ -46,7 +46,7 @@
                   <TextField fx:id="trunkCapacityField" layoutX="100.0" layoutY="90.0" promptText="whole number (in liters)" />
                   <ComboBox fx:id="transmissionDropdown" layoutX="120.0" layoutY="120.0" prefWidth="150.0" />
                </children></Group>
-            <Group fx:id="motorcycleFieldsGroup" layoutX="10.0" layoutY="65.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
+            <Group fx:id="motorcycleFieldsGroup" layoutX="10.0" layoutY="65.0" visible="false" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
                <children>
                   <Label layoutX="14.0" layoutY="5.0" text="Handle Bar Style" textAlignment="CENTER" />
                   <Label layoutX="14.0" layoutY="35.0" text="Seat Height" textAlignment="CENTER" />
@@ -56,6 +56,18 @@
                   <TextField fx:id="seatHeightField" layoutX="85.0" layoutY="30.0" promptText="whole number (in inches)" />
                   <TextField fx:id="wheelbaseField" layoutX="80.0" layoutY="60.0" promptText="whole number (in inches)" />
                   <ComboBox fx:id="fairingDropdown" layoutX="90.0" layoutY="90.0" prefWidth="150.0" />
+               </children>
+            </Group>
+            <Group fx:id="truckFieldsGroup" layoutX="10.0" layoutY="65.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
+               <children>
+                  <Label layoutX="14.0" layoutY="5.0" text="Cargo Bed Size" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="35.0" text="Towing Capacity" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="65.0" text="Payload Capacity" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="95.0" text="Axle Configuration" textAlignment="CENTER" />
+                  <ComboBox fx:id="bedSizeDropdown" layoutX="105.0" prefWidth="150.0" />
+                  <TextField fx:id="towingCapField" layoutX="115.0" layoutY="30.0" promptText="whole number (in pounds)" />
+                  <TextField fx:id="payloadCapField" layoutX="115.0" layoutY="60.0" promptText="whole number (in pounds)" />
+                  <ComboBox fx:id="axleConfigDropdown" layoutX="120.0" layoutY="90.0" prefWidth="150.0" />
                </children>
             </Group>
             <Button fx:id="addVehicleButton" layoutX="198.0" layoutY="358.0" mnemonicParsing="false" onAction="#handleAddVehicle" text="Add Vehicle" AnchorPane.bottomAnchor="14.0" AnchorPane.rightAnchor="14.0" />
