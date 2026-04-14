@@ -44,6 +44,9 @@ public class DealershipAppController {
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
+    // Filter chosen in the search dropdown options
+    private String currentFilter = "ALL VEHICLES";
+
     @FXML
     public void initialize() {
         refreshVehiclesList(manager.getVehiclesList());
@@ -118,16 +121,21 @@ public class DealershipAppController {
             return;
         }
 
-        // Clear current UI
-        infoTable.getChildren().clear();
+        currentFilter = selected.toUpperCase();
 
-        // Re-add header
-        infoTable.getChildren().add(VehicleRowUI.createHeader());
+        // Reset list of vehicles being shown
+        applyCurrentFilter();
+    }
 
+    /**
+     * When a filter is chosen in the search dropdown, this will apply that filter
+     * and only show the vehicles that fit the filter.
+     */
+    public void applyCurrentFilter() {
         ArrayList<Vehicle> allVehicles = manager.getVehiclesList();
         ArrayList<Vehicle> filtered = new ArrayList<>();
 
-        switch (selected.toUpperCase()) {
+        switch (currentFilter) {
             case "ALL VEHICLES" -> {
                 filtered.addAll(allVehicles);
             }

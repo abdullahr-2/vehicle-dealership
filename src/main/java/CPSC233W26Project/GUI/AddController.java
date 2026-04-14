@@ -374,8 +374,9 @@ public class AddController {
                 stage.close();
             }
 
+            // Add vehicle to system and reset the list being shown
             manager.addVehicle(vehicle);
-            dealershipAppController.refreshVehiclesList(manager.getVehiclesList());
+            dealershipAppController.applyCurrentFilter();
 
             stage.close();
 
