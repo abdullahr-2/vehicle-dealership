@@ -96,13 +96,10 @@
                                     <ToggleGroup fx:id="managerGroup" />
                                  </toggleGroup>
                               </RadioButton>
-                              <RadioButton fx:id="removeVehicleRadio" layoutY="40.0" mnemonicParsing="false" text="Remove Vehicle">
+                              <RadioButton fx:id="removeVehicleRadio" layoutY="40.0" mnemonicParsing="false" text="Remove Vehicle" toggleGroup="$managerGroup">
                                  <font>
                                     <Font size="15.0" />
                                  </font>
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="managerGroup1" />
-                                 </toggleGroup>
                               </RadioButton>
                            </children>
                         </Group>
