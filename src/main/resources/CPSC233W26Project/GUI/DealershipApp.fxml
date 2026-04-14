@@ -145,22 +145,22 @@
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="averageMileageButton" layoutY="60.0" text="Get Average Mileage">
+                                    <Button fx:id="averageMileageButton" onAction="#displayAverageMileage" layoutY="60.0" text="Get Average Mileage">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="averagePriceButton" layoutY="120.0" text="Get Average Price">
+                                    <Button fx:id="averagePriceButton" onAction="#displayAveragePrice" layoutY="120.0" text="Get Average Price">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="top3ExpensiveButton" layoutY="180.0" text="Top 3 Most Expensive">
+                                    <Button fx:id="top3ExpensiveButton" onAction="#displayTop3Expensive" layoutY="180.0" text="Top 3 Most Expensive">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="top3CheapestButton" layoutY="240.0" text="Top 3 Cheapest">
+                                    <Button fx:id="top3CheapestButton" onAction="#displayTop3Cheapest" layoutY="240.0" text="Top 3 Cheapest">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
