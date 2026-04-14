@@ -2,8 +2,15 @@ package CPSC233W26Project.GUI;
 
 import CPSC233W26Project.vehicles.VehicleManager;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class DealershipAppController {
 
@@ -11,19 +18,19 @@ public class DealershipAppController {
     private Button addVehicleButton;
 
     @FXML
-    private Button editVehicle;
+    private Button editVehicleButton;
 
     @FXML
-    private VBox infoTable;
-
-    @FXML
-    private Button removeVehicle;
+    private Button removeVehicleButton;
 
     @FXML
     private TextField searchBar;
 
     @FXML
     private ComboBox<String> searchDropdown;
+
+    @FXML
+    private VBox infoTable;
 
     @FXML
     public void initialize() {
@@ -36,8 +43,24 @@ public class DealershipAppController {
     }
 
     @FXML
-    public void handleAddVehicle() {
+    public void openAddWindow() {
+        try {
+            FXMLLoader loader = new FXMLLoader(AddController.class.getResource("AddView.fxml"));
 
+            Parent root = loader.load();
+
+            // Find AddController and set the entity type to the selected
+            AddController controller = loader.getController();
+
+            Stage stage = new Stage();
+            controller.setStage(stage); // Sends a reference of the current stage to the controller;
+            stage.setTitle("Add Vehicle");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL); // User cannot click on other windows until add view is closed
+            stage.showAndWait(); // Window stays open until user closes
+        } catch (IOException e) {
+            return;
+        }
     }
 
     /**
