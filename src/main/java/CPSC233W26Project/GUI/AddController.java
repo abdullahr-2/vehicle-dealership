@@ -381,7 +381,12 @@ public class AddController {
             stage.close();
 
         } catch (Exception e) {
-            String errorMessage = "Invalid input in a field!";
+            String errorMessage = """
+                    Invalid input.
+                    1. Inputted a non-number in a number field
+                    2. Inputted a decimal in a whole number field
+                    3. Did not choose a dropdown option
+                    """;
 
             Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
             alert.setTitle("Error");
