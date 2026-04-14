@@ -1,17 +1,21 @@
 package CPSC233W26Project.GUI;
 
+import CPSC233W26Project.util.Reader;
 import CPSC233W26Project.vehicles.Vehicle;
 import CPSC233W26Project.vehicles.VehicleManager;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 
 public class DealershipAppController {
@@ -116,4 +120,30 @@ public class DealershipAppController {
     private void handleQuit() {
         Platform.exit();
     }
+
+
+    @FXML
+    private void openFileAction(){
+        try{
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Open File");
+            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
+            File file = fileChooser.showOpenDialog(null);
+            Reader.readFile(file,manager);
+            showInfo();
+        }catch(Exception e){
+            return;
+        }
+
+    }
+
+    private void showInfo(){
+        for(Vehicle vehicle: manager.getVehiclesList()){
+            Node node=VehicleRowCreator.createRow(vehicle.getVehicleID(),vehicle.exportFields());
+            infoTable.getChildren().add(node);
+        }
+    }
+
+
+
 }
