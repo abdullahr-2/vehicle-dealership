@@ -7,6 +7,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 /**
@@ -40,6 +41,10 @@ public class AddController {
     // Reference to current stage
     private Stage stage;
 
+    private ComboBox<String> bodyStyleDropdown;
+
+    private ComboBox<String> transmissionTypeDropdown;
+
     /**
      * Initialize vehicle field dropdown values
      */
@@ -48,11 +53,11 @@ public class AddController {
         String[] vehicleTypeOptions = { "Car", "Motorcycle", "Truck", "Plane" };
         vehicleTypeDropdown.getItems().addAll(vehicleTypeOptions);
         vehicleTypeDropdown.setOnAction(event -> {addSpecialFields(vehicleTypeDropdown.getValue());});
-        specialLabelOne.setVisible(false);
-        specialLabelTwo.setVisible(false);
-        specialLabelThree.setVisible(false);
-        specialLabelFour.setVisible(false);
-        specialLabelFive.setVisible(false);
+        resetSpecial();
+        bodyStyleDropdown=new ComboBox<>();
+        transmissionTypeDropdown=new ComboBox<>();
+        bodyStyleDropdown.getItems().addAll("Sedan", "Hatchback", "SUV", "Van", "Sport");
+        transmissionTypeDropdown.getItems().addAll("Manual", "Automatic");
     }
 
     /**
@@ -149,12 +154,16 @@ public class AddController {
             case "Car"->{
                 carSpecial();
             }
-            case "Motorcycle"->{}
-            default -> {}
+            case "Motorcycle"->{motorcycleSpecial();}
+            case "Truck"->{truckSpecial();}
+            case "Plane"->{planeSpecial();}
+            default -> {resetSpecial();}
         }
     }
 
 
+    @FXML
+    private HBox hbox;
     @FXML
     private Label specialLabelOne;
     @FXML
@@ -166,17 +175,22 @@ public class AddController {
     @FXML
     private Label specialLabelFive;
 
+    private void resetSpecial(){
+        specialLabelOne.setVisible(false);
+        specialLabelTwo.setVisible(false);
+        specialLabelThree.setVisible(false);
+        specialLabelFour.setVisible(false);
+        specialLabelFive.setVisible(false);
+    }
+
     private void carSpecial(){
-        specialLabelOne.setVisible(true);
-        specialLabelTwo.setVisible(true);
-        specialLabelThree.setVisible(true);
-        specialLabelFour.setVisible(true);
-        specialLabelFive.setVisible(true);
+        setFiveSpecial();
         specialLabelOne.setText("Body Style");
         specialLabelTwo.setText("Number of Doors");
         specialLabelThree.setText("Seating Capacity");
         specialLabelFour.setText("Trunk Capacity");
         specialLabelFive.setText("Transmission Type");
+        hbox.getChildren().add(bodyStyleDropdown);
     }
 
     void setFourSpecial(){
@@ -184,6 +198,7 @@ public class AddController {
         specialLabelTwo.setVisible(true);
         specialLabelThree.setVisible(true);
         specialLabelFour.setVisible(true);
+        specialLabelFive.setVisible(false);
     }
 
     void setFiveSpecial(){
@@ -192,7 +207,28 @@ public class AddController {
     }
 
     private void motorcycleSpecial(){
+        setFourSpecial();
+        specialLabelOne.setText("Handle Bar Style");
+        specialLabelTwo.setText("Seat Height");
+        specialLabelThree.setText("Wheel Base");
+        specialLabelFour.setText("Fairing Type");
+    }
 
+    private void planeSpecial(){
+        setFiveSpecial();
+        specialLabelOne.setText("Wingspan");
+        specialLabelTwo.setText("Cruising altitude");
+        specialLabelThree.setText("Number of engines");
+        specialLabelFour.setText("Passenger Capacity");
+        specialLabelFive.setText("Landing Gear Configuration");
+    }
+
+    private void truckSpecial(){
+        setFiveSpecial();
+        specialLabelOne.setText("Cargo bed size");
+        specialLabelTwo.setText("Towing capacity");
+        specialLabelThree.setText("Payload Capacity");
+        specialLabelFour.setText("Axle configuration");
     }
 
 

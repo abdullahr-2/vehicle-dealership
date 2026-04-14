@@ -7,6 +7,7 @@
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
 <SplitPane dividerPositions="0.5" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CPSC233W26Project.GUI.AddController">
@@ -30,11 +31,15 @@
             <TextField fx:id="mileageField" layoutX="68.0" layoutY="146.0" AnchorPane.leftAnchor="68.0" AnchorPane.topAnchor="146.0" />
             <TextField fx:id="yearField" layoutX="128.0" layoutY="176.0" AnchorPane.leftAnchor="128.0" AnchorPane.topAnchor="176.0" />
             <ComboBox fx:id="vehicleTypeDropdown" layoutX="95.0" layoutY="206.0" prefWidth="150.0" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="206.0" />
-            <Label fx:id="specialLabelOne" layoutX="13.0" layoutY="242.0" text="Void" />
             <Label fx:id="specialLabelTwo" layoutX="13.0" layoutY="270.0" text="Void" />
             <Label fx:id="specialLabelThree" layoutX="13.0" layoutY="297.0" text="Void" />
             <Label fx:id="specialLabelFour" layoutX="13.0" layoutY="326.0" text="Void" />
             <Label fx:id="specialLabelFive" layoutX="13.0" layoutY="356.0" text="Void" />
+            <HBox fx:id="hbox" layoutX="13.0" layoutY="237.0" prefHeight="25.0" prefWidth="200.0">
+               <children>
+                  <Label fx:id="specialLabelOne" prefHeight="25.0" prefWidth="62.0" text="Void" />
+               </children>
+            </HBox>
          </children></AnchorPane>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
          <children>
