@@ -99,6 +99,9 @@ public class DealershipAppController {
         }
     }
 
+    /**
+     * Opens the add vehicle window
+     */
     @FXML
     public void openAddWindow() {
         try {
@@ -131,6 +134,40 @@ public class DealershipAppController {
     }
 
     /**
+     * Opens the edit vehicle window.
+     *
+     * @param vehicle the Vehicle being edited
+     */
+    public void openEditWindow(Vehicle vehicle) {
+        try {
+            FXMLLoader loader = new FXMLLoader(CreateVehicleController.class.getResource("CreateVehicleView.fxml"));
+
+            Parent root = loader.load();
+
+            // Find AddController and set the entity type to the selected
+            CreateVehicleController controller = loader.getController();
+
+            Stage stage = new Stage();
+
+            controller.setStage(stage); // Sends a reference of the current stage to the controller;
+            controller.setDealershipAppController(this); // Pass reference of this controller to the add controller
+
+            stage.setTitle("Edit Vehicle");
+            stage.setScene(new Scene(root));
+
+            controller.openEditVehicleFormat(vehicle);
+
+            stage.initModality(Modality.APPLICATION_MODAL); // User cannot click on other windows until add view is closed
+            stage.showAndWait(); // Window stays open until user closes
+
+            // Clear details field after editing
+            detailsTextArea.clear();
+        } catch (IOException e) {
+            return;
+        }
+    }
+
+    /**
      * Helper function that sets statistics group visible or not
      * @param visible is visible true or false
      */
@@ -147,6 +184,10 @@ public class DealershipAppController {
      * @param vehicle the Vehicle that the row click is affecting
      */
     public void handleRowClick(Vehicle vehicle) {
+        if (editVehicleRadio.isSelected()) {
+            openEditWindow(vehicle);
+        }
+
         if (removeVehicleRadio.isSelected()) {
             manager.deleteVehicle(vehicle.getVehicleID());
         }

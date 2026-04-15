@@ -5,9 +5,7 @@ import CPSC233W26Project.vehicles.*;
 
 import javafx.fxml.FXML;
 import javafx.scene.Group;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 /**
@@ -34,6 +32,9 @@ public class CreateVehicleController {
 
     @FXML
     private ComboBox<String> vehicleTypeDropdown;
+
+    @FXML
+    private Label vehicleTypeLabel;
 
     // Car fields
     @FXML
@@ -105,10 +106,28 @@ public class CreateVehicleController {
     @FXML
     private ComboBox<String> landingGearConfigDropdown;
 
+    @FXML
+    private Button addVehicleButton;
+
+    @FXML
+    private Button editVehicleButton;
+
     // Reference to current stage
     private Stage stage;
 
     private DealershipAppController dealershipAppController;
+
+    private Vehicle currentVehicle;
+
+    // Constants for the dropdown options
+    private static final String[] VEHICLE_TYPE_OPTIONS = { "Car", "Motorcycle", "Truck", "Plane" };
+    private static final String[] BODY_STYLE_OPTIONS = { "Sedan", "Hatchback", "SUV", "Van", "Sport" };
+    private static final String[] TRANSMISSION_OPTIONS = { "Manual", "Automatic" };
+    private static final String[] HANDLE_BAR_STYLE_OPTIONS = { "Apes", "Mini_Apes", "Drag", "Motocross" };
+    private static final String[] FAIRING_OPTIONS = { "Full", "Half", "Quarter", "Belly" };
+    private static final String[] BED_SIZE_OPTIONS = { "Short", "Standard", "Long"};
+    private static final String[] AXLE_CONFIG_OPTIONS = { "Four By Two", "Six By Two", "Six By Four", "Eight By Four" };
+    private static final String[] LANDING_GEAR_CONFIG_OPTIONS = { "Tricycle", "Tailwheel", "Tandem", "Bicycle" };
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
@@ -138,29 +157,19 @@ public class CreateVehicleController {
         planeFieldsGroup.setManaged(false);
         planeFieldsGroup.setVisible(false);
 
-        String[] vehicleTypeOptions = { "Car", "Motorcycle", "Truck", "Plane" };
-        vehicleTypeDropdown.getItems().addAll(vehicleTypeOptions);
+        // Add the dropdown options
+        vehicleTypeDropdown.getItems().addAll(VEHICLE_TYPE_OPTIONS);
+        bodyStyleDropdown.getItems().addAll(BODY_STYLE_OPTIONS);
+        transmissionDropdown.getItems().addAll(TRANSMISSION_OPTIONS);
+        handleBarDropdown.getItems().addAll(HANDLE_BAR_STYLE_OPTIONS);
+        fairingDropdown.getItems().addAll(FAIRING_OPTIONS);
+        bedSizeDropdown.getItems().addAll(BED_SIZE_OPTIONS);
+        axleConfigDropdown.getItems().addAll(AXLE_CONFIG_OPTIONS);
+        landingGearConfigDropdown.getItems().addAll(LANDING_GEAR_CONFIG_OPTIONS);
 
-        String[] bodyStyleOptions = { "Sedan", "Hatchback", "SUV", "Van", "Sport" };
-        bodyStyleDropdown.getItems().addAll(bodyStyleOptions);
-
-        String[] transmissionOptions = { "Manual", "Automatic" };
-        transmissionDropdown.getItems().addAll(transmissionOptions);
-
-        String[] handleBarStyleOptions = { "Apes", "Mini_Apes", "Drag", "Motocross" };
-        handleBarDropdown.getItems().addAll(handleBarStyleOptions);
-
-        String[] fairingOptions = { "Full", "Half", "Quarter", "Belly" };
-        fairingDropdown.getItems().addAll(fairingOptions);
-
-        String[] bedSizeOptions = { "Short", "Standard", "Long"};
-        bedSizeDropdown.getItems().addAll(bedSizeOptions);
-
-        String[] axleConfigOptions = { "Four By Two", "Six By Two", "Six By Four", "Eight By Four" };
-        axleConfigDropdown.getItems().addAll(axleConfigOptions);
-
-        String[] landingGearConfigOptions = { "Tricycle", "Tailwheel", "Tandem", "Bicycle" };
-        landingGearConfigDropdown.getItems().addAll(landingGearConfigOptions);
+        editVehicleButton.setOnAction(actionEvent -> {
+            handleEditVehicle(currentVehicle);
+        });
     }
 
     /**
@@ -396,12 +405,24 @@ public class CreateVehicleController {
     }
 
     /**
-     * Changes the view format to edit mode
+     * Changes the view format to edit mode.
      *
-     * @param vehicle the Vehicle that is having its info edited
+     * @param vehicle the Vehicle being edited
      */
     public void openEditVehicleFormat(Vehicle vehicle) {
-        VehicleType vehicleType = vehicle.getType();
+        this.currentVehicle = vehicle;
+
+        addVehicleButton.setVisible(false);
+        addVehicleButton.setManaged(false);
+
+        editVehicleButton.setVisible(true);
+        editVehicleButton.setManaged(true);
+
+        vehicleTypeDropdown.setVisible(false);
+        vehicleTypeDropdown.setManaged(false);
+
+        vehicleTypeLabel.setVisible(false);
+        vehicleTypeLabel.setManaged(false);
 
         // Set field text to vehicle's current info,
         // so user knows what the original info is before editing
@@ -410,14 +431,80 @@ public class CreateVehicleController {
         horsepowerField.setText(String.valueOf(vehicle.getHorsepower()));
         mileageField.setText(String.valueOf(vehicle.getMileage()));
         yearField.setText(String.valueOf(vehicle.getManufacturingYear()));
+    }
 
-        switch (vehicleType) {
-            case CAR -> {
-                Car car = (Car) vehicle;
+    /**
+     * Handles logic when editing a Vehicle's info.
+     *
+     * @param vehicle the Vehicle being edited
+     */
+    @FXML
+    public void handleEditVehicle(Vehicle vehicle) {
+        try {
+            String name = nameField.getText();
+            double price = Double.parseDouble(priceField.getText());
+            int horsepower = Integer.parseInt(horsepowerField.getText());
+            int mileage = Integer.parseInt(mileageField.getText());
+            int manufacturingYear = Integer.parseInt(yearField.getText());
+
+            if (price <= 0) {
+                String errorMessage = "Price must be greater than 0!";
+
+                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                alert.setTitle("Error");
+
+                alert.show();
+                return;
             }
-        }
+            if (horsepower <= 0) {
+                String errorMessage = "Horsepower must be greater than 0!";
 
-        showTypeSpecificFields(vehicleType);
+                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                alert.setTitle("Error");
+
+                alert.show();
+                return;
+            }
+            if (mileage <= 0) {
+                String errorMessage = "Mileage must be greater than 0!";
+
+                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                alert.setTitle("Error");
+
+                alert.show();
+                return;
+            }
+            if (manufacturingYear <= 0) {
+                String errorMessage = "Manufacturing year must be greater than 0!";
+
+                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+                alert.setTitle("Error");
+
+                alert.show();
+                return;
+            }
+
+            manager.editVehicleName(vehicle, name);
+            manager.editVehiclePrice(vehicle, price);
+            manager.editVehicleHorsepower(vehicle, horsepower);
+            manager.editVehicleMileage(vehicle, mileage);
+            manager.editVehicleManufacturingYear(vehicle, manufacturingYear);
+
+            dealershipAppController.applyCurrentFilter();
+            stage.close();
+        } catch (Exception e) {
+            String errorMessage = """
+                    Invalid input.
+                    1. Inputted a non-number in a number field
+                    2. Inputted a decimal in a whole number field
+                    3. Did not choose a dropdown option
+                    """;
+
+            Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+            alert.setTitle("Error");
+
+            alert.show();
+        }
     }
 
     /**
