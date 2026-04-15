@@ -41,6 +41,9 @@ public class DealershipAppController {
     @FXML
     private VBox infoTable;
 
+    @FXML
+    private Label statusLabel;
+
     // Statistics
     @FXML
     private TextArea detailsTextArea;
@@ -52,6 +55,8 @@ public class DealershipAppController {
 
     // Filter chosen in the search dropdown options
     private String currentFilter = "ALL VEHICLES";
+
+    private File openedFile;
 
     @FXML
     public void initialize() {
@@ -418,17 +423,60 @@ public class DealershipAppController {
     }
 
     @FXML
-    private void openFileAction(){
-        try{
+    private void openFileAction() {
+        try {
             FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Open File");
             fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
             File file = fileChooser.showOpenDialog(null);
-            Reader.readFile(file,manager);
+            //TODO: add a reset to manager so opening a file only adds information from that file.
+            Reader.readFile(file, manager);
             refreshVehiclesList(manager.getVehiclesList());
-        }catch(Exception e){
+            openedFile = file;
+        } catch (Exception e) {
             return;
         }
 
     }
+
+    //TODO: add a menu option to add information from another file
+
+    @FXML
+    private void saveMenuAction(){
+        try {
+            if (openedFile != null) {
+                if (!manager.getVehiclesList().isEmpty()) {
+                    Writer.saveFile(openedFile, manager);
+                    statusLabel.setText("File Saved to " + openedFile);
+                } else {
+                    statusLabel.setText("There are no Vehicles to Save");
+                }
+            } else {
+                statusLabel.setText("No file opened to save");
+            }
+        }catch (Exception e) {
+            statusLabel.setText("Error saving file");
+        }
+    }
+
+
+    @FXML
+    private void saveAsMenuAction(){
+        try {
+            if (!manager.getVehiclesList().isEmpty()) {
+                FileChooser fileChooser = new FileChooser();
+                fileChooser.setTitle("Save As");
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
+                File file = fileChooser.showSaveDialog(null);
+                Writer.saveFile(file, manager);
+                statusLabel.setText("File Saved to " + file);
+            } else {
+                statusLabel.setText("There are no Vehicles to Save");
+            }
+        }catch (Exception e){
+            statusLabel.setText("Error: Could not save file");
+        }
+    }
+
+
 }
