@@ -394,27 +394,8 @@ public class DealershipAppController {
      */
     @FXML
     private void displayTop3Newest() {
-        String displayString = "";
-
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, true);
-
-        if (top3IDs.isEmpty()) {
-            return;
-        }
-
-        // Counter for listing the top 3
-        int counter = 0;
-        for (int id : top3IDs) {
-            Vehicle vehicle = manager.getVehicle(id);
-            String name = vehicle.getName();
-            int year = vehicle.getManufacturingYear();
-
-            String line = String.format("%d. %s(%d): %d\n", ++counter, name, id, year);
-
-            displayString = displayString + line;
-        }
-
-        detailsTextArea.setText(displayString);
+        displayTopThree(top3IDs);
     }
 
     /**
@@ -422,27 +403,9 @@ public class DealershipAppController {
      */
     @FXML
     private void displayTop3Oldest() {
-        String displayString = "";
-
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, false);
 
-        if (top3IDs.isEmpty()) {
-            return;
-        }
-
-        // Counter for listing the top 3
-        int counter = 0;
-        for (int id : top3IDs) {
-            Vehicle vehicle = manager.getVehicle(id);
-            String name = vehicle.getName();
-            int year = vehicle.getManufacturingYear();
-
-            String line = String.format("%d. %s(%d): %d\n", ++counter, name, id, year);
-
-            displayString = displayString + line;
-        }
-
-        detailsTextArea.setText(displayString);
+        displayTopThree(top3IDs);
     }
 
     @FXML
