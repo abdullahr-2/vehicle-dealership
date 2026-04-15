@@ -404,56 +404,39 @@ public class AddController {
 
         switch (selectedType) {
             case CAR -> {
-                motorcycleFieldsGroup.setManaged(false);
-                motorcycleFieldsGroup.setVisible(false);
-
-                truckFieldsGroup.setManaged(false);
-                truckFieldsGroup.setVisible(false);
-
-                planeFieldsGroup.setManaged(false);
-                planeFieldsGroup.setVisible(false);
-
-                carFieldsGroup.setManaged(true);
-                carFieldsGroup.setVisible(true);
+                setGroupVisibility(carFieldsGroup);
             }
             case MOTORCYCLE -> {
-                carFieldsGroup.setManaged(false);
-                carFieldsGroup.setVisible(false);
-
-                truckFieldsGroup.setManaged(false);
-                truckFieldsGroup.setVisible(false);
-
-                planeFieldsGroup.setManaged(false);
-                planeFieldsGroup.setVisible(false);
-
-                motorcycleFieldsGroup.setManaged(true);
-                motorcycleFieldsGroup.setVisible(true);
+                setGroupVisibility(motorcycleFieldsGroup);
             }
             case TRUCK -> {
-                carFieldsGroup.setManaged(false);
-                carFieldsGroup.setVisible(false);
-
-                motorcycleFieldsGroup.setManaged(false);
-                motorcycleFieldsGroup.setVisible(false);
-
-                planeFieldsGroup.setManaged(false);
-                planeFieldsGroup.setVisible(false);
-
-                truckFieldsGroup.setManaged(true);
-                truckFieldsGroup.setVisible(true);
+                setGroupVisibility(truckFieldsGroup);
             }
             case PLANE -> {
-                carFieldsGroup.setManaged(false);
-                carFieldsGroup.setVisible(false);
+                setGroupVisibility(planeFieldsGroup);
+            }
+        }
+        }
 
-                motorcycleFieldsGroup.setManaged(false);
-                motorcycleFieldsGroup.setVisible(false);
 
-                truckFieldsGroup.setManaged(false);
-                truckFieldsGroup.setVisible(false);
-
-                planeFieldsGroup.setManaged(true);
-                planeFieldsGroup.setVisible(true);
+    /**
+     * Helper function to set a specific group visible while not making the other groups visible
+     * @param visibleGroup the onl group that should be visible
+     */
+    private void setGroupVisibility(Group visibleGroup){
+        //An Array list of groups
+        Group[] groups = {planeFieldsGroup, truckFieldsGroup, motorcycleFieldsGroup, carFieldsGroup};
+        //loop through each group
+        for (Group group : groups) {
+            //If it is the visibleGroup it should be set visible
+            if (group == visibleGroup) {
+               group.setVisible(true);
+               group.setManaged(true);
+            }
+            //Otherwise it should not be visible
+            else{
+                group.setVisible(false);
+                group.setManaged(false);
             }
         }
     }
