@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="289.0" prefWidth="444.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CPSC233W26Project.GUI.CompareStatisticsController">
+   <children>
+      <ComboBox fx:id="FirstVehicle" layoutX="29.0" layoutY="91.0" prefWidth="150.0" />
+      <ComboBox fx:id="SecondVehicle" layoutX="30.0" layoutY="169.0" prefWidth="150.0" />
+      <Button layoutX="68.0" layoutY="222.0" mnemonicParsing="false" text="Compare">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+      <Label layoutX="14.0" layoutY="14.0" text="Compare Two Vehicles">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="29.0" layoutY="62.0" text="Vehicle 1:">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="30.0" layoutY="140.0" text="Vehicle 2:">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Separator layoutX="219.0" layoutY="17.0" orientation="VERTICAL" prefHeight="256.0" prefWidth="0.0" />
+      <TextArea fx:id="statistics" editable="false" layoutX="240.0" layoutY="27.0" prefHeight="243.0" prefWidth="186.0" />
+   </children>
+</AnchorPane>

@@ -458,6 +458,20 @@ public class DealershipAppController {
         detailsTextArea.setText(displayString);
     }
 
+    @FXML
+    private void compareStatistics() {
+        //Load the compareStatistics window
+        try {
+            FXMLLoader loader = new FXMLLoader(CompareStatisticsController.class.getResource("CompareStatistics.fxml"));
+            Stage stage = new Stage();
+            stage.setTitle("Compare Statistics");
+            stage.setScene(new Scene(loader.load()));
+            stage.showAndWait();
+        } catch (IOException e) {
+            return;
+        }
+    }
+
     /**
      * Opens the About pop-up window when called
      */

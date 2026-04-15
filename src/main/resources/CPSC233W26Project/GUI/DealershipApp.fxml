@@ -176,7 +176,7 @@
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="top3CheapestButton111" layoutY="413.0" onAction="#displayTop3Cheapest" text="Compare Vehicles">
+                                    <Button layoutY="413.0" onAction="#compareStatistics" text="Compare Vehicles">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
