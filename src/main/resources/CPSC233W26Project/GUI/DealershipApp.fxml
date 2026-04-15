@@ -57,9 +57,10 @@
         <Menu mnemonicParsing="false" text="File">
           <items>
             <MenuItem mnemonicParsing="false" onAction="#openFileAction" text="Open…" />
+                  <MenuItem mnemonicParsing="false" onAction="#addFromMenuAction" text="Add From..." />
             <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" onAction="#saveMenuAction" text="Save" />
-            <MenuItem mnemonicParsing="false" onAction="#saveAsMenuAction" text="Save As…" />
+            <MenuItem mnemonicParsing="false" text="Save" />
+            <MenuItem mnemonicParsing="false" text="Save As…" />
             <SeparatorMenuItem mnemonicParsing="false" />
             <MenuItem mnemonicParsing="false" onAction="#handleQuit" text="Quit" />
           </items>
@@ -103,7 +104,6 @@
                               </RadioButton>
                            </children>
                         </Group>
-                        <Label fx:id="statusLabel" layoutX="6.0" layoutY="696.0" prefHeight="17.0" prefWidth="132.0" text="Status" />
                           </children>
                       </AnchorPane>
 
