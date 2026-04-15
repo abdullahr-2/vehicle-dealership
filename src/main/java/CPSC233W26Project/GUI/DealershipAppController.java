@@ -23,6 +23,25 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/*
+ * April 15, 2026
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
+/**
+ * CPSC 233 Project GUI file.
+ * <p>
+ * Manages the main Dealership App Controller.
+ * Users can add, edit, and delete vehicles. From these vehicles, specific outputs such as average, ranking,
+ * and comparisons can be displayed as statistics.
+ * <p>
+ * Users can choose to save any inputted data as a CSV file, and they can also load valid pre-existing CSV files.
+ */
 public class DealershipAppController {
 
     @FXML
@@ -62,6 +81,13 @@ public class DealershipAppController {
 
     private File openedFile;
 
+    /**
+     * Given args, handles how those args are processes.
+     * If the args are valid (a single file is passed), the data associated with that arg
+     * will be loaded into the system.
+     *
+     * @param args Files to load
+     */
     public void initData(List<String> args){
         if (args == null || args.isEmpty()) {
             statusLabel.setText("No file provided. No data loaded!");
@@ -82,6 +108,9 @@ public class DealershipAppController {
         openFile(file, true);
     }
 
+    /**
+     * Set initial settings for the main dealership controller.
+     */
     @FXML
     public void initialize() {
         refreshVehiclesList(manager.getVehiclesList());
@@ -192,8 +221,9 @@ public class DealershipAppController {
     }
 
     /**
-     * Helper function that sets statistics group visible or not
-     * @param visible is visible true or false
+     * Helper function that sets statistics group visible or not.
+     *
+     * @param visible is true if setting visible, false otherwise
      */
     private void setStatisticsGroupVisible(boolean visible) {
         statisticsGroup.setVisible(visible);
@@ -316,8 +346,9 @@ public class DealershipAppController {
     }
 
     /**
-     * Helper function to set visibility of search bar
-     * @param visible true or false if the search bar is visible
+     * Helper function to set visibility of search bar.
+     *
+     * @param visible is true if setting search bar visible, false otherwise
      */
     private void searchBarVisibility(boolean visible) {
         searchBar.setVisible(visible);
@@ -374,6 +405,9 @@ public class DealershipAppController {
 
     // **---------- STATISTICS BUTTONS ----------**
 
+    /**
+     * Displays the counts of total and all vehicle types in the details text area.
+     */
     @FXML
     private void displayVehicleCount() {
         String displayFormat = """
@@ -396,7 +430,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the average mileage in the details text area
+     * Displays the average mileage in the details text area.
      */
     @FXML
     private void displayAverageMileage() {
@@ -406,7 +440,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the average price in the details text area
+     * Displays the average price in the details text area.
      */
     @FXML
     private void displayAveragePrice() {
@@ -416,7 +450,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the price-to-performance ratio of every registered vehicle
+     * Displays the price-to-performance ratio of every registered vehicle in the details text area.
      */
     @FXML
     private void displayPriceToPerformanceRatios() {
@@ -438,7 +472,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top three most EXPENSIVE vehicles in the details text area
+     * Displays the top three most EXPENSIVE vehicles in the details text area.
      */
     @FXML
     private void displayTop3Expensive() {
@@ -466,7 +500,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top three CHEAPEST vehicles in the details text area
+     * Displays the top three CHEAPEST vehicles in the details text area.
      */
     @FXML
     private void displayTop3Cheapest() {
@@ -494,7 +528,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 NEWEST vehicles in the details text area
+     * Displays the top 3 NEWEST vehicles in the details text area.
      */
     @FXML
     private void displayTop3Newest() {
@@ -522,7 +556,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 OLDEST vehicles in the details text area
+     * Displays the top 3 OLDEST vehicles in the details text area.
      */
     @FXML
     private void displayTop3Oldest() {
@@ -550,7 +584,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 vehicles with the HIGHEST horsepower in the details text area
+     * Displays the top 3 vehicles with the HIGHEST horsepower in the details text area.
      */
     @FXML
     private void displayTop3Horsepowers() {
@@ -578,7 +612,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 vehicles with the LOWEST horsepower in the details text area
+     * Displays the top 3 vehicles with the LOWEST horsepower in the details text area.
      */
     @FXML
     private void displayBottom3Horsepowers() {
@@ -606,7 +640,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 vehicles with the HIGHEST mileages in the details text area
+     * Displays the top 3 vehicles with the HIGHEST mileages in the details text area.
      */
     @FXML
     private void displayTop3Mileages() {
@@ -634,7 +668,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 vehicles with the LOWEST mileages in the details text area
+     * Displays the top 3 vehicles with the LOWEST mileages in the details text area.
      */
     @FXML
     private void displayBottom3Mileages() {
@@ -661,6 +695,9 @@ public class DealershipAppController {
         detailsTextArea.setText(String.valueOf(displayString));
     }
 
+    /**
+     * Opens the compare statistics window.
+     */
     @FXML
     private void compareStatistics() {
         // Load the compareStatistics window
@@ -679,7 +716,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Opens the About pop-up window when called
+     * Opens the About pop-up window when called.
      */
     @FXML
     private void openAbout() {
@@ -698,7 +735,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Exits the entire application when called
+     * Exits the entire application when called.
      */
     @FXML
     private void handleQuit() {
@@ -776,6 +813,9 @@ public class DealershipAppController {
         }
     }
 
+    /**
+     * Saves all current data to the currently opened file when invoked.
+     */
     @FXML
     private void saveMenuAction(){
         if (openedFile != null) {
@@ -795,7 +835,9 @@ public class DealershipAppController {
         }
     }
 
-
+    /**
+     * Saves all current data to a chosen file when invoked.
+     */
     @FXML
     private void saveAsMenuAction(){
         FileChooser fileChooser = new FileChooser();

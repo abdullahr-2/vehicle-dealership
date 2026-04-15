@@ -6,8 +6,20 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import java.io.IOException;
 
+/*
+ * April 15, 2026
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 /**
- * Used for generatively creating vehicle rows for info and changing the vehicle row UI
+ * CPSC 233 Project GUI file.
+ * <p>
+ * Used for generatively creating vehicle rows for info and changing the vehicle row UI.
  */
 public class VehicleRowUI {
 

@@ -1,5 +1,15 @@
 package CPSC233W26Project.interfaces;
 
+/*
+ * April 15, 2026
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 /**
  * Represents an object that can be exported to a structured format.
  * <p>

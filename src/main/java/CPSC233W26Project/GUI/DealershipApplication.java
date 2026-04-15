@@ -8,6 +8,23 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.List;
 
+/*
+ * April 15, 2026
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
+/**
+ * CPSC 233 Project GUI file.
+ * <p>
+ * This is the main entry point for the dealership GUI application.
+ * This can be run with a valid CSV file as an argument, which loads the file into the system.
+ * Or, it can be run without a file and just have a fresh load,
+ */
 public class DealershipApplication extends Application {
 
     /**

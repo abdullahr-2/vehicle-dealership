@@ -8,7 +8,19 @@ import javafx.scene.Group;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+/*
+ * April 15, 2026
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 /**
+ * CPSC 233 Project GUI file.
+ * <p>
  * Controller class for the Add Vehicle window.
  * <p>
  * Handles creation of Vehicles. Users must input into fields,

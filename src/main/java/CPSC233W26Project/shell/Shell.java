@@ -6,7 +6,7 @@ import CPSC233W26Project.vehicles.VehicleManager;
 import java.io.File;
 
 /*
- * March 4, 2025
+ * March 4, 2026
  *
  * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
  *
@@ -16,7 +16,7 @@ import java.io.File;
  */
 
 /**
- * CPSC 233 Project Menu file.
+ * CPSC 233 Project Shell file.
  * <p>
  * This file is the entry-point of the program
  */

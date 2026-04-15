@@ -12,10 +12,26 @@ import java.util.HashMap;
 
 import static CPSC233W26Project.shell.Menu.*;
 
+/*
+ * April 15, 2026
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
+/**
+ * CPSC 233 Project GUI file.
+ * <p>
+ * Manages the Compare Statistics window.
+ * Users can choose two vehicles, and these vehicles will have their base attributes compared.
+ */
 public class CompareStatisticsController {
 
     /**
-     * Managar for the vehicles
+     * Manager for the vehicles
      */
     private static final VehicleManager manager = VehicleManager.getInstance();
 

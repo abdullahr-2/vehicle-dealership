@@ -7,8 +7,20 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 
+/*
+ * April 15, 2026
+ *
+ * Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+ *
+ * Kian Natividad kian.natividad@ucalgary.ca TUT 03
+ *
+ * Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+ */
+
 /**
- * Controller for vehicle info rows
+ * CPSC 233 Project GUI file.
+ * <p>
+ * Controller for the generatively created Vehicle information rows.
  */
 public class VehicleRowController {
 
