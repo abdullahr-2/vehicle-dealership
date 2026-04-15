@@ -396,12 +396,46 @@ public class CreateVehicleController {
     }
 
     /**
-     * Shows the fields for specific vehicle types when a vehicle type is chosen
+     * Changes the view format to edit mode
+     *
+     * @param vehicle the Vehicle that is having its info edited
+     */
+    public void openEditVehicleFormat(Vehicle vehicle) {
+        VehicleType vehicleType = vehicle.getType();
+
+        // Set field text to vehicle's current info,
+        // so user knows what the original info is before editing
+        nameField.setText(vehicle.getName());
+        priceField.setText(String.valueOf(vehicle.getPrice()));
+        horsepowerField.setText(String.valueOf(vehicle.getHorsepower()));
+        mileageField.setText(String.valueOf(vehicle.getMileage()));
+        yearField.setText(String.valueOf(vehicle.getManufacturingYear()));
+
+        switch (vehicleType) {
+            case CAR -> {
+                Car car = (Car) vehicle;
+            }
+        }
+
+        showTypeSpecificFields(vehicleType);
+    }
+
+    /**
+     * Handles logic when a vehicle type option is chosen in the dropdown
      */
     @FXML
-    public void showTypeSpecificFields() {
+    public void handleTypeChosen() {
         VehicleType selectedType = VehicleType.fromDataName(vehicleTypeDropdown.getValue().toUpperCase());
 
+        showTypeSpecificFields(selectedType);
+    }
+
+    /**
+     * Shows the fields for specific vehicle types when a vehicle type is chosen
+     *
+     * @param selectedType the selected VehicleType
+     */
+    private void showTypeSpecificFields(VehicleType selectedType) {
         switch (selectedType) {
             case CAR -> {
                 motorcycleFieldsGroup.setManaged(false);
