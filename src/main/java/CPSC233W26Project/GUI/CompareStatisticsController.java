@@ -3,10 +3,10 @@ package CPSC233W26Project.GUI;
 import CPSC233W26Project.vehicles.Vehicle;
 import CPSC233W26Project.vehicles.VehicleManager;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 
-import javax.swing.tree.VariableHeightLayoutCache;
 import java.util.ArrayList;
 
 import static CPSC233W26Project.shell.Menu.*;
@@ -40,6 +40,13 @@ public class CompareStatisticsController {
     private void showStatisticsAndCompare() {
         Vehicle vehicleOne = FirstVehicle.getValue();
         Vehicle vehicleTwo = SecondVehicle.getValue();
+        if (vehicleOne == null || vehicleTwo == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setContentText("Please select a vehicle in the drop-down menu");
+            alert.showAndWait();
+            return;
+        }
 
         StringBuilder info = new StringBuilder();
 
