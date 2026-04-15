@@ -416,7 +416,7 @@ public class DealershipAppController {
      * Displays the price-to-performance ratio of every registered vehicle
      */
     @FXML
-    private void displayPriceToPerformance() {
+    private void displayPriceToPerformanceRatios() {
         ArrayList<Vehicle> allVehicles = manager.getVehiclesList();
 
         StringBuilder displayString = new StringBuilder("Price-to-Performance ratios: \n");
@@ -435,7 +435,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top three most expensive vehicles in the details text area
+     * Displays the top three most EXPENSIVE vehicles in the details text area
      */
     @FXML
     private void displayTop3Expensive() {
@@ -463,7 +463,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top three cheapest vehicles in the details text area
+     * Displays the top three CHEAPEST vehicles in the details text area
      */
     @FXML
     private void displayTop3Cheapest() {
@@ -491,7 +491,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 newest vehicles in the details text area
+     * Displays the top 3 NEWEST vehicles in the details text area
      */
     @FXML
     private void displayTop3Newest() {
@@ -519,7 +519,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 oldest vehicles in the details text area
+     * Displays the top 3 OLDEST vehicles in the details text area
      */
     @FXML
     private void displayTop3Oldest() {
@@ -547,7 +547,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 vehicles with the highest horsepower in the details text area
+     * Displays the top 3 vehicles with the HIGHEST horsepower in the details text area
      */
     @FXML
     private void displayTop3Horsepowers() {
@@ -575,7 +575,7 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 vehicles with the lowest horsepower in the details text area
+     * Displays the top 3 vehicles with the LOWEST horsepower in the details text area
      */
     @FXML
     private void displayBottom3Horsepowers() {
@@ -595,6 +595,62 @@ public class DealershipAppController {
             int horsepower = vehicle.getHorsepower();
 
             String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, horsepower);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
+     * Displays the top 3 vehicles with the HIGHEST mileages in the details text area
+     */
+    @FXML
+    private void displayTop3Mileages() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomMileage(3, true);
+
+        StringBuilder displayString = new StringBuilder("Top 3 mileage vehicles: \n");
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int mileage = vehicle.getMileage();
+
+            String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, mileage);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
+     * Displays the top 3 vehicles with the LOWEST mileages in the details text area
+     */
+    @FXML
+    private void displayBottom3Mileages() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomMileage(3, false);
+
+        StringBuilder displayString = new StringBuilder("Bottom 3 mileage vehicles: \n");
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int mileage = vehicle.getMileage();
+
+            String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, mileage);
 
             displayString.append(line);
         }

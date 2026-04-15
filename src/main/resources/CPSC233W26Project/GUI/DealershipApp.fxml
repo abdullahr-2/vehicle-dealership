@@ -157,7 +157,7 @@
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="pricePerformanceRatioButton" onAction="#displayPriceToPerformance" text="Price-to-Performance">
+                                    <Button fx:id="pricePerformanceRatioButton" onAction="#displayPriceToPerformanceRatios" text="Price-to-Performance">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
@@ -182,22 +182,22 @@
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="top3HPButton" onAction="#displayTop3Oldest" text="Top 3 Horsepowers">
+                                    <Button fx:id="top3HPButton" onAction="#displayTop3Horsepowers" text="Top 3 Horsepowers">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="bot3HPButton" onAction="#displayTop3Oldest" text="Bottom 3 Horsepowers">
+                                    <Button fx:id="bot3HPButton" onAction="#displayBottom3Horsepowers" text="Bottom 3 Horsepowers">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="top3MileageButton" onAction="#displayTop3Oldest" text="Top 3 Mileages">
+                                    <Button fx:id="top3MileageButton" onAction="#displayTop3Mileages" text="Top 3 Mileages">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="bot3MileageButton" onAction="#displayTop3Oldest" text="Bottom 3 Mileages">
+                                    <Button fx:id="bot3MileageButton" onAction="#displayBottom3Mileages" text="Bottom 3 Mileages">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
