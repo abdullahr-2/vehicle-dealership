@@ -439,6 +439,7 @@ public class DealershipAppController {
             //TODO: add a reset to manager so opening a file only adds information from that file.
             Reader.readFile(file, manager);
             refreshVehiclesList(manager.getVehiclesList());
+            setStatisticsGroupVisible(true);
             openedFile = file;
         } catch (Exception e) {
             return;
