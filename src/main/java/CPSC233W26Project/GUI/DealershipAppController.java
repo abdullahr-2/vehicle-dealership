@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 public class DealershipAppController {
 
@@ -59,6 +60,17 @@ public class DealershipAppController {
     private static final String[] SEARCH_OPTIONS = { "All Vehicles", "Car", "Motorcycle", "Truck", "Plane", "Specific" };
 
     private File openedFile;
+
+    public void initData(List<String> args){
+        if(args.size() == 1){
+            try{
+                File file = new File(args.getFirst());
+                openFile(file);
+            }catch(Exception e){
+                statusLabel.setText("Invalid file in arguments");
+            }
+        }
+    }
 
     @FXML
     public void initialize() {
@@ -494,9 +506,9 @@ public class DealershipAppController {
     @FXML
     private void openFileAction() {
         try{
-            openFile();
             //Clears all vehicles in list not add, but open one file
-            manager.getVehiclesList().clear();
+            manager.resetData();
+            openFileDialog();
         }catch(Exception e){
             statusLabel.setText("Error: Could not open file");
         }
@@ -506,17 +518,22 @@ public class DealershipAppController {
     @FXML
     private void addFromMenuAction() {
         try {
-            openFile();
+            openFileDialog();
         } catch (Exception e) {
             statusLabel.setText("Error: Could not open file");
         }
     }
 
-    private void openFile() {
+    private void openFileDialog() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Open File");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
         File file = fileChooser.showOpenDialog(null);
+        openFile(file);
+    }
+
+
+    private void openFile(File file){
         Reader.readFile(file, manager);
         refreshVehiclesList(manager.getVehiclesList());
         setStatisticsGroupVisible(true);
