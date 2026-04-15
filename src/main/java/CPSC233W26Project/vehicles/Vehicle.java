@@ -139,15 +139,35 @@ public abstract class Vehicle implements Comparable<Vehicle>, Exportable {
     }
 
     /**
-     * Compare the vehicleID of the current to a different vehicleID
+     * Compares this Vehicle with another Vehicle for ordering.
      * <p>
-     * Overrides the compareTo method of the Comparable class
-     * @return the difference from this vehicle's ID and the other vehicle's ID
+     * Vehicles are ordered primarily by price (ascending). If two vehicles
+     * have the same price, they are then compared by manufacturing year
+     * (ascending). If those are also equal, they are compared by horsepower
+     * (ascending).
+     * <p>
+     * This ordering allows collections of vehicles to be sorted in a
+     * meaningful way for analysis, such as identifying cheaper vehicles
+     * or comparing performance within similar price ranges.
+     *
+     * @param other the Vehicle to be compared
+     * @return a negative integer, zero, or a positive integer as this Vehicle
+     *         is less than, equal to, or greater than the specified Vehicle
+     * @throws NullPointerException if the specified Vehicle is null
      */
     @Override
     public int compareTo(Vehicle other) {
-        if(this.equals(other)) return 0;
-        return this.vehicleID - other.vehicleID;
+        if (other == null) {
+            throw new NullPointerException("Cannot compare to null");
+        }
+
+        int priceCompare = Double.compare(this.price, other.price);
+        if (priceCompare != 0) return priceCompare;
+
+        int yearCompare = Integer.compare(this.manufacturingYear, other.manufacturingYear);
+        if (yearCompare != 0) return yearCompare;
+
+        return Integer.compare(this.horsepower, other.horsepower);
     }
 
     /**

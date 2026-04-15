@@ -184,38 +184,21 @@ public class VehicleManager {
      * @return The sorted vehicleIDs of the top or bottom N prices
      */
     public ArrayList<Integer> getIDTopOrBottomPrice(int listSize, boolean getTop) {
-        ArrayList<Double> pricesList = new ArrayList<>();
-        for (Vehicle vehicle: registeredVehicles) {
-            pricesList.add(vehicle.getPrice());
+        ArrayList<Vehicle> copy = new ArrayList<>(getVehiclesList());
+
+        Collections.sort(copy); // uses compareTo
+
+        if (getTop) {
+            Collections.reverse(copy);
         }
 
-        // Sort on whether top or bottom is requested
-        if (getTop) { pricesList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
-        else { Collections.sort(pricesList); } // Sorts into ascending order (lowest values first)
+        ArrayList<Integer> result = new ArrayList<>();
 
-        ArrayList<Double> sortedSublist = new ArrayList<>();
-        int returnSize = Math.min(listSize, pricesList.size()); // In case the number of values in the copied list is less than the listSize parameter
-
-        for (int i = 0; i < returnSize; i++ ) {
-            sortedSublist.add(pricesList.get(i));
+        for (int i = 0; i < Math.min(listSize, copy.size()); i++) {
+            result.add(copy.get(i).getVehicleID());
         }
 
-        ArrayList<Integer> resultIDs = new ArrayList<>();
-        HashSet<Integer> usedIDs = new HashSet<>();
-
-        // Look through prices and find the vehicleIDs linked to them
-        for (Double price : sortedSublist) {
-            for (Vehicle vehicle: registeredVehicles) {
-                int id = vehicle.getVehicleID();
-                if (!usedIDs.contains(id) && vehicle.getPrice() == price) {
-                    resultIDs.add(id);
-                    usedIDs.add(id);
-                    break; // Only get one vehicle per info value
-                }
-            }
-        }
-
-        return resultIDs;
+        return result;
     }
 
     /**
