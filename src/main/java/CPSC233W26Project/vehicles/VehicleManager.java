@@ -73,7 +73,7 @@ public class VehicleManager {
      */
     public Vehicle getVehicle(int vehicleID) {
         for (Vehicle vehicle : registeredVehicles) {
-            if (vehicle.getVehicleID() == vehicleID) { return vehicle; }
+            if (vehicle.hashCode() == vehicleID) { return vehicle; }
         }
         return null;
     }
