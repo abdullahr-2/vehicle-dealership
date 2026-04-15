@@ -441,7 +441,7 @@ public class DealershipAppController {
     private void displayTop3Expensive() {
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, true);
 
-        StringBuilder displayString = new StringBuilder();
+        StringBuilder displayString = new StringBuilder("Top 3 most expensive vehicles: \n");
 
         if (top3IDs.isEmpty()) {
             return;
@@ -469,7 +469,7 @@ public class DealershipAppController {
     private void displayTop3Cheapest() {
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, false);
 
-        StringBuilder displayString = new StringBuilder();
+        StringBuilder displayString = new StringBuilder("Top 3 cheapest vehicles: \n");
 
         if (top3IDs.isEmpty()) {
             return;
@@ -497,7 +497,7 @@ public class DealershipAppController {
     private void displayTop3Newest() {
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, true);
 
-        StringBuilder displayString = new StringBuilder();
+        StringBuilder displayString = new StringBuilder("Top 3 newest vehicles: \n");
 
         if (top3IDs.isEmpty()) {
             return;
@@ -525,7 +525,7 @@ public class DealershipAppController {
     private void displayTop3Oldest() {
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, false);
 
-        StringBuilder displayString = new StringBuilder();
+        StringBuilder displayString = new StringBuilder("Top 3 oldest vehicles: \n");
 
         if (top3IDs.isEmpty()) {
             return;
