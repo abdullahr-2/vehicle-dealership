@@ -52,18 +52,17 @@ public class VehicleManager {
 
     /**
      * Deletes a vehicle from the list
+     *
      * @param vehicleID vehicleID of the vehicle whose info is being removed
-     * @return true if vehicle was successfully deleted, false otherwise
      */
-    public boolean deleteVehicle(int vehicleID) {
+    public void deleteVehicle(int vehicleID) {
         for (Vehicle vehicle : registeredVehicles) {
-            if (vehicle.getVehicleID() == vehicleID) {
+            if (vehicle.hashCode() == vehicleID) {
                 registeredVehicles.remove(vehicle);
-                return true;
+                return;
             }
         }
 
-        return false;
     }
 
     /**
