@@ -145,17 +145,8 @@ public class CreateVehicleController {
      */
     @FXML
     public void initialize() {
-        carFieldsGroup.setManaged(false);
-        carFieldsGroup.setVisible(false);
-
-        motorcycleFieldsGroup.setManaged(false);
-        motorcycleFieldsGroup.setVisible(false);
-
-        truckFieldsGroup.setManaged(false);
-        truckFieldsGroup.setVisible(false);
-
-        planeFieldsGroup.setManaged(false);
-        planeFieldsGroup.setVisible(false);
+        //Set all vehicle special groups visibility off
+        setGroupVisibility(null);
 
         // Add the dropdown options
         vehicleTypeDropdown.getItems().addAll(VEHICLE_TYPE_OPTIONS);
@@ -384,39 +375,19 @@ public class CreateVehicleController {
             int manufacturingYear = Integer.parseInt(yearField.getText());
 
             if (price <= 0) {
-                String errorMessage = "Price must be greater than 0!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
+                greaterThanZeroErrorAlert("Price");
                 return;
             }
             if (horsepower <= 0) {
-                String errorMessage = "Horsepower must be greater than 0!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
+                greaterThanZeroErrorAlert("Horsepower");
                 return;
             }
             if (mileage <= 0) {
-                String errorMessage = "Mileage must be greater than 0!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
+                greaterThanZeroErrorAlert("Mileage");
                 return;
             }
             if (manufacturingYear <= 0) {
-                String errorMessage = "Manufacturing year must be greater than 0!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
+                greaterThanZeroErrorAlert("Manufacturing Year");
                 return;
             }
 
@@ -436,10 +407,7 @@ public class CreateVehicleController {
                     3. Did not choose a dropdown option
                     """;
 
-            Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-            alert.setTitle("Error");
-
-            alert.show();
+            createErrorAlert(errorMessage);
         }
     }
 
