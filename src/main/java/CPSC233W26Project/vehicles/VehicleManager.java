@@ -3,7 +3,9 @@ package CPSC233W26Project.vehicles;
 import CPSC233W26Project.enums.VehicleType;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.function.Function;
 
 /*
  * March 25, 2025
@@ -28,6 +30,7 @@ public class VehicleManager {
     // Use an instance of VehicleManager so that data is the same across all classes
     private static final VehicleManager INSTANCE = new VehicleManager();
     private final ArrayList<Vehicle> registeredVehicles = new ArrayList<>();
+    //private final HashMap<Integer, Vehicle> vehicles = new HashMap<Integer, Vehicle>();  //Maybe for future use
 
     // Private constructor
     private VehicleManager() {}
@@ -230,15 +233,8 @@ public class VehicleManager {
         }
 
         // Sort on whether top or bottom is requested
-        if (getTop) { horsepowersList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
-        else { Collections.sort(horsepowersList); } // Sorts into ascending order (lowest values first)
+        ArrayList<Integer> sortedSublist = getIDTopOrBottom(horsepowersList,listSize,getTop);
 
-        ArrayList<Integer> sortedSublist = new ArrayList<>();
-        int returnSize = Math.min(listSize, horsepowersList.size()); // In case the number of values in the copied list is less than the listSize parameter
-
-        for (int i = 0; i < returnSize; i++ ) {
-            sortedSublist.add(horsepowersList.get(i));
-        }
 
         ArrayList<Integer> resultIDs = new ArrayList<>();
         HashSet<Integer> usedIDs = new HashSet<>();
@@ -273,15 +269,8 @@ public class VehicleManager {
         }
 
         // Sort on whether top or bottom is requested
-        if (getTop) { mileagesList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
-        else { Collections.sort(mileagesList); } // Sorts into ascending order (lowest values first)
+        ArrayList<Integer> sortedSublist = getIDTopOrBottom(mileagesList,listSize,getTop);
 
-        ArrayList<Integer> sortedSublist = new ArrayList<>();
-        int returnSize = Math.min(listSize, mileagesList.size()); // In case the number of values in the copied list is less than the listSize parameter
-
-        for (int i = 0; i < returnSize; i++ ) {
-            sortedSublist.add(mileagesList.get(i));
-        }
 
         ArrayList<Integer> resultIDs = new ArrayList<>();
         HashSet<Integer> usedIDs = new HashSet<>();
@@ -316,15 +305,7 @@ public class VehicleManager {
         }
 
         // Sort on whether top or bottom is requested
-        if (getTop) { yearsList.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
-        else { Collections.sort(yearsList); } // Sorts into ascending order (lowest values first)
-
-        ArrayList<Integer> sortedSublist = new ArrayList<>();
-        int returnSize = Math.min(listSize, yearsList.size()); // In case the number of values in the copied list is less than the listSize parameter
-
-        for (int i = 0; i < returnSize; i++ ) {
-            sortedSublist.add(yearsList.get(i));
-        }
+        ArrayList<Integer> sortedSublist = getIDTopOrBottom(yearsList,listSize,getTop);
 
         ArrayList<Integer> resultIDs = new ArrayList<>();
         HashSet<Integer> usedIDs = new HashSet<>();
@@ -342,6 +323,21 @@ public class VehicleManager {
         }
 
         return resultIDs;
+    }
+
+
+    private ArrayList<Integer> getIDTopOrBottom(ArrayList<Integer> list, int listSize, boolean getTop) {
+        if (getTop) { list.sort(Collections.reverseOrder()); } // Sorts into descending order (highest values first)
+        else { Collections.sort(list); } // Sorts into ascending order (lowest values first)
+
+        ArrayList<Integer> sortedSublist = new ArrayList<>();
+        int returnSize = Math.min(listSize, list.size()); // In case the number of values in the copied list is less than the listSize parameter
+
+        for (int i = 0; i < returnSize; i++ ) {
+            sortedSublist.add(list.get(i));
+        }
+
+        return sortedSublist;
     }
 
     // AVERAGE METHODS
