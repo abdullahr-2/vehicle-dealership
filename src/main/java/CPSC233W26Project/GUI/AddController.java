@@ -188,39 +188,18 @@ public class AddController {
             VehicleType vehicleType = VehicleType.fromDataName(vehicleTypeDropdown.getValue().toUpperCase());
 
             if (price <= 0) {
-                String errorMessage = "Price must be greater than 0!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
-                return;
+                greaterThanZeroErrorAlert("Price");
             }
             if (horsepower <= 0) {
-                String errorMessage = "Horsepower must be greater than 0!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
+                greaterThanZeroErrorAlert("Horsepower must be greater than 0!");
                 return;
             }
             if (mileage <= 0) {
-                String errorMessage = "Mileage must be greater than 0!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
+                greaterThanZeroErrorAlert("Mileage");
                 return;
             }
             if (manufacturingYear <= 0) {
-                String errorMessage = "Manufacturing year must be greater than 0!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
+                greaterThanZeroErrorAlert("Manufacturing Year");
                 return;
             }
 
@@ -233,18 +212,15 @@ public class AddController {
                     TransmissionType transmissionType = TransmissionType.fromDataName(transmissionDropdown.getValue().strip().toUpperCase());
 
                     if (numOfDoors <= 0) {
-                        String errorMessage = "Number of doors must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Number of Doors");
                         return;
                     }
                     if (seatCapacity <= 0) {
-                        String errorMessage = "Seating capacity must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Seat Capacity");
                         return;
                     }
                     if (trunkCapacity <= 0) {
-                        String errorMessage = "Trunk capacity must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Trunk Capacity");
                         return;
                     }
 
@@ -257,13 +233,11 @@ public class AddController {
                     Fairing fairingType = Fairing.fromDataName(fairingDropdown.getValue().strip().toUpperCase());
 
                     if (seatHeight <= 0) {
-                        String errorMessage = "Seat height must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Wheelbase");
                         return;
                     }
                     if (wheelbase <= 0) {
-                        String errorMessage = "Wheelbase must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Wheelbase");
                         return;
                     }
 
@@ -276,13 +250,11 @@ public class AddController {
                     AxleConfiguration axleConfiguration = AxleConfiguration.fromDataName(axleConfigDropdown.getValue().replace(" ", "").toUpperCase());
 
                     if (towingCapacity <= 0) {
-                        String errorMessage = "Towing capacity must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Towing Capacity");
                         return;
                     }
                     if (payloadCapacity <= 0) {
-                        String errorMessage = "Payload capacity must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Payload capacity");
                         return;
                     }
 
@@ -296,23 +268,19 @@ public class AddController {
                     LandingGearConfig landingGearConfig = LandingGearConfig.fromDataName(landingGearConfigDropdown.getValue().strip().toUpperCase());
 
                     if (wingspan <= 0) {
-                        String errorMessage = "Wingspan must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Wingspan");
                         return;
                     }
                     if (cruisingAltitude <= 0) {
-                        String errorMessage = "Cruising Altitude must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Cruising altitude");
                         return;
                     }
                     if (numOfEngines <= 0) {
-                        String errorMessage = "Number of engines must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Number of Engines");
                         return;
                     }
                     if (passengerCapacity <= 0) {
-                        String errorMessage = "Passenger capacity must be greater than 0!";
-                        createErrorAlert(errorMessage);
+                        greaterThanZeroErrorAlert("Passenger Capacity");
                         return;
                     }
 
@@ -322,12 +290,7 @@ public class AddController {
 
             if (vehicle == null) {
                 String errorMessage = "Vehicle could not be added!";
-
-                Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                alert.setTitle("Error");
-
-                alert.show();
-                stage.close();
+                createErrorAlert(errorMessage);
             }
 
             // Add vehicle to system and reset the list being shown
@@ -347,12 +310,25 @@ public class AddController {
             createErrorAlert(errorMessage);
         }
     }
-    
+
+    /**
+     * To create the alert error message
+     * @param errorMessage the error message to be put in the alert
+     */
     private void createErrorAlert(String errorMessage) {
         Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
         alert.setTitle("Error");
 
         alert.show();
+    }
+
+    /**
+     * Creates an error alert
+     * @param fieldName the name of the field of error message
+     */
+    private void greaterThanZeroErrorAlert(String fieldName) {
+        String errorMessage = fieldName + " must be greater than 0!";
+        createErrorAlert(errorMessage);
     }
 
     /**
