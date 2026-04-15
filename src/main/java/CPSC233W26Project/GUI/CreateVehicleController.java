@@ -112,6 +112,17 @@ public class CreateVehicleController {
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
+    // Constants for the dropdown options
+    private static final String[] VEHICLE_TYPE_OPTIONS = { "Car", "Motorcycle", "Truck", "Plane" };
+    private static final String[] BODY_STYLE_OPTIONS = { "Sedan", "Hatchback", "SUV", "Van", "Sport" };
+    private static final String[] TRANSMISSION_OPTIONS = { "Manual", "Automatic" };
+    private static final String[] HANDLE_BAR_STYLE_OPTIONS = { "Apes", "Mini_Apes", "Drag", "Motocross" };
+    private static final String[] FAIRING_OPTIONS = { "Full", "Half", "Quarter", "Belly" };
+    private static final String[] BED_SIZE_OPTIONS = { "Short", "Standard", "Long"};
+    private static final String[] AXLE_CONFIG_OPTIONS = { "Four By Two", "Six By Two", "Six By Four", "Eight By Four" };
+    private static final String[] LANDING_GEAR_CONFIG_OPTIONS = { "Tricycle", "Tailwheel", "Tandem", "Bicycle" };
+
+
     /**
      * Sets the reference to the dealership app controller.
      *
@@ -138,29 +149,15 @@ public class CreateVehicleController {
         planeFieldsGroup.setManaged(false);
         planeFieldsGroup.setVisible(false);
 
-        String[] vehicleTypeOptions = { "Car", "Motorcycle", "Truck", "Plane" };
-        vehicleTypeDropdown.getItems().addAll(vehicleTypeOptions);
-
-        String[] bodyStyleOptions = { "Sedan", "Hatchback", "SUV", "Van", "Sport" };
-        bodyStyleDropdown.getItems().addAll(bodyStyleOptions);
-
-        String[] transmissionOptions = { "Manual", "Automatic" };
-        transmissionDropdown.getItems().addAll(transmissionOptions);
-
-        String[] handleBarStyleOptions = { "Apes", "Mini_Apes", "Drag", "Motocross" };
-        handleBarDropdown.getItems().addAll(handleBarStyleOptions);
-
-        String[] fairingOptions = { "Full", "Half", "Quarter", "Belly" };
-        fairingDropdown.getItems().addAll(fairingOptions);
-
-        String[] bedSizeOptions = { "Short", "Standard", "Long"};
-        bedSizeDropdown.getItems().addAll(bedSizeOptions);
-
-        String[] axleConfigOptions = { "Four By Two", "Six By Two", "Six By Four", "Eight By Four" };
-        axleConfigDropdown.getItems().addAll(axleConfigOptions);
-
-        String[] landingGearConfigOptions = { "Tricycle", "Tailwheel", "Tandem", "Bicycle" };
-        landingGearConfigDropdown.getItems().addAll(landingGearConfigOptions);
+        // Add the dropdown options
+        vehicleTypeDropdown.getItems().addAll(VEHICLE_TYPE_OPTIONS);
+        bodyStyleDropdown.getItems().addAll(BODY_STYLE_OPTIONS);
+        transmissionDropdown.getItems().addAll(TRANSMISSION_OPTIONS);
+        handleBarDropdown.getItems().addAll(HANDLE_BAR_STYLE_OPTIONS);
+        fairingDropdown.getItems().addAll(FAIRING_OPTIONS);
+        bedSizeDropdown.getItems().addAll(BED_SIZE_OPTIONS);
+        axleConfigDropdown.getItems().addAll(AXLE_CONFIG_OPTIONS);
+        landingGearConfigDropdown.getItems().addAll(LANDING_GEAR_CONFIG_OPTIONS);
     }
 
     /**
@@ -396,12 +393,46 @@ public class CreateVehicleController {
     }
 
     /**
-     * Shows the fields for specific vehicle types when a vehicle type is chosen
+     * Changes the view format to edit mode
+     *
+     * @param vehicle the Vehicle that is having its info edited
+     */
+    public void openEditVehicleFormat(Vehicle vehicle) {
+        VehicleType vehicleType = vehicle.getType();
+
+        // Set field text to vehicle's current info,
+        // so user knows what the original info is before editing
+        nameField.setText(vehicle.getName());
+        priceField.setText(String.valueOf(vehicle.getPrice()));
+        horsepowerField.setText(String.valueOf(vehicle.getHorsepower()));
+        mileageField.setText(String.valueOf(vehicle.getMileage()));
+        yearField.setText(String.valueOf(vehicle.getManufacturingYear()));
+
+        switch (vehicleType) {
+            case CAR -> {
+                Car car = (Car) vehicle;
+            }
+        }
+
+        showTypeSpecificFields(vehicleType);
+    }
+
+    /**
+     * Handles logic when a vehicle type option is chosen in the dropdown
      */
     @FXML
-    public void showTypeSpecificFields() {
+    public void handleTypeChosen() {
         VehicleType selectedType = VehicleType.fromDataName(vehicleTypeDropdown.getValue().toUpperCase());
 
+        showTypeSpecificFields(selectedType);
+    }
+
+    /**
+     * Shows the fields for specific vehicle types when a vehicle type is chosen
+     *
+     * @param selectedType the selected VehicleType
+     */
+    private void showTypeSpecificFields(VehicleType selectedType) {
         switch (selectedType) {
             case CAR -> {
                 motorcycleFieldsGroup.setManaged(false);

@@ -29,7 +29,7 @@
             <TextField fx:id="horsepowerField" layoutX="95.0" layoutY="116.0" promptText="whole number" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="116.0" />
             <TextField fx:id="mileageField" layoutX="68.0" layoutY="146.0" promptText="whole number" AnchorPane.leftAnchor="68.0" AnchorPane.topAnchor="146.0" />
             <TextField fx:id="yearField" layoutX="128.0" layoutY="176.0" promptText="whole number" AnchorPane.leftAnchor="128.0" AnchorPane.topAnchor="176.0" />
-            <ComboBox fx:id="vehicleTypeDropdown" layoutX="95.0" layoutY="206.0" onAction="#showTypeSpecificFields" prefWidth="150.0" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="206.0" />
+            <ComboBox fx:id="vehicleTypeDropdown" layoutX="95.0" layoutY="206.0" onAction="#handleTypeChosen" prefWidth="150.0" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="206.0" />
          </children></AnchorPane>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
          <children>
