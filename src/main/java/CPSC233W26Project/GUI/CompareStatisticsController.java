@@ -51,30 +51,33 @@ public class CompareStatisticsController {
             return;
         }
 
+
+
         StringBuilder info = new StringBuilder();
 
-        info.append(VEHICLE_HEADER_COMPARE);
+        info.append("\n");
+        info.append("     " + VEHICLE_HEADER_COMPARE);
         info.append(VEHICLE_SEP_COMPARE).append("\n");
 
-        info.append(String.format(VEHICLE_FORMAT_COMPARE, "ID", "|",
+        info.append(String.format("           " + VEHICLE_FORMAT_COMPARE, "ID", "|",
                 vehicleOne.getVehicleID(), " ", vehicleTwo.getVehicleID()));
         info.append(VEHICLE_SEP_COMPARE).append("\n");
 
-        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Type", "|",
+        info.append(String.format("         " + VEHICLE_FORMAT_COMPARE, "Type", "|",
                 vehicleOne.getType(), " ", vehicleTwo.getType()));
         info.append(VEHICLE_SEP_COMPARE).append("\n");
 
-        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Name", "|",
+        info.append(String.format("        " + VEHICLE_FORMAT_COMPARE, "Name", "|",
                 vehicleOne.getName(), " ", vehicleTwo.getName()));
         info.append(VEHICLE_SEP_COMPARE).append("\n");
 
-        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Mileage", "|",
+        info.append(String.format("       " + VEHICLE_FORMAT_COMPARE, "Mileage", "|",
                 vehicleOne.getMileage(),
                 printEqualitySymbol(vehicleOne.getMileage(), vehicleTwo.getMileage()),
                 vehicleTwo.getMileage()));
         info.append(VEHICLE_SEP_COMPARE).append("\n");
 
-        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Horsepower", "|",
+        info.append(String.format("    " + VEHICLE_FORMAT_COMPARE, "Horsepower", "|",
                 vehicleOne.getHorsepower(),
                 printEqualitySymbol(vehicleOne.getHorsepower(), vehicleTwo.getHorsepower()),
                 vehicleTwo.getHorsepower()));
@@ -86,7 +89,7 @@ public class CompareStatisticsController {
                 vehicleTwo.getManufacturingYear()));
         info.append(VEHICLE_SEP_COMPARE).append("\n");
 
-        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Price", "|",
+        info.append(String.format("           " + VEHICLE_FORMAT_COMPARE, "Price", "|",
                 vehicleOne.getPrice(),
                 printEqualitySymbol(vehicleOne.getPrice(), vehicleTwo.getPrice()),
                 vehicleTwo.getPrice()));
