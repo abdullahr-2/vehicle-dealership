@@ -59,8 +59,8 @@
             <MenuItem mnemonicParsing="false" onAction="#openFileAction" text="Open…" />
                   <MenuItem mnemonicParsing="false" onAction="#addFromMenuAction" text="Add From..." />
             <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Save" />
-            <MenuItem mnemonicParsing="false" text="Save As…" />
+            <MenuItem mnemonicParsing="false" text="Save" onAction="#saveMenuAction"/>
+            <MenuItem mnemonicParsing="false" text="Save As…" onAction="#saveAsMenuAction"/>
             <SeparatorMenuItem mnemonicParsing="false" />
             <MenuItem mnemonicParsing="false" onAction="#handleQuit" text="Quit" />
           </items>
@@ -138,8 +138,8 @@
                                  <font>
                                     <Font name="System Bold" size="24.0" />
                                  </font></Label>
-                              <TextArea fx:id="detailsTextArea" layoutX="20.0" layoutY="52.0" prefHeight="200.0" prefWidth="235.0" promptText="This is where the stats will be." AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
-                              <Group fx:id="statisticsGroup" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="300.0">
+                              <TextArea fx:id="detailsTextArea" editable="false" layoutX="20.0" layoutY="52.0" prefHeight="131.0" prefWidth="235.0" promptText="This is where the stats will be." AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
+                              <Group fx:id="statisticsGroup" layoutX="20.0" layoutY="233.0" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="233.0">
                                  <children>
                                     <Button fx:id="displayCountButton" onAction="#displayVehicleCount" text="Display Vehicle Count">
                                        <font>
@@ -162,6 +162,21 @@
                                        </font>
                                     </Button>
                                     <Button fx:id="top3CheapestButton" layoutY="240.0" onAction="#displayTop3Cheapest" text="Top 3 Cheapest">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button layoutY="299.0" onAction="#displayTop3Newest" text="Top 3 Newest">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button layoutY="357.0" onAction="#displayTop3Oldest" text="Top 3 Oldest">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button layoutY="413.0" onAction="#compareStatistics" text="Compare Vehicles">
                                        <font>
                                           <Font size="20.0" />
                                        </font>

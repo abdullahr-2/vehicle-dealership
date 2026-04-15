@@ -352,10 +352,25 @@ public class DealershipAppController {
      */
     @FXML
     private void displayTop3Expensive() {
-        String displayString = "";
-
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, true);
+        displayTopThree(top3IDs);
+    }
 
+    /**
+     * Displays the top three cheapest vehicles in the details text area
+     */
+    @FXML
+    private void displayTop3Cheapest() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, false);
+        displayTopThree(top3IDs);
+    }
+
+    /**
+     * displays the top three vehicles using given ID's from top3IDs
+     * @param top3IDs an array of the top three ID's in a field
+     */
+    private void displayTopThree(ArrayList<Integer> top3IDs){
+        String displayString = "";
         if (top3IDs.isEmpty()) {
             return;
         }
@@ -376,31 +391,36 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top three cheapest vehicles in the details text area
+     * Displays the top 3 newest vehicles in the details text area
      */
     @FXML
-    private void displayTop3Cheapest() {
-        String displayString = "";
+    private void displayTop3Newest() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, true);
+        displayTopThree(top3IDs);
+    }
 
-        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, false);
+    /**
+     * Displays the top 3 oldest vehicles in the details text area
+     */
+    @FXML
+    private void displayTop3Oldest() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, false);
 
-        if (top3IDs.isEmpty()) {
+        displayTopThree(top3IDs);
+    }
+
+    @FXML
+    private void compareStatistics() {
+        //Load the compareStatistics window
+        try {
+            FXMLLoader loader = new FXMLLoader(CompareStatisticsController.class.getResource("CompareStatistics.fxml"));
+            Stage stage = new Stage();
+            stage.setTitle("Compare Statistics");
+            stage.setScene(new Scene(loader.load()));
+            stage.showAndWait();
+        } catch (IOException e) {
             return;
         }
-
-        // Counter for listing the top 3
-        int counter = 0;
-        for (int id : top3IDs) {
-            Vehicle vehicle = manager.getVehicle(id);
-            String name = vehicle.getName();
-            double price = vehicle.getPrice();
-
-            String line = String.format("%d. %s(%d): $%.2f %n", ++counter, name, id, price);
-
-            displayString = displayString + line;
-        }
-
-        detailsTextArea.setText(displayString);
     }
 
     /**
