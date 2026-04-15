@@ -51,7 +51,7 @@ public class DealershipAppController {
     private TextArea detailsTextArea;
 
     @FXML
-    private Group statisticsGroup;
+    private VBox statisticsGroup;
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
@@ -411,13 +411,35 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top three most expensive vehicles in the details text area
+     * Displays the price-to-performance ratio of every registered vehicle
+     */
+    @FXML
+    private void displayPriceToPerformanceRatios() {
+        ArrayList<Vehicle> allVehicles = manager.getVehiclesList();
+
+        StringBuilder displayString = new StringBuilder("Price-to-Performance ratios: \n");
+
+        for (Vehicle vehicle : allVehicles) {
+            String name = vehicle.getName();
+            int id = vehicle.getVehicleID();
+            double priceToPerformance = manager.getPriceToHorsepowerRatio(vehicle);
+
+            String line = String.format("%s(%d): %.2f %n", name, id, priceToPerformance);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
+     * Displays the top three most EXPENSIVE vehicles in the details text area
      */
     @FXML
     private void displayTop3Expensive() {
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, true);
 
-        StringBuilder displayString = new StringBuilder();
+        StringBuilder displayString = new StringBuilder("Top 3 most expensive vehicles: \n");
 
         if (top3IDs.isEmpty()) {
             return;
@@ -439,13 +461,13 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top three cheapest vehicles in the details text area
+     * Displays the top three CHEAPEST vehicles in the details text area
      */
     @FXML
     private void displayTop3Cheapest() {
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, false);
 
-        StringBuilder displayString = new StringBuilder();
+        StringBuilder displayString = new StringBuilder("Top 3 cheapest vehicles: \n");
 
         if (top3IDs.isEmpty()) {
             return;
@@ -467,13 +489,13 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 newest vehicles in the details text area
+     * Displays the top 3 NEWEST vehicles in the details text area
      */
     @FXML
     private void displayTop3Newest() {
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, true);
 
-        StringBuilder displayString = new StringBuilder();
+        StringBuilder displayString = new StringBuilder("Top 3 newest vehicles: \n");
 
         if (top3IDs.isEmpty()) {
             return;
@@ -495,13 +517,13 @@ public class DealershipAppController {
     }
 
     /**
-     * Displays the top 3 oldest vehicles in the details text area
+     * Displays the top 3 OLDEST vehicles in the details text area
      */
     @FXML
     private void displayTop3Oldest() {
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, false);
 
-        StringBuilder displayString = new StringBuilder();
+        StringBuilder displayString = new StringBuilder("Top 3 oldest vehicles: \n");
 
         if (top3IDs.isEmpty()) {
             return;
@@ -515,6 +537,118 @@ public class DealershipAppController {
             int manufacturingYear = vehicle.getManufacturingYear();
 
             String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, manufacturingYear);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
+     * Displays the top 3 vehicles with the HIGHEST horsepower in the details text area
+     */
+    @FXML
+    private void displayTop3Horsepowers() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomHorsepower(3, true);
+
+        StringBuilder displayString = new StringBuilder("Top 3 horsepower vehicles: \n");
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int horsepower = vehicle.getHorsepower();
+
+            String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, horsepower);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
+     * Displays the top 3 vehicles with the LOWEST horsepower in the details text area
+     */
+    @FXML
+    private void displayBottom3Horsepowers() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomHorsepower(3, false);
+
+        StringBuilder displayString = new StringBuilder("Bottom 3 horsepower vehicles: \n");
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int horsepower = vehicle.getHorsepower();
+
+            String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, horsepower);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
+     * Displays the top 3 vehicles with the HIGHEST mileages in the details text area
+     */
+    @FXML
+    private void displayTop3Mileages() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomMileage(3, true);
+
+        StringBuilder displayString = new StringBuilder("Top 3 mileage vehicles: \n");
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int mileage = vehicle.getMileage();
+
+            String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, mileage);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
+     * Displays the top 3 vehicles with the LOWEST mileages in the details text area
+     */
+    @FXML
+    private void displayBottom3Mileages() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomMileage(3, false);
+
+        StringBuilder displayString = new StringBuilder("Bottom 3 mileage vehicles: \n");
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int mileage = vehicle.getMileage();
+
+            String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, mileage);
 
             displayString.append(line);
         }
