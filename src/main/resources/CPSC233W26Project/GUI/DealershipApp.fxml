@@ -59,8 +59,8 @@
             <MenuItem mnemonicParsing="false" onAction="#openFileAction" text="Open…" />
                   <MenuItem mnemonicParsing="false" onAction="#addFromMenuAction" text="Add From..." />
             <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Save" />
-            <MenuItem mnemonicParsing="false" text="Save As…" />
+            <MenuItem mnemonicParsing="false" text="Save" onAction="#saveMenuAction"/>
+            <MenuItem mnemonicParsing="false" text="Save As…" onAction="#saveAsMenuAction"/>
             <SeparatorMenuItem mnemonicParsing="false" />
             <MenuItem mnemonicParsing="false" onAction="#handleQuit" text="Quit" />
           </items>
