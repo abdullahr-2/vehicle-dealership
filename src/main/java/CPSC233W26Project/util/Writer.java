@@ -33,19 +33,25 @@ public class Writer {
      * @param file The file to which the files will be saved
      * @param manager The VehicleManager containing all registered vehicles
      */
-    public static void saveFile(File file, VehicleManager manager) {
+    public static boolean saveFile(File file, VehicleManager manager) {
+        boolean success = false;
+
         try (PrintWriter pw = new PrintWriter(file)) {
             String separator = ",";
 
-            for(Vehicle vehicle : manager.getVehiclesList()){
+            for (Vehicle vehicle : manager.getVehiclesList()){
                 // Get all fields as Strings
                 String[] allInfo = vehicle.exportFields();
 
                 // Join fields with separated and write the line
                 pw.println(String.join(separator, allInfo));
             }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+
+            success = true;
+        } catch (Exception e) {
+            System.err.println("File could not be saved!");
         }
+
+        return success;
     }
 }

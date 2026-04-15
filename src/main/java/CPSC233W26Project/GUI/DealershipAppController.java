@@ -62,14 +62,23 @@ public class DealershipAppController {
     private File openedFile;
 
     public void initData(List<String> args){
-        if(args.size() == 1){
-            try{
-                File file = new File(args.getFirst());
-                openFile(file);
-            }catch(Exception e){
-                statusLabel.setText("Invalid file in arguments");
-            }
+        if (args == null || args.isEmpty()) {
+            statusLabel.setText("No file provided. No data loaded!");
+            return;
         }
+
+        if (args.size() != 1) {
+            statusLabel.setText("Too many arguments provided. No data loaded!");
+            return;
+        }
+
+        File file = new File(args.getFirst());
+        if(!file.exists() || !file.isFile()) {
+            statusLabel.setText("World file not found: " + args.getFirst());
+            return;
+        }
+
+        openFile(file, true);
     }
 
     @FXML
@@ -556,81 +565,117 @@ public class DealershipAppController {
         Platform.exit();
     }
 
-    @FXML
-    private void openFileAction() {
-        try{
-            //Clears all vehicles in list not add, but open one file
-            manager.resetData();
-            openFileDialog();
-        }catch(Exception e){
-            statusLabel.setText("Error: Could not open file");
-        }
-
-    }
-
-    @FXML
-    private void addFromMenuAction() {
-        try {
-            openFileDialog();
-        } catch (Exception e) {
-            statusLabel.setText("Error: Could not open file");
-        }
-    }
-
-    private void openFileDialog() {
+    /**
+     * Handles the file choosing process.
+     *
+     * @param overrideData true if current data should be overridden, false otherwise
+     */
+    private void openFileDialog(boolean overrideData) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Open File");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
-        File file = fileChooser.showOpenDialog(null);
-        openFile(file);
+        File selectedFile = fileChooser.showOpenDialog(null);
+        openFile(selectedFile, overrideData);
     }
 
+    /**
+     * Handles the loading of a file given a file argument.
+     *
+     * @param file the File being loaded
+     * @param overrideData true if current data should be overridden, false otherwise
+     */
+    private void openFile(File file, boolean overrideData){
+        if (file != null) {
+            Reader.readFile(file, manager);
 
-    private void openFile(File file){
-        Reader.readFile(file, manager);
-        refreshVehiclesList(manager.getVehiclesList());
-        setStatisticsGroupVisible(true);
-        statusLabel.setText("File Opened");
-        openedFile = file;
+            refreshVehiclesList(manager.getVehiclesList());
+            setStatisticsGroupVisible(true);
+
+            statusLabel.setText("File opened: " + file);
+
+            // Opened file should not change if only adding new data and not overriding current data
+            if (overrideData) {
+                openedFile = file;
+            }
+        } else {
+            statusLabel.setText("No file chosen!");
+        }
     }
 
+    /**
+     * Runs the file loading process when invoked.
+     * <p>
+     * Deletes all current data in the system and overrides with file data.
+     */
+    @FXML
+    private void openFileAction() {
+        boolean overrideData = true;
+
+        try {
+            // Clears all vehicles in list not add, but open one file
+            manager.resetData();
+            openFileDialog(overrideData);
+        } catch(Exception e) {
+            statusLabel.setText("Error: Could not open file!");
+        }
+    }
+
+    /**
+     * Runs the file loading process when invoked.
+     * <p>
+     * Does not delete current data in the system, file data is added to current data instead.
+     */
+    @FXML
+    private void addFromMenuAction() {
+        boolean overrideData = false;
+
+        try {
+            openFileDialog(false);
+        } catch (Exception e) {
+            statusLabel.setText("Error: Could not open file!");
+        }
+    }
 
     @FXML
     private void saveMenuAction(){
-        try {
-            if (openedFile != null) {
+        if (openedFile != null) {
+            try {
                 if (!manager.getVehiclesList().isEmpty()) {
                     Writer.saveFile(openedFile, manager);
-                    statusLabel.setText("File Saved to " + openedFile);
+                    statusLabel.setText("File saved to " + openedFile.getAbsoluteFile());
                 } else {
-                    statusLabel.setText("There are no Vehicles to Save");
+                    statusLabel.setText("There are no vehicles to save!");
                 }
-            } else {
-                statusLabel.setText("No file opened to save");
+
+            } catch (Exception e) {
+                statusLabel.setText("Failed to save file!");
             }
-        }catch (Exception e) {
-            statusLabel.setText("Error saving file");
+        } else {
+            saveAsMenuAction(); // Automatically run 'Save as' if current file is null
         }
     }
 
 
     @FXML
     private void saveAsMenuAction(){
-        try {
-            if (!manager.getVehiclesList().isEmpty()) {
-                FileChooser fileChooser = new FileChooser();
-                fileChooser.setTitle("Save As");
-                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
-                File file = fileChooser.showSaveDialog(null);
-                Writer.saveFile(file, manager);
-                statusLabel.setText("File Saved to " + file);
-            } else {
-                statusLabel.setText("There are no Vehicles to Save");
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save As");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
+        File selectedFile = fileChooser.showSaveDialog(null);
+
+        if (selectedFile != null) {
+            try {
+                if (!manager.getVehiclesList().isEmpty()) {
+                    Writer.saveFile(selectedFile, manager);
+                    statusLabel.setText("File saved to " + selectedFile);
+                } else {
+                    statusLabel.setText("There are no vehicles to save!");
+                }
+            }catch (Exception e){
+                statusLabel.setText("Error: Could not save file");
             }
-        }catch (Exception e){
-            statusLabel.setText("Error: Could not save file");
+        } else {
+            statusLabel.setText("Save cancelled.");
         }
     }
-
-
 }

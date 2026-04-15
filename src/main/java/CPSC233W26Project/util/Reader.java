@@ -89,10 +89,12 @@ public class Reader {
                 if (vehicle != null) {
                     manager.addVehicle(vehicle);
                 }
+
             }
            System.out.println("File Loaded");
-        } catch (IOException e) {
-            System.out.println("Could not read file. File not Loaded!");
+
+        } catch (Exception e) {
+            System.err.println("Could not read file. File not Loaded!");
         }
     }
 
