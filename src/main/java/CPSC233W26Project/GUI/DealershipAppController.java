@@ -546,6 +546,62 @@ public class DealershipAppController {
         detailsTextArea.setText(String.valueOf(displayString));
     }
 
+    /**
+     * Displays the top 3 vehicles with the highest horsepower in the details text area
+     */
+    @FXML
+    private void displayTop3Horsepowers() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomHorsepower(3, true);
+
+        StringBuilder displayString = new StringBuilder("Top 3 horsepower vehicles: \n");
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int horsepower = vehicle.getHorsepower();
+
+            String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, horsepower);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
+     * Displays the top 3 vehicles with the lowest horsepower in the details text area
+     */
+    @FXML
+    private void displayBottom3Horsepowers() {
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomHorsepower(3, false);
+
+        StringBuilder displayString = new StringBuilder("Bottom 3 horsepower vehicles: \n");
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int horsepower = vehicle.getHorsepower();
+
+            String line = String.format("%d. %s(%d): %d %n", ++counter, name, id, horsepower);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
     @FXML
     private void compareStatistics() {
         // Load the compareStatistics window
