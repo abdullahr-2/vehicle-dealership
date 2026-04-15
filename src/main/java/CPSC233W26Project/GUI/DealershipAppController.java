@@ -12,6 +12,9 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
@@ -677,5 +680,41 @@ public class DealershipAppController {
         } else {
             statusLabel.setText("Save cancelled.");
         }
+    }
+
+    /**
+     * Handles the event when a file is dropped onto the application.
+     * This method retrieves the file from the Dragboard and attempts to load it.
+     * <p>
+     * Function was copied from CPSC 233 W26 Assignment 3.
+     *
+     * @param event the DragEvent triggered when a file is dropped
+     */
+    @FXML
+    private void loadDrag(DragEvent event) {
+        // Retrieve the dragboard which contains the data being dragged
+        Dragboard db = event.getDragboard();
+
+        // Check if dragboard contains files
+        if (!db.hasFiles()) {
+            return;
+        }
+
+        // Get the first file from the list of dragged files, and load it
+        File draggedFile = db.getFiles().getFirst();
+        openFile(draggedFile, true);
+    }
+
+    /**
+     * Handles the drag-over event, allowing files to be dragged into the application.
+     * This method enables the transfer mode so the drop can occur.
+     * <p>
+     * Function was copied from CPSC 233 W26 Assignment 3.
+     *
+     * @param event the DragEvent triggered when a file is dragged over the component
+     */
+    @FXML
+    private void allowDrag(DragEvent event) {
+        event.acceptTransferModes(TransferMode.LINK);
     }
 }

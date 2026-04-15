@@ -33,9 +33,7 @@ public class Writer {
      * @param file The file to which the files will be saved
      * @param manager The VehicleManager containing all registered vehicles
      */
-    public static boolean saveFile(File file, VehicleManager manager) {
-        boolean success = false;
-
+    public static void saveFile(File file, VehicleManager manager) {
         try (PrintWriter pw = new PrintWriter(file)) {
             String separator = ",";
 
@@ -46,12 +44,8 @@ public class Writer {
                 // Join fields with separated and write the line
                 pw.println(String.join(separator, allInfo));
             }
-
-            success = true;
         } catch (Exception e) {
             System.err.println("File could not be saved!");
         }
-
-        return success;
     }
 }

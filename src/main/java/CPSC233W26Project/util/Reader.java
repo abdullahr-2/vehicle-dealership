@@ -91,12 +91,10 @@ public class Reader {
                 }
 
             }
-           System.out.println("File Loaded");
+            System.out.println("File Loaded");
 
         } catch (Exception e) {
-            System.err.println("Could not read file. File not Loaded!");
+            System.err.println("Could not read file. File not loaded!");
         }
     }
-
-
 }
