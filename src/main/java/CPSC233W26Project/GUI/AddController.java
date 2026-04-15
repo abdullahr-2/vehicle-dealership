@@ -234,29 +234,17 @@ public class AddController {
 
                     if (numOfDoors <= 0) {
                         String errorMessage = "Number of doors must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
                     if (seatCapacity <= 0) {
                         String errorMessage = "Seating capacity must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
                     if (trunkCapacity <= 0) {
                         String errorMessage = "Trunk capacity must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
 
@@ -270,20 +258,12 @@ public class AddController {
 
                     if (seatHeight <= 0) {
                         String errorMessage = "Seat height must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
                     if (wheelbase <= 0) {
                         String errorMessage = "Wheelbase must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
 
@@ -297,20 +277,12 @@ public class AddController {
 
                     if (towingCapacity <= 0) {
                         String errorMessage = "Towing capacity must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
                     if (payloadCapacity <= 0) {
                         String errorMessage = "Payload capacity must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
 
@@ -325,38 +297,22 @@ public class AddController {
 
                     if (wingspan <= 0) {
                         String errorMessage = "Wingspan must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
                     if (cruisingAltitude <= 0) {
                         String errorMessage = "Cruising Altitude must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
                     if (numOfEngines <= 0) {
                         String errorMessage = "Number of engines must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
                     if (passengerCapacity <= 0) {
                         String errorMessage = "Passenger capacity must be greater than 0!";
-
-                        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-                        alert.setTitle("Error");
-
-                        alert.show();
+                        createErrorAlert(errorMessage);
                         return;
                     }
 
@@ -388,11 +344,15 @@ public class AddController {
                     3. Did not choose a dropdown option
                     """;
 
-            Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
-            alert.setTitle("Error");
-
-            alert.show();
+            createErrorAlert(errorMessage);
         }
+    }
+    
+    private void createErrorAlert(String errorMessage) {
+        Alert alert = new Alert(Alert.AlertType.WARNING, errorMessage);
+        alert.setTitle("Error");
+
+        alert.show();
     }
 
     /**
