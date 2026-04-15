@@ -465,7 +465,7 @@ public class DealershipAppController {
     private void openFileAction() {
         try{
             //Clears all vehicles in list not add, but open one file
-            manager.getVehiclesList().clear();
+            manager.resetData();
             openFileDialog();
         }catch(Exception e){
             statusLabel.setText("Error: Could not open file");
