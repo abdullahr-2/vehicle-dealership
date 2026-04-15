@@ -436,7 +436,8 @@ public class DealershipAppController {
             fileChooser.setTitle("Open File");
             fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
             File file = fileChooser.showOpenDialog(null);
-            //TODO: add a reset to manager so opening a file only adds information from that file.
+            //Clears all vehicles in list not add, but open one file
+            manager.getVehiclesList().clear();
             Reader.readFile(file, manager);
             refreshVehiclesList(manager.getVehiclesList());
             setStatisticsGroupVisible(true);
