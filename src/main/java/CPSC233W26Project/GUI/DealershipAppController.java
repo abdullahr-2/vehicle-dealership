@@ -12,9 +12,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.input.DragEvent;
-import javafx.scene.input.Dragboard;
-import javafx.scene.input.TransferMode;
+import javafx.scene.input.*;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
@@ -256,15 +254,13 @@ public class DealershipAppController {
         switch (currentFilter) {
             case "ALL VEHICLES" -> {
                 // Make search bar invisible
-                searchBar.setVisible(false);
-                searchBar.setManaged(false);
+                searchBarVisibility(false);
 
                 filtered.addAll(allVehicles);
             }
             case "CAR" -> {
                 // Make search bar invisible
-                searchBar.setVisible(false);
-                searchBar.setManaged(false);
+                searchBarVisibility(false);
 
                 for (Vehicle vehicle : allVehicles) {
                     if (vehicle instanceof Car) {
@@ -274,8 +270,7 @@ public class DealershipAppController {
             }
             case "MOTORCYCLE" -> {
                 // Make search bar invisible
-                searchBar.setVisible(false);
-                searchBar.setManaged(false);
+                searchBarVisibility(false);
 
                 for (Vehicle vehicle : allVehicles) {
                     if (vehicle instanceof Motorcycle) {
@@ -285,8 +280,7 @@ public class DealershipAppController {
             }
             case "TRUCK" -> {
                 // Make search bar invisible
-                searchBar.setVisible(false);
-                searchBar.setManaged(false);
+                searchBarVisibility(false);
 
                 for (Vehicle vehicle : allVehicles) {
                     if (vehicle instanceof Truck) {
@@ -296,8 +290,7 @@ public class DealershipAppController {
             }
             case "PLANE" -> {
                 // Make search bar invisible
-                searchBar.setVisible(false);
-                searchBar.setManaged(false);
+                searchBarVisibility(false);
 
                 for (Vehicle vehicle : allVehicles) {
                     if (vehicle instanceof Plane) {
@@ -307,8 +300,7 @@ public class DealershipAppController {
             }
             case "SPECIFIC" -> {
                 // Make search bar visible
-                searchBar.setVisible(true);
-                searchBar.setManaged(true);
+                searchBarVisibility(true);
 
                 Vehicle foundVehicle = handleSpecificSearch(allVehicles);
 
@@ -319,6 +311,15 @@ public class DealershipAppController {
         }
 
         refreshVehiclesList(filtered);
+    }
+
+    /**
+     * Helper function to set visibility of search bar
+     * @param visible true or false if the search bar is visible
+     */
+    private void searchBarVisibility(boolean visible) {
+        searchBar.setVisible(visible);
+        searchBar.setManaged(visible);
     }
 
     /**
@@ -767,7 +768,7 @@ public class DealershipAppController {
         boolean overrideData = false;
 
         try {
-            openFileDialog(false);
+            openFileDialog(overrideData);
         } catch (Exception e) {
             statusLabel.setText("Error: Could not open file!");
         }
