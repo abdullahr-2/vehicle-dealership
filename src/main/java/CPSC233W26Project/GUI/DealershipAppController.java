@@ -351,27 +351,8 @@ public class DealershipAppController {
      */
     @FXML
     private void displayTop3Expensive() {
-        String displayString = "";
-
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, true);
-
-        if (top3IDs.isEmpty()) {
-            return;
-        }
-
-        // Counter for listing the top 3
-        int counter = 0;
-        for (int id : top3IDs) {
-            Vehicle vehicle = manager.getVehicle(id);
-            String name = vehicle.getName();
-            double price = vehicle.getPrice();
-
-            String line = String.format("%d. %s(%d): $%.2f %n", ++counter, name, id, price);
-
-            displayString = displayString + line;
-        }
-
-        detailsTextArea.setText(displayString);
+        displayTopThree(top3IDs);
     }
 
     /**
@@ -379,10 +360,16 @@ public class DealershipAppController {
      */
     @FXML
     private void displayTop3Cheapest() {
-        String displayString = "";
-
         ArrayList<Integer> top3IDs = manager.getIDTopOrBottomPrice(3, false);
+        displayTopThree(top3IDs);
+    }
 
+    /**
+     * displays the top three vehicles using given ID's from top3IDs
+     * @param top3IDs an array of the top three ID's in a field
+     */
+    private void displayTopThree(ArrayList<Integer> top3IDs){
+        String displayString = "";
         if (top3IDs.isEmpty()) {
             return;
         }
