@@ -66,8 +66,7 @@ public class DealershipAppController {
         searchDropdown.getItems().addAll(searchOptions);
 
         // Set unnecessary nodes as invisible at the start, and make sure they don't occupy space when invisible
-        statisticsGroup.setVisible(false);
-        statisticsGroup.setManaged(false);
+        setStatisticsGroupVisible(false);
 
         searchBar.setManaged(false);
         searchBar.setVisible(false);
@@ -121,14 +120,22 @@ public class DealershipAppController {
             stage.showAndWait(); // Window stays open until user closes
 
             // Upon success in adding, make statistics buttons visible
-            statisticsGroup.setVisible(true);
-            statisticsGroup.setManaged(true);
+            setStatisticsGroupVisible(true);
 
             // Clear details field after adding
             detailsTextArea.clear();
         } catch (IOException e) {
             return;
         }
+    }
+
+    /**
+     * Helper function that sets statistics group visible or not
+     * @param visible is visible true or false
+     */
+    private void setStatisticsGroupVisible(boolean visible) {
+        statisticsGroup.setVisible(visible);
+        statisticsGroup.setManaged(visible);
     }
 
     /**
