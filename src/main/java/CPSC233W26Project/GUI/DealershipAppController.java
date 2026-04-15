@@ -464,12 +464,15 @@ public class DealershipAppController {
 
     @FXML
     private void compareStatistics() {
-        //Load the compareStatistics window
+        // Load the compareStatistics window
         try {
             FXMLLoader loader = new FXMLLoader(CompareStatisticsController.class.getResource("CompareStatistics.fxml"));
             Stage stage = new Stage();
+
             stage.setTitle("Compare Statistics");
             stage.setScene(new Scene(loader.load()));
+
+            stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
         } catch (IOException e) {
             return;
