@@ -16,7 +16,7 @@ import javafx.stage.Stage;
  * Handles creation of Vehicles. Users must input into fields,
  * and it constructs a vehicle with the corresponding input
  */
-public class AddController {
+public class CreateVehicleController {
     @FXML
     private TextField horsepowerField;
 

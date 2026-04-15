@@ -101,12 +101,12 @@ public class DealershipAppController {
     @FXML
     public void openAddWindow() {
         try {
-            FXMLLoader loader = new FXMLLoader(AddController.class.getResource("AddView.fxml"));
+            FXMLLoader loader = new FXMLLoader(CreateVehicleController.class.getResource("CreateVehicleView.fxml"));
 
             Parent root = loader.load();
 
             // Find AddController and set the entity type to the selected
-            AddController controller = loader.getController();
+            CreateVehicleController controller = loader.getController();
 
             Stage stage = new Stage();
 
