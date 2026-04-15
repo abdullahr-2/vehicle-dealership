@@ -431,25 +431,36 @@ public class DealershipAppController {
 
     @FXML
     private void openFileAction() {
-        try {
-            FileChooser fileChooser = new FileChooser();
-            fileChooser.setTitle("Open File");
-            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
-            File file = fileChooser.showOpenDialog(null);
+        try{
+            openFile();
             //Clears all vehicles in list not add, but open one file
             manager.getVehiclesList().clear();
-            Reader.readFile(file, manager);
-            refreshVehiclesList(manager.getVehiclesList());
-            setStatisticsGroupVisible(true);
-            statusLabel.setText("File Opened");
-            openedFile = file;
-        } catch (Exception e) {
+        }catch(Exception e){
             statusLabel.setText("Error: Could not open file");
         }
 
     }
 
-    //TODO: add a menu option to add information from another file
+    @FXML
+    private void addFromMenuAction() {
+        try {
+            openFile();
+        } catch (Exception e) {
+            statusLabel.setText("Error: Could not open file");
+        }
+    }
+
+    private void openFile() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Open File");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text File", "*.txt"));
+        File file = fileChooser.showOpenDialog(null);
+        Reader.readFile(file, manager);
+        refreshVehiclesList(manager.getVehiclesList());
+        setStatisticsGroupVisible(true);
+        statusLabel.setText("File Opened");
+        openedFile = file;
+    }
 
 
     @FXML
