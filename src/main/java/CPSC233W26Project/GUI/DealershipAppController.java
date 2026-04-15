@@ -441,14 +441,16 @@ public class DealershipAppController {
             Reader.readFile(file, manager);
             refreshVehiclesList(manager.getVehiclesList());
             setStatisticsGroupVisible(true);
+            statusLabel.setText("File Opened");
             openedFile = file;
         } catch (Exception e) {
-            return;
+            statusLabel.setText("Error: Could not open file");
         }
 
     }
 
     //TODO: add a menu option to add information from another file
+
 
     @FXML
     private void saveMenuAction(){
