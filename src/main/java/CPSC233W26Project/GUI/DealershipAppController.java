@@ -12,9 +12,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.input.DragEvent;
-import javafx.scene.input.Dragboard;
-import javafx.scene.input.TransferMode;
+import javafx.scene.input.*;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
@@ -633,7 +631,7 @@ public class DealershipAppController {
         boolean overrideData = false;
 
         try {
-            openFileDialog(false);
+            openFileDialog(overrideData);
         } catch (Exception e) {
             statusLabel.setText("Error: Could not open file!");
         }
