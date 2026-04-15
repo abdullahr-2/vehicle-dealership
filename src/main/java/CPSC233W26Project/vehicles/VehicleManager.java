@@ -343,7 +343,8 @@ public class VehicleManager {
     // AVERAGE METHODS
 
     /**
-     * Returns the average price of all registered vehicles
+     * Returns the average price of all registered vehicles.
+     *
      * @return the calculated average price
      */
     public double getAveragePrice() {
@@ -358,7 +359,8 @@ public class VehicleManager {
     }
 
     /**
-     * Returns the average mileage of all registered vehicles
+     * Returns the average mileage of all registered vehicles.
+     *
      * @return the calculated average mileage
      */
     public double getAverageMileage() {
@@ -370,5 +372,17 @@ public class VehicleManager {
         }
 
         return sum / registeredVehicles.size();
+    }
+
+    /**
+     * Returns the price-to-horsepower ratio of a given vehicle
+     * @param vehicle the Vehicle having its price-to-horsepower ratio calculated
+     * @return the price-to-horsepower ratio
+     */
+    public double getPriceToHorsepowerRatio(Vehicle vehicle) {
+        double price = vehicle.getPrice();
+        int horsepower = vehicle.getHorsepower();
+
+        return price / horsepower;
     }
 }
