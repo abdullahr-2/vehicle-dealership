@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<SplitPane dividerPositions="0.5" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CPSC233W26Project.GUI.CreateVehicleController">
+  <items>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+         <children>
+            <Label layoutX="14.0" layoutY="14.0" text="Basic Info" textAlignment="CENTER" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label layoutX="14.0" layoutY="55.0" text="Name" textAlignment="CENTER" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="60.0" />
+            <Label layoutX="24.0" layoutY="70.0" text="Price" textAlignment="CENTER" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="90.0" />
+            <Label layoutX="24.0" layoutY="100.0" text="Horsepower" textAlignment="CENTER" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="120.0" />
+            <Label layoutX="24.0" layoutY="130.0" text="Mileage" textAlignment="CENTER" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="150.0" />
+            <Label layoutX="24.0" layoutY="160.0" text="Manufacturing Year" textAlignment="CENTER" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="180.0" />
+            <Label fx:id="vehicleTypeLabel" layoutX="24.0" layoutY="190.0" text="Vehicle Type" textAlignment="CENTER" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="210.0" />
+            <TextField fx:id="nameField" layoutX="58.0" layoutY="56.0" promptText="anything allowed" AnchorPane.leftAnchor="58.0" AnchorPane.topAnchor="56.0" />
+            <TextField fx:id="priceField" layoutX="58.0" layoutY="86.0" promptText="decimals allowed" AnchorPane.leftAnchor="58.0" AnchorPane.topAnchor="86.0" />
+            <TextField fx:id="horsepowerField" layoutX="95.0" layoutY="116.0" promptText="whole number" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="116.0" />
+            <TextField fx:id="mileageField" layoutX="68.0" layoutY="146.0" promptText="whole number" AnchorPane.leftAnchor="68.0" AnchorPane.topAnchor="146.0" />
+            <TextField fx:id="yearField" layoutX="128.0" layoutY="176.0" promptText="whole number" AnchorPane.leftAnchor="128.0" AnchorPane.topAnchor="176.0" />
+            <ComboBox fx:id="vehicleTypeDropdown" layoutX="95.0" layoutY="206.0" onAction="#handleTypeChosen" prefWidth="150.0" AnchorPane.leftAnchor="95.0" AnchorPane.topAnchor="206.0" />
+         </children></AnchorPane>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+         <children>
+            <Group fx:id="carFieldsGroup" visible="false" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
+               <children>
+                  <Label layoutX="14.0" layoutY="5.0" text="Body Style" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="35.0" text="Number of Doors" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="65.0" text="Seating Capacity" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="95.0" text="Trunk Capacity" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="125.0" text="Transmission Type" textAlignment="CENTER" />
+                  <ComboBox fx:id="bodyStyleDropdown" layoutX="80.0" prefWidth="150.0" />
+                  <TextField fx:id="numOfDoorsField" layoutX="115.0" layoutY="30.0" promptText="whole number" />
+                  <TextField fx:id="seatCapacityField" layoutX="110.0" layoutY="60.0" promptText="whole number" />
+                  <TextField fx:id="trunkCapacityField" layoutX="100.0" layoutY="90.0" promptText="whole number (in liters)" />
+                  <ComboBox fx:id="transmissionDropdown" layoutX="120.0" layoutY="120.0" prefWidth="150.0" />
+               </children></Group>
+            <Group fx:id="motorcycleFieldsGroup" layoutX="10.0" layoutY="65.0" visible="false" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
+               <children>
+                  <Label layoutX="14.0" layoutY="5.0" text="Handle Bar Style" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="35.0" text="Seat Height" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="65.0" text="Wheelbase" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="95.0" text="Fairing Type" textAlignment="CENTER" />
+                  <ComboBox fx:id="handleBarDropdown" layoutX="110.0" prefWidth="150.0" />
+                  <TextField fx:id="seatHeightField" layoutX="85.0" layoutY="30.0" promptText="whole number (in inches)" />
+                  <TextField fx:id="wheelbaseField" layoutX="80.0" layoutY="60.0" promptText="whole number (in inches)" />
+                  <ComboBox fx:id="fairingDropdown" layoutX="90.0" layoutY="90.0" prefWidth="150.0" />
+               </children>
+            </Group>
+            <Group fx:id="truckFieldsGroup" layoutX="10.0" layoutY="65.0" visible="false" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
+               <children>
+                  <Label layoutX="14.0" layoutY="5.0" text="Cargo Bed Size" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="35.0" text="Towing Capacity" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="65.0" text="Payload Capacity" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="95.0" text="Axle Configuration" textAlignment="CENTER" />
+                  <ComboBox fx:id="bedSizeDropdown" layoutX="105.0" prefWidth="150.0" />
+                  <TextField fx:id="towingCapField" layoutX="115.0" layoutY="30.0" promptText="whole number (in pounds)" />
+                  <TextField fx:id="payloadCapField" layoutX="115.0" layoutY="60.0" promptText="whole number (in pounds)" />
+                  <ComboBox fx:id="axleConfigDropdown" layoutX="120.0" layoutY="90.0" prefWidth="150.0" />
+               </children>
+            </Group>
+            <Group fx:id="planeFieldsGroup" layoutX="10.0" layoutY="65.0" visible="false" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="55.0">
+               <children>
+                  <Label layoutX="14.0" layoutY="5.0" text="Wingspan" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="35.0" text="Crusing Altitude" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="65.0" text="Number of Engines" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="95.0" text="Passenger Capacity" textAlignment="CENTER" />
+                  <Label layoutX="14.0" layoutY="125.0" text="Landing Gear Config" textAlignment="CENTER" />
+                  <TextField fx:id="wingspanField" layoutX="75.0" promptText="whole number (in feet)" />
+                  <TextField fx:id="altitudeField" layoutX="110.0" layoutY="30.0" promptText="whole number (in feet)" />
+                  <TextField fx:id="numOfEnginesField" layoutX="130.0" layoutY="60.0" promptText="whole number" />
+                  <TextField fx:id="passengerCapField" layoutX="130.0" layoutY="90.0" promptText="whole number" />
+                  <ComboBox fx:id="landingGearConfigDropdown" layoutX="130.0" layoutY="120.0" prefWidth="150.0" />
+               </children>
+            </Group>
+            <Button fx:id="addVehicleButton" layoutX="198.0" layoutY="358.0" mnemonicParsing="false" onAction="#handleAddVehicle" text="Add Vehicle" AnchorPane.bottomAnchor="14.0" AnchorPane.rightAnchor="14.0" />
+            <Label text="Specific Info" textAlignment="CENTER" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Button fx:id="editVehicleButton" layoutX="208.0" layoutY="368.0" mnemonicParsing="false" onAction="#handleAddVehicle" text="Edit Vehicle" visible="false" AnchorPane.bottomAnchor="14.0" AnchorPane.rightAnchor="14.0" />
+         </children></AnchorPane>
+  </items>
+</SplitPane>
