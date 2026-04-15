@@ -53,7 +53,7 @@ public class DealershipAppController {
     private TextArea detailsTextArea;
 
     @FXML
-    private Group statisticsGroup;
+    private VBox statisticsGroup;
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 

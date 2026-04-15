@@ -110,7 +110,7 @@
 
                       <ScrollPane prefHeight="200.0" prefWidth="788.0">
                           <content>
-                              <AnchorPane onDragDropped="#loadDrag" onDragOver="#allowDrag" minHeight="0.0" minWidth="0.0" prefHeight="544.0" prefWidth="418.0">
+                              <AnchorPane minHeight="0.0" minWidth="0.0" onDragDropped="#loadDrag" onDragOver="#allowDrag" prefHeight="544.0" prefWidth="418.0">
                                   <children>
                               <ComboBox fx:id="searchDropdown" layoutX="95.0" onAction="#handleSearchDropdown" prefHeight="26.0" prefWidth="117.0" promptText="Search Type" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="55.0" />
                                       <Label layoutX="20.0" layoutY="10.0" text="Vehicles" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="15.0">
@@ -131,64 +131,88 @@
                           </content>
                       </ScrollPane>
 
-                      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0">
+                      <ScrollPane fitToWidth="true" vbarPolicy="ALWAYS" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0">
                           <content>
-                              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="685.0" prefWidth="430.0">
+                              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="900.0" prefWidth="430.0">
                                   <children>
                                       <Label layoutX="54.0" layoutY="52.0" text="Statistics" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0">
                                  <font>
                                     <Font name="System Bold" size="24.0" />
                                  </font></Label>
                               <TextArea fx:id="detailsTextArea" editable="false" layoutX="20.0" layoutY="52.0" prefHeight="131.0" prefWidth="235.0" promptText="This is where the stats will be." AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="60.0" />
-                              <Group fx:id="statisticsGroup" layoutX="20.0" layoutY="233.0" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="233.0">
+                              <VBox fx:id="statisticsGroup" spacing="10.0" layoutX="20.0" layoutY="233.0" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="233.0">
                                  <children>
                                     <Button fx:id="displayCountButton" onAction="#displayVehicleCount" text="Display Vehicle Count">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="averageMileageButton" layoutY="60.0" onAction="#displayAverageMileage" text="Get Average Mileage">
+                                    <Button fx:id="averageMileageButton" onAction="#displayAverageMileage" text="Get Average Mileage">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="averagePriceButton" layoutY="120.0" onAction="#displayAveragePrice" text="Get Average Price">
+                                    <Button fx:id="averagePriceButton" onAction="#displayAveragePrice" text="Get Average Price">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="top3ExpensiveButton" layoutY="180.0" onAction="#displayTop3Expensive" text="Top 3 Most Expensive">
+                                    <Button fx:id="pricePerformanceRatioButton" text="Price-to-Performance">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="top3CheapestButton" layoutY="240.0" onAction="#displayTop3Cheapest" text="Top 3 Cheapest">
+                                    <Button fx:id="top3ExpensiveButton" onAction="#displayTop3Expensive" text="Top 3 Most Expensive">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button layoutY="299.0" onAction="#displayTop3Newest" text="Top 3 Newest">
+                                    <Button fx:id="top3CheapestButton" onAction="#displayTop3Cheapest" text="Top 3 Cheapest">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button layoutY="357.0" onAction="#displayTop3Oldest" text="Top 3 Oldest">
+                                    <Button fx:id="top3NewestButton" onAction="#displayTop3Newest" text="Top 3 Newest">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button layoutY="413.0" onAction="#compareStatistics" text="Compare Vehicles">
+                                    <Button fx:id="top3OldestButton" onAction="#displayTop3Oldest" text="Top 3 Oldest">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="top3HPButton" onAction="#displayTop3Oldest" text="Top 3 Horsepowers">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="bot3HPButton" onAction="#displayTop3Oldest" text="Bottom 3 Horsepowers">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="top3MileageButton" onAction="#displayTop3Oldest" text="Top 3 Mileages">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="bot3MileageButton" onAction="#displayTop3Oldest" text="Bottom 3 Mileages">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="compareButton" onAction="#compareStatistics" text="Compare Vehicles">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
                                  </children>
-                              </Group>
+                              </VBox>
                                   </children>
                               </AnchorPane>
                           </content>
                       </ScrollPane>
-
                   </items>
               </SplitPane>
           </children>
