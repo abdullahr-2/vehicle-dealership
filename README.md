@@ -8,9 +8,6 @@ It allows users to store and organize multiple types of vehicles, including cars
 Users can add, edit, and delete vehicles at any time. The program also provides various output features, such as displaying all vehicles or a specific vehicle, identifying the top three vehicles based on mileage, price, or other numerical stats, and determining the newest or oldest vehicles in inventory.
 Additionally, it allows users to compare two vehicles based on their stored data.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
 [//]: # (## Visuals)
 <!--maybe add later -->
 
