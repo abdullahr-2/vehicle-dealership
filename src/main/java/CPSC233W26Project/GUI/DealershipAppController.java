@@ -464,9 +464,9 @@ public class DealershipAppController {
     @FXML
     private void openFileAction() {
         try{
-            openFileDialog();
             //Clears all vehicles in list not add, but open one file
             manager.getVehiclesList().clear();
+            openFileDialog();
         }catch(Exception e){
             statusLabel.setText("Error: Could not open file");
         }
