@@ -413,6 +413,28 @@ public class DealershipAppController {
     }
 
     /**
+     * Displays the price-to-performance ratio of every registered vehicle
+     */
+    @FXML
+    private void displayPriceToPerformance() {
+        ArrayList<Vehicle> allVehicles = manager.getVehiclesList();
+
+        StringBuilder displayString = new StringBuilder("Price-to-Performance ratios: \n");
+
+        for (Vehicle vehicle : allVehicles) {
+            String name = vehicle.getName();
+            int id = vehicle.getVehicleID();
+            double priceToPerformance = manager.getPriceToHorsepowerRatio(vehicle);
+
+            String line = String.format("%s(%d): %.2f %n", name, id, priceToPerformance);
+
+            displayString.append(line);
+        }
+
+        detailsTextArea.setText(String.valueOf(displayString));
+    }
+
+    /**
      * Displays the top three most expensive vehicles in the details text area
      */
     @FXML

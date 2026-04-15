@@ -157,7 +157,7 @@
                                           <Font size="20.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="pricePerformanceRatioButton" text="Price-to-Performance">
+                                    <Button fx:id="pricePerformanceRatioButton" onAction="#displayPriceToPerformance" text="Price-to-Performance">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
