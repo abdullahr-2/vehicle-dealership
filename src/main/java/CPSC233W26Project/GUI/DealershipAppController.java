@@ -146,7 +146,9 @@ public class DealershipAppController {
             stage.showAndWait(); // Window stays open until user closes
 
             // Upon success in adding, make statistics buttons visible
-            setStatisticsGroupVisible(true);
+            if (!manager.getVehiclesList().isEmpty()) {
+                setStatisticsGroupVisible(true);
+            }
 
             // Clear details field after adding
             detailsTextArea.clear();
