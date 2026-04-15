@@ -16,10 +16,10 @@ public class CompareStatisticsController {
     private static final VehicleManager manager = VehicleManager.getInstance();
 
     @FXML
-    private ComboBox<Vehicle> FirstVehicle;
+    private ComboBox<Vehicle> firstVehicleDropdown;
 
     @FXML
-    private ComboBox<Vehicle> SecondVehicle;
+    private ComboBox<Vehicle> secondVehicleDropdown;
 
     @FXML
     private TextArea statistics;
@@ -29,8 +29,8 @@ public class CompareStatisticsController {
         ArrayList<Vehicle> vehicles = manager.getVehiclesList();
 
         for (Vehicle vehicle : vehicles) {
-            FirstVehicle.getItems().add(vehicle);
-            SecondVehicle.getItems().add(vehicle);
+            firstVehicleDropdown.getItems().add(vehicle);
+            secondVehicleDropdown.getItems().add(vehicle);
         }
 
         statistics.setText("");
@@ -38,13 +38,16 @@ public class CompareStatisticsController {
 
     @FXML
     private void showStatisticsAndCompare() {
-        Vehicle vehicleOne = FirstVehicle.getValue();
-        Vehicle vehicleTwo = SecondVehicle.getValue();
+        Vehicle vehicleOne = firstVehicleDropdown.getValue();
+        Vehicle vehicleTwo = secondVehicleDropdown.getValue();
+
         if (vehicleOne == null || vehicleTwo == null) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
+
             alert.setTitle("Error");
             alert.setContentText("Please select a vehicle in the drop-down menu");
             alert.showAndWait();
+
             return;
         }
 

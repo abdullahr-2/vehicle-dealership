@@ -459,7 +459,7 @@ class ProjectTest {
         Plane plane = createExamplePlane();
 
         String[] expected = new String[] {"PLANE", "Cessna", "1999999.99", "30000", "1000", "2010", "385", "30000", "2", "200", "TANDEM"};
-        String[] actual = plane.getAllFields();
+        String[] actual = plane.exportFields();
 
         assertArrayEquals(expected, actual, "Plane getAllFields function not working as expected");
     }
@@ -469,7 +469,7 @@ class ProjectTest {
         Car car = createExampleCar();
 
         String[] expected = new String[] {"CAR", "Honda Accord", "11999.99", "1200", "42", "2001", "HATCHBACK", "4", "5", "2000", "AUTOMATIC"};
-        String[] actual = car.getAllFields();
+        String[] actual = car.exportFields();
 
         assertArrayEquals(expected, actual, "Car getAllFields function not working as expected");
     }
@@ -479,7 +479,7 @@ class ProjectTest {
         Truck truck = createExampleTruck();
 
         String[] expected = new String[] {"TRUCK", "Optimal Primus", "50000.87", "285", "68", "2026", "LONG", "3500", "1725", "SIXBYFOUR"};
-        String[] actual = truck.getAllFields();
+        String[] actual = truck.exportFields();
 
         assertArrayEquals(expected, actual, "Truck getAllFields function not working as expected");
     }
@@ -489,7 +489,7 @@ class ProjectTest {
         Motorcycle motorcycle = createExampleMotorcyle();
 
         String[] expected = new String[] {"MOTORCYCLE", "Honda Gold Wing", "2999.99", "1500", "10000", "2005", "APES", "4", "5", "FULL"};
-        String[] actual = motorcycle.getAllFields();
+        String[] actual = motorcycle.exportFields();
 
         assertArrayEquals(expected, actual, "Motorcycle getAllFields function not working as expected");
     }
