@@ -390,6 +390,76 @@ public class DealershipAppController {
     }
 
     /**
+     * Displays the top 3 newest vehicles in the details text area
+     */
+    @FXML
+    private void displayTop3Newest() {
+        String displayString = "";
+
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, true);
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int year = vehicle.getManufacturingYear();
+
+            String line = String.format("%d. %s(%d): %d\n", ++counter, name, id, year);
+
+            displayString = displayString + line;
+        }
+
+        detailsTextArea.setText(displayString);
+    }
+
+    /**
+     * Displays the top 3 oldest vehicles in the details text area
+     */
+    @FXML
+    private void displayTop3Oldest() {
+        String displayString = "";
+
+        ArrayList<Integer> top3IDs = manager.getIDTopOrBottomManufacturingYear(3, false);
+
+        if (top3IDs.isEmpty()) {
+            return;
+        }
+
+        // Counter for listing the top 3
+        int counter = 0;
+        for (int id : top3IDs) {
+            Vehicle vehicle = manager.getVehicle(id);
+            String name = vehicle.getName();
+            int year = vehicle.getManufacturingYear();
+
+            String line = String.format("%d. %s(%d): %d\n", ++counter, name, id, year);
+
+            displayString = displayString + line;
+        }
+
+        detailsTextArea.setText(displayString);
+    }
+
+    @FXML
+    private void compareStatistics() {
+        //Load the compareStatistics window
+        try {
+            FXMLLoader loader = new FXMLLoader(CompareStatisticsController.class.getResource("CompareStatistics.fxml"));
+            Stage stage = new Stage();
+            stage.setTitle("Compare Statistics");
+            stage.setScene(new Scene(loader.load()));
+            stage.showAndWait();
+        } catch (IOException e) {
+            return;
+        }
+    }
+
+    /**
      * Opens the About pop-up window when called
      */
     @FXML
