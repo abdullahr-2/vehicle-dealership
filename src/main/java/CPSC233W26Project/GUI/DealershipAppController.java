@@ -56,14 +56,15 @@ public class DealershipAppController {
     // Filter chosen in the search dropdown options
     private String currentFilter = "ALL VEHICLES";
 
+    private static final String[] SEARCH_OPTIONS = { "All Vehicles", "Car", "Motorcycle", "Truck", "Plane", "Specific" };
+
     private File openedFile;
 
     @FXML
     public void initialize() {
         refreshVehiclesList(manager.getVehiclesList());
 
-        String[] searchOptions = { "All Vehicles", "Car", "Motorcycle", "Truck", "Plane", "Specific" };
-        searchDropdown.getItems().addAll(searchOptions);
+        searchDropdown.getItems().addAll(SEARCH_OPTIONS);
 
         // Set unnecessary nodes as invisible at the start, and make sure they don't occupy space when invisible
         setStatisticsGroupVisible(false);
