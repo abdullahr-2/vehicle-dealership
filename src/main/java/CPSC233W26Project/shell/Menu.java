@@ -130,9 +130,9 @@ public class Menu {
         }
     }
 
-    private static final String VEHICLE_FORMAT_COMPARE = "%18s %-2s %8s %1s %-10s %n";
-    private static final String VEHICLE_HEADER_COMPARE = String.format(VEHICLE_FORMAT_COMPARE, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
-    private static String VEHICLE_SEP_COMPARE = "";
+    public static final String VEHICLE_FORMAT_COMPARE = "%18s %-2s %8s %1s %-10s %n";
+    public static final String VEHICLE_HEADER_COMPARE = String.format(VEHICLE_FORMAT_COMPARE, "                  ", " ", "VEHICLE 1", " ", "VEHICLE 2");
+    public static String VEHICLE_SEP_COMPARE = "";
     static{
         for (int i = 0; i < VEHICLE_HEADER_COMPARE.length(); i++){
             VEHICLE_SEP_COMPARE += "-";
@@ -1240,7 +1240,7 @@ public class Menu {
      * @return The appropriate equality symbol depending on the values given
      */
 
-    private static String printEqualitySymbol(double vehicleOneValue, double vehicleTwoValue){
+    public static String printEqualitySymbol(double vehicleOneValue, double vehicleTwoValue){
         if( vehicleOneValue > vehicleTwoValue) {
             return ">";
         }

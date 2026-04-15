@@ -6,17 +6,20 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 
+import javax.swing.tree.VariableHeightLayoutCache;
 import java.util.ArrayList;
+
+import static CPSC233W26Project.shell.Menu.*;
 
 public class CompareStatisticsController {
 
     private static final VehicleManager manager = VehicleManager.getInstance();
 
     @FXML
-    private ComboBox<String> FirstVehicle;
+    private ComboBox<Vehicle> FirstVehicle;
 
     @FXML
-    private ComboBox<String> SecondVehicle;
+    private ComboBox<Vehicle> SecondVehicle;
 
     @FXML
     private TextArea statistics;
@@ -26,8 +29,59 @@ public class CompareStatisticsController {
         ArrayList<Vehicle> vehicles = manager.getVehiclesList();
 
         for (Vehicle vehicle : vehicles) {
-            FirstVehicle.getItems().add(String.format("%s(%d)", vehicle.getName(), vehicle.getVehicleID()));
-            SecondVehicle.getItems().add(String.format("%s(%d)", vehicle.getName(), vehicle.getVehicleID()));
+            FirstVehicle.getItems().add(vehicle);
+            SecondVehicle.getItems().add(vehicle);
         }
+
+        statistics.setText("");
+    }
+
+    @FXML
+    private void showStatisticsAndCompare() {
+        Vehicle vehicleOne = FirstVehicle.getValue();
+        Vehicle vehicleTwo = SecondVehicle.getValue();
+
+        StringBuilder info = new StringBuilder();
+
+        info.append(VEHICLE_HEADER_COMPARE);
+        info.append(VEHICLE_SEP_COMPARE).append("\n");
+
+        info.append(String.format(VEHICLE_FORMAT_COMPARE, "ID", "|",
+                vehicleOne.getVehicleID(), " ", vehicleTwo.getVehicleID()));
+        info.append(VEHICLE_SEP_COMPARE).append("\n");
+
+        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Type", "|",
+                vehicleOne.getType(), " ", vehicleTwo.getType()));
+        info.append(VEHICLE_SEP_COMPARE).append("\n");
+
+        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Name", "|",
+                vehicleOne.getName(), " ", vehicleTwo.getName()));
+        info.append(VEHICLE_SEP_COMPARE).append("\n");
+
+        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Mileage", "|",
+                vehicleOne.getMileage(),
+                printEqualitySymbol(vehicleOne.getMileage(), vehicleTwo.getMileage()),
+                vehicleTwo.getMileage()));
+        info.append(VEHICLE_SEP_COMPARE).append("\n");
+
+        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Horsepower", "|",
+                vehicleOne.getHorsepower(),
+                printEqualitySymbol(vehicleOne.getHorsepower(), vehicleTwo.getHorsepower()),
+                vehicleTwo.getHorsepower()));
+        info.append(VEHICLE_SEP_COMPARE).append("\n");
+
+        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Manufacturing Year", "|",
+                vehicleOne.getManufacturingYear(),
+                printEqualitySymbol(vehicleOne.getManufacturingYear(), vehicleTwo.getManufacturingYear()),
+                vehicleTwo.getManufacturingYear()));
+        info.append(VEHICLE_SEP_COMPARE).append("\n");
+
+        info.append(String.format(VEHICLE_FORMAT_COMPARE, "Price", "|",
+                vehicleOne.getPrice(),
+                printEqualitySymbol(vehicleOne.getPrice(), vehicleTwo.getPrice()),
+                vehicleTwo.getPrice()));
+        info.append(VEHICLE_SEP_COMPARE).append("\n");
+
+        statistics.setText(info.toString());
     }
 }
