@@ -548,9 +548,9 @@ public class DealershipAppController {
     private void openAbout() {
         // Information string to display
         String aboutString = """
-                Authors: blah blah
-                Email: blah@ucalgary.ca
-                This is a GUI application of a Vehicle Dealership
+                Authors: Gabriel Zenteno | Abdullah Rashid | Kian Natividad
+                Email: gabriel.garciazenten@ucalgary.ca | abdullah.rashid1@ucalgary.ca | kian.natividad@ucalgary.ca
+                This is a GUI application of our Vehicle Dealership program.
                 """;
 
         // Create a new Information Alert popup window
