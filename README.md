@@ -17,7 +17,7 @@ Additionally, it allows users to compare two vehicles based on their stored data
 
 [//]: # (Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.)
 
-## Usage
+## Running the Program
 There are 2 ways to run this program:
 
 ### 1) Through IDE:
@@ -25,9 +25,18 @@ Open an IDE in the root project folder and run _src/main/java/CPSC233W26Project/
 ### 2) Through .jar file:
 Open cmd/powershell in _{path_to_root_project_folder}/out/artifacts/CPSC233W26Project_ and run _java --module-path "C:\Program Files\Java\javafx-sdk-25.0.2\lib" --add-modules javafx.controls,javafx.fxml -jar CPSC233W26Project.jar_
 
+## Usage
+Running the program will bring you to the menu screen, where it is split up into 3 sections: 
+- On the left is the section where you can select to add, edit, or remove a vehicle. If "Add Vehicle" is selected, the Add Vehicle window starts up, and you can add a vehicle with the basic and specific information that it has.
+- The center section consists of the main vehicle list, where each of the vehicles added can be viewed, and edited or deleted when clicking on a specific vehicle row with the respective radio button selected on the left section. This center section also has a filter at the top to search by vehicle type.
+- On the right is the section for output. It consists of a statistics box at the top that serves multiple purposes. If a vehicle row from the center section is hovered over, it shows the special information that the vehicle has. The section also consists of output buttons, where, when a specific button is clicked, the program will output the function of the button in the statistics field
+  - The specific button, "Compare Statistics", opens a separate window with two sections. The left section comprises of two drop-down menu's, where the vehicles to compare is selected. Once you press the "Compare" button, the right section then lists the comparison between the two vehicles.
 
-[//]: # (## Support)
-[//]: # (Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.)
+If you would like to load in a csv file containing vehicles, either drag-and-drop the file directly onto the application, or look towards the menu and go to File → Load, then select the csv file to load.
+
+If you would like to save a csv file of the vehicles in the manager, look toward the menu and go to File → Save to save the file into the project directory, or use File → Save As to save the file to anywhere on the computer.
+
+To view information about this project, look toward the menu and go to Help → About VehicleDealership.
 
 ## Roadmap
 Completed Stage 3, using JavaFX for the program
@@ -41,6 +50,7 @@ Kian Natividad kian.natividad@ucalgary.ca TUT 03
 
 Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
 
+To view information about this project, look toward the menu and go to Help → About VehicleDealership.
 
 ## Project status
 Completed Stage 3, soon transitioning to final draft.
