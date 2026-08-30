@@ -1,4 +1,22 @@
-# Group 66: CPSC233 Project Winter 2026
+## Before Reading
+This project is a University of Calgary project made alongside 2 members:
+
+Kian Natividad | kian.natividad@ucalgary.ca
+
+Gabriel Garcia Zenteno | gabriel.garciazente@ucalgary.ca
+
+### My Contributions
+- Compare Statistics Function (both Java and Scenebuilder)
+- Top 3 Newest (both Java and Scenebuilder)
+- Top 3 Oldest (both Java and Scenebuilder)
+- Plane.java class
+- Motorcycle.java class
+- Unit Testing
+- Project GUI designs
+- Documentation for in-class check-ups
+- README.md
+
+
 ## Vehicle Dealership Data Managing Project
 
 ## Description
@@ -38,19 +56,15 @@ If you would like to save a csv file of the vehicles in the manager, look toward
 
 To view information about this project, look toward the menu and go to Help → About VehicleDealership.
 
-## Roadmap
-Completed Stage 3, using JavaFX for the program
-
-Once Stage 3 is demonstrated and feedback is given, edits will be made to complete a final draft, and be handed in on D2L.
 
 ## Authors and acknowledgment
-Abdullah Rashid abdullah.rashid1@ucalgary.ca TUT 08
+Abdullah Rashid abdullah.rashid1@ucalgary.ca
 
-Kian Natividad kian.natividad@ucalgary.ca TUT 03
+Kian Natividad kian.natividad@ucalgary.ca
 
-Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca TUT 12
+Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca
 
 To view information about this project, look toward the menu and go to Help → About VehicleDealership.
 
 ## Project status
-Completed Stage 3, soon transitioning to final draft.
+Completed
