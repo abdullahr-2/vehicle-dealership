@@ -6,13 +6,18 @@ Kian Natividad | kian.natividad@ucalgary.ca
 Gabriel Garcia Zenteno | gabriel.garciazente@ucalgary.ca
 
 ### My Contributions
-- Compare Statistics Function (both Java and Scenebuilder)
+- Compare Statistics Function (both Java and Scenebuilder), including vehicle-selection validation and readable dropdown labels
 - Top 3 Newest (both Java and Scenebuilder)
 - Top 3 Oldest (both Java and Scenebuilder)
 - Plane.java class
 - Motorcycle.java class
-- Unit Testing
+- Initial implementation of Car.java and Truck.java, including type-specific fields and getters/setters
+- Original Data.java inventory backend, including vehicle ID generation, storage, and add, edit, and delete operations
+- Early model restructuring: renamed Data.java to Vehicle.java, extracted Car.java into a separate file, and updated menu and test references
+- Wrote and expanded JUnit tests for vehicle creation, common and type-specific field editing, getters/setters, compareTo, equals, exported fields, and toString
 - Project GUI designs
+- Created UML diagrams for project documentation
+- Documented test cases in an Excel spreadsheet for submission, including each test case, why it was needed, and supporting details
 - Documentation for in-class check-ups
 - README.md
 
