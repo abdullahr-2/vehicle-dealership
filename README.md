@@ -69,7 +69,6 @@ Kian Natividad
 
 Gabriel Garcia Zenteno
 
-To view information about this project, look toward the menu and go to Help → About VehicleDealership.
 
 ## Project status
 Completed
