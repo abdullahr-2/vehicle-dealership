@@ -1,9 +1,9 @@
 ## Before Reading
 This project is a University of Calgary project made alongside 2 members:
 
-Kian Natividad | kian.natividad@ucalgary.ca
+Kian Natividad
 
-Gabriel Garcia Zenteno | gabriel.garciazente@ucalgary.ca
+Gabriel Garcia Zenteno
 
 ### My Contributions
 - Compare Statistics Function (both Java and Scenebuilder), including vehicle-selection validation and readable dropdown labels
@@ -65,9 +65,9 @@ To view information about this project, look toward the menu and go to Help → 
 ## Authors and acknowledgment
 Abdullah Rashid abdullah.rashid1@ucalgary.ca
 
-Kian Natividad kian.natividad@ucalgary.ca
+Kian Natividad
 
-Gabriel Garcia Zenteno gabriel.garciazente@ucalgary.ca
+Gabriel Garcia Zenteno
 
 To view information about this project, look toward the menu and go to Help → About VehicleDealership.
 
