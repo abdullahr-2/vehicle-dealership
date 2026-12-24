@@ -45,3 +45,6 @@ build/
 /something.txt
 /.idea/
 /src/run.txt
+### Build output ###
+/target/
+/out/production/
